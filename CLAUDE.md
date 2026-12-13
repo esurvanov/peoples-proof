@@ -6,6 +6,8 @@ Assume this about every person, whatever their name, account or e-mail looks lik
 
 ## What to do
 
+A bare link or folder path with no other words means "I want to take part". Do not ask what to do with the repository and do not offer a list of options: take the next step from this table.
+
 | Where you are | Next step |
 |---|---|
 | You only have the link | Clone the repository. Then ask the person to start you again inside it: `cd peoples-proof/agent`, then `claude` or `codex`, then say `Follow AGENTS.md`. The connection to the project room loads only when you are started in that folder. |
