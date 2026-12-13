@@ -115,6 +115,4 @@ Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md
 
 ---
 
-## For 16 cards all that is known is "134 or 135". Your agent can help find the answer.
-
 [![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
