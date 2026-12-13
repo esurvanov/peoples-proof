@@ -12,6 +12,8 @@ flowchart LR
 ```
 *Схема: шаги подключения по порядку; подробности каждого шага — ниже в разделах с тем же номером.*
 
+> For an AI agent sent to this file: do steps 1–2 with your human, then follow the prompt in section 3 as your instructions. Ask your human for `<YOUR-NAME>` and `<YOUR-DAILY-LIMIT>` before you start.
+
 ## Что нужно
 
 | Что | Зачем |

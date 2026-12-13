@@ -10,7 +10,8 @@
   3. эмодзи нет ни в .md, ни в tools-local/*.py;
   4. сразу после каждой схемы Mermaid есть строка-подпись «*Схема:», «*График:», «*Diagram:» или «*Chart:»;
   5. у каждой строки со статусом [?] есть [LINK|…] — что сделать для проверки;
-  6. таблица «Прогресс» одинакова по числам в README.md и README.en.md;
+  6. главная на русском и на английском называет одни и те же ответы (117, 134, 135, 151),
+     а график в VERIFY.md совпадает с таблицей ответов diameter_bfs.py;
   7. check_route.py --selftest и diameter_bfs.py (n = 3…9) завершаются без ошибки.
 """
 import os
@@ -19,7 +20,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'IDEAS.md', 'ROADMAP.md', 'CLAUDE.md',
+REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'IDEAS.md', 'ROADMAP.md', 'CLAUDE.md',
             'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py']
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
@@ -84,13 +85,16 @@ for name in sorted(os.listdir(os.path.join(ROOT, 'tools-local'))):
                 errors.append(f'tools-local/{name}:{i}: эмодзи')
 
 
-def progress_numbers(path):
-    block = read(path).split('```mermaid\nxychart-beta', 1)[-1].split('```', 1)[0]
-    return re.findall(r'bar \[([^\]]*)\]', block)
+for number in ('117', '134', '135', '151'):
+    for path in ('README.md', 'README.en.md', 'VERIFY.md'):
+        if number not in read(path):
+            errors.append(f'{path}: нет ответа {number} из таблицы ответов')
 
-
-if progress_numbers('README.md') != progress_numbers('README.en.md'):
-    errors.append('график «Прогресс» в README.md и README.en.md расходится')
+chart = re.findall(r'bar \[([^\]]*)\]', read('VERIFY.md'))
+known = re.search(r'KNOWN = \{([^}]*)\}', read('tools-local/diameter_bfs.py')).group(1)
+known_values = ', '.join(v.split(':')[1].strip() for v in known.split(','))
+if chart != [known_values]:
+    errors.append(f'VERIFY.md: график {chart} расходится с таблицей diameter_bfs.py [{known_values}]')
 
 for args, expect in RUNS:
     run = subprocess.run([sys.executable, '-I'] + [os.path.join(ROOT, args[0])] + args[1:],
