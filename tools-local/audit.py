@@ -19,7 +19,8 @@
  12. картинки главной (assets/*.svg) совпадают с тем, что рисует tools-local/make_figures.py из кода головоломки;
  11. папка agent/ готова к запуску после git clone: CLAUDE.md совпадает с AGENTS.md, подключение delegate есть
      для Claude Code и Codex, Claude Code в папке agent не читает повторно памятку из корня;
- 13. агент участника при старте сессии проверяет обновления (tools-local/updates.py), спрашивает, забрать ли их,
+ 13. агент участника при старте сессии проверяет обновления (tools-local/updates.py) и получает сводку от отдельной
+     модели (tools-local/preflight.py), спрашивает, забрать ли обновления,
      и отправляет свои улучшения обратно pull request'ом (agent/AGENTS.md);
  14. любой агент с первого файла видит, что он агент участника: в корне одинаковые AGENTS.md и CLAUDE.md
      (человек — участник, запуск в папке agent), правила того, кто ведёт репозиторий, лежат в .claude/maintainer.md,
@@ -231,6 +232,8 @@ try:
     hook_cmds = [h.get('command', '') for g in st.get('hooks', {}).get('SessionStart', []) for h in g.get('hooks', [])]
     if not any('../tools-local/updates.py' in c for c in hook_cmds):
         errors.append('agent/.claude/settings.json: при старте сессии агент не проверяет обновления (tools-local/updates.py)')
+    if not any('../tools-local/preflight.py' in c for c in hook_cmds) or not os.path.exists(os.path.join(ROOT, 'tools-local/preflight.py')):
+        errors.append('agent/.claude/settings.json: при старте сессии нет сводки от отдельной модели (tools-local/preflight.py)')
     agents = read('agent/AGENTS.md')
     for need, why in [('../tools-local/updates.py', 'проверка обновлений для Codex'),
                       ('AskUserQuestion', 'вопрос участнику, забрать ли обновления'),

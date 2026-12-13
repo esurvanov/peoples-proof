@@ -30,6 +30,17 @@
             "timeout": 300
           }
         ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/tools-local/preflight.py\"",
+            "timeout": 120,
+            "statusMessage": "Start-of-session check (separate model)..."
+          }
+        ]
       }
     ]
   }

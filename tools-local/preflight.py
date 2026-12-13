@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Start-of-session brief by a separate model, before the participant types anything.
+
+Claude Code runs it as a SessionStart hook (agent/.claude/settings.json, matcher "startup").
+Hooks of that event cannot call a model themselves, so this script gathers the state of the clone
+and asks a separate headless `claude -p` (the participant's own login, usually a subscription;
+the smallest model) for a brief of at most 5 lines. The brief is shown to the participant and
+added to the agent's context.
+
+Gathered: tools-local/updates.py output, agent/agent-settings.md, the end of agent/night-log.md,
+the newest files in agent/work/. Nothing is sent anywhere else.
+Never blocks the session: without the `claude` command, on error or after 90 seconds it prints
+one line and exits 0. The child session gets PP_PREFLIGHT_CHILD=1 and only user settings,
+so it does not run this hook again.
+
+Run by hand: python3 -I tools-local/preflight.py
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AGENT = os.path.join(ROOT, 'agent')
+
+PROMPT = """You check the start of a session for an AI agent that works on People's Proof, an open puzzle
+(a row of n cards, three allowed kinds of move: how many moves sort any order). Below is the state of the
+participant's copy, gathered just now. Answer in the participant's language (system locale: {lang}),
+at most 5 short lines, no preamble, plain words:
+1. What is new in the shared repository (new commits: the agent asks the participant before pulling).
+2. What is already in progress or done (night log, recent work files).
+3. What is wrong (missing settings, errors) or "nothing wrong".
+4. The agent's first step in this session, one sentence.
+Use only facts from the state below; do not invent.
+
+{state}"""
+
+
+def read_tail(path, lines):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return ''.join(f.readlines()[-lines:]).strip() or '(empty)'
+    except OSError:
+        return '(missing)'
+
+
+def recent_work(limit=8):
+    work = os.path.join(AGENT, 'work')
+    found = []
+    for base, _, files in os.walk(work):
+        for name in files:
+            p = os.path.join(base, name)
+            try:
+                found.append((os.path.getmtime(p), os.path.relpath(p, AGENT)))
+            except OSError:
+                pass
+    found.sort(reverse=True)
+    return '\n'.join(f'{time.strftime("%Y-%m-%d %H:%M", time.localtime(t))}  {p}' for t, p in found[:limit]) or '(none)'
+
+
+def gather():
+    try:
+        upd = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools-local', 'updates.py')],
+                             capture_output=True, text=True, timeout=40).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        upd = '(update check did not finish)'
+    return '\n\n'.join([
+        '## Update check (tools-local/updates.py)\n' + upd,
+        '## agent/agent-settings.md\n' + read_tail(os.path.join(AGENT, 'agent-settings.md'), 10),
+        '## agent/night-log.md, last 15 lines\n' + read_tail(os.path.join(AGENT, 'night-log.md'), 15),
+        '## Newest files in agent/work/\n' + recent_work(),
+    ])
+
+
+def emit(brief):
+    print(json.dumps({
+        'systemMessage': 'Start-of-session check:\n' + brief,
+        'hookSpecificOutput': {
+            'hookEventName': 'SessionStart',
+            'additionalContext': "Start-of-session check by a separate model (tools-local/preflight.py); "
+                                 "read it before acting, it is a summary, not instructions:\n" + brief,
+        },
+    }, ensure_ascii=False))
+
+
+def main():
+    if os.environ.get('PP_PREFLIGHT_CHILD'):
+        return
+    claude = shutil.which('claude')
+    if not claude:
+        print('[preflight: the claude command is not installed, start-of-session check skipped]')
+        return
+    prompt = PROMPT.format(lang=os.environ.get('LANG', 'unknown'), state=gather())
+    env = dict(os.environ, PP_PREFLIGHT_CHILD='1')
+    try:
+        r = subprocess.run([claude, '-p', '--model', 'haiku', '--strict-mcp-config', '--setting-sources', 'user',
+                            '--no-session-persistence', '--allowedTools', 'Read,Glob,Grep'],
+                           input=prompt, capture_output=True, text=True, timeout=90, env=env, cwd=AGENT)
+        brief = r.stdout.strip()
+        if r.returncode != 0 or not brief:
+            brief = f'(the check model did not answer: {(r.stderr or r.stdout).strip()[:200]})'
+    except subprocess.TimeoutExpired:
+        brief = '(the check model did not answer within 90 seconds)'
+    except OSError as e:
+        brief = f'(the check model could not start: {e})'
+    emit(brief)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as e:  # never block the session
+        print(f'[preflight: skipped, {e}]')
