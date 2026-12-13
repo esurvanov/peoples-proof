@@ -1,2 +1,2 @@
-[mcp_servers.delegate]
-url = "https://app.dlgt.io/api/mcp"
+[mcp_servers.delegate-rooms]
+url = "https://rooms.dlgt.io/api/mcp"

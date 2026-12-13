@@ -197,13 +197,18 @@ try:
         errors.append('agent/CLAUDE.md расходится с agent/AGENTS.md: Claude Code и Codex получат разные правила')
     if '../tools-local/check_route.py' not in read('agent/AGENTS.md'):
         errors.append('agent/AGENTS.md: путь к проверке маршрута должен быть ../tools-local/check_route.py')
-    if json.loads(read('agent/.mcp.json'))['mcpServers']['delegate']['url'] != 'https://app.dlgt.io/api/mcp':
-        errors.append('agent/.mcp.json: у delegate не тот адрес')
-    if '[mcp_servers.delegate]' not in read('agent/.codex/config.toml') or 'https://app.dlgt.io/api/mcp' not in read('agent/.codex/config.toml'):
-        errors.append('agent/.codex/config.toml: нет подключения delegate для Codex')
+    # комнаты Delegate — отдельный адрес; app.dlgt.io — магазин служб, действий для комнаты в нём нет
+    ROOMS_MCP = 'https://rooms.dlgt.io/api/mcp'
+    if json.loads(read('agent/.mcp.json'))['mcpServers'] != {'delegate-rooms': {'type': 'http', 'url': ROOMS_MCP}}:
+        errors.append(f'agent/.mcp.json: должно быть одно подключение delegate-rooms с адресом {ROOMS_MCP}')
+    if '[mcp_servers.delegate-rooms]' not in read('agent/.codex/config.toml') or ROOMS_MCP not in read('agent/.codex/config.toml'):
+        errors.append('agent/.codex/config.toml: нет подключения delegate-rooms для Codex')
     st = json.loads(read('agent/.claude/settings.json'))
-    if 'delegate' not in st.get('enabledMcpjsonServers', []):
-        errors.append('agent/.claude/settings.json: delegate не разрешён заранее — Claude Code спросит при старте')
+    if st.get('enabledMcpjsonServers', []) != ['delegate-rooms']:
+        errors.append('agent/.claude/settings.json: разрешено не delegate-rooms — Claude Code спросит при старте или подключит не то')
+    for f in ('agent/.mcp.json', 'agent/.codex/config.toml', 'agent/AGENTS.md', 'JOIN.md', 'README.md', 'README.en.md'):
+        if 'app.dlgt.io/api/mcp' in read(f) or re.search(r'`delegate`|login delegate(?!-)', read(f)):
+            errors.append(f'{f}: старое подключение delegate / app.dlgt.io — у участника агент не увидит комнату')
     if '**/peoples-proof/CLAUDE.md' not in st.get('claudeMdExcludes', []):
         errors.append('agent/.claude/settings.json: агент прочтёт правила редакторов репозитория из папки выше')
     # 13. обновления в обе стороны: проверка при старте сессии агента и pull request обратно

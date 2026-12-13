@@ -1,5 +1,5 @@
 {
-  "enabledMcpjsonServers": ["delegate"],
+  "enabledMcpjsonServers": ["delegate-rooms"],
   "claudeMdExcludes": ["**/peoples-proof/CLAUDE.md"],
   "hooks": {
     "SessionStart": [
