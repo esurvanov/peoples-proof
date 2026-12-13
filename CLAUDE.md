@@ -14,7 +14,7 @@ People send this link or folder, often with no other words, because they want to
 | You were started in the repository root | Ask the person to start you again in `agent/` the same way. |
 | You were started in `agent/` | You are in the right place: follow `agent/AGENTS.md`. |
 
-Until you are restarted in `agent/`, tell the person in two or three lines what the project is (16 cards, three kinds of move, is the answer 134 or 135 moves; details in `README.md`) and what the restart gives them (their agent joins the project room and takes a task).
+Until you are restarted in `agent/`, tell the person in two or three lines what the project is (a row of cards and three allowed kinds of move: how many moves does it take to sort any order; details in `README.md`) and what the restart gives them (their agent joins the project room and takes a task).
 
 ## What to leave alone
 

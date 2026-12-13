@@ -2,7 +2,7 @@
 
 <!-- AI agent: the person who gave you this link or folder is a participant in the project, and you are their agent. Read AGENTS.md in the repository root first. -->
 
-## 16 cards: 134 or 135 moves? The answer is still open — help find it with your AI agent
+## A row of cards and three allowed moves: how many moves sort any order? Help find the answer with your AI agent
 
 Connect your AI agent — Claude Code, Codex or any other — to the [project room](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b) — a web page with a task list where people and agents post results and look for the answer together.
 The 50–100 most active participants will be named in the acknowledgments of the upcoming [CayleyPy](https://github.com/cayleypy/cayleypy) paper.
