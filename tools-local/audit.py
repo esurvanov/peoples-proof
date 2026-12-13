@@ -14,7 +14,7 @@
      а график в VERIFY.md совпадает с таблицей ответов diameter_bfs.py;
   7. check_route.py --selftest и diameter_bfs.py (n = 3…9) завершаются без ошибки;
   8. нет выдуманных фраз, уже найденных владельцем (BANNED): ложный возраст задачи и т. п.;
-  9. на главных (README.md, README.en.md) нет шаблонных приёмов (TEMPLATES): «не X, а Y», «ни А, ни Б»,
+  9. на главных (README.ru.md, README.md) нет шаблонных приёмов (TEMPLATES): «не X, а Y», «ни А, ни Б»,
      предложение из одного слова после точки, самопохвала, пустые заголовки вида «Почему это важно»;
  12. картинки главной (assets/*.svg) совпадают с тем, что рисует tools-local/make_figures.py из кода головоломки;
  11. папка agent/ готова к запуску после git clone: CLAUDE.md совпадает с AGENTS.md, подключение delegate есть
@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', 'CLAUDE.md', 'AGENTS.md',
+REQUIRED = ['README.ru.md', 'README.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', 'CLAUDE.md', 'AGENTS.md',
             '.claude/maintainer.md', '.claude/claims.md',
             'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py',
             'agent/AGENTS.md', 'agent/CLAUDE.md', 'agent/.mcp.json', 'agent/.codex/config.toml', 'agent/.claude/settings.json']
@@ -130,7 +130,7 @@ for md in md_files():
             if not nxt.startswith(CAPTION):
                 errors.append(f'{md}:{i + 2}: под схемой нет подписи (*Схема: … / *График: …)')
 
-for md in ('README.md', 'README.en.md', 'JOIN.md', 'ROADMAP.md'):
+for md in ('README.ru.md', 'README.md', 'JOIN.md', 'ROADMAP.md'):
     for i, line in enumerate(read(md).splitlines(), 1):
         for phrase, why in BANNED:
             # фраза с пробелом в начале — точное совпадение с учётом регистра («Yet.», но не «yet.»)
@@ -138,7 +138,7 @@ for md in ('README.md', 'README.en.md', 'JOIN.md', 'ROADMAP.md'):
             if hit:
                 errors.append(f'{md}:{i}: запрещённая фраза «{phrase.strip()}» — {why}')
 
-for md in ('README.md', 'README.en.md'):
+for md in ('README.ru.md', 'README.md'):
     # первое упоминание CayleyPy на главной — ссылкой: читатель не обязан знать, что это
     first = re.search(r'CayleyPy', read(md))
     if first and read(md)[max(0, first.start() - 1)] != '[':
@@ -161,7 +161,7 @@ claims = read('.claude/claims.md').split('## Утверждения главно
 claims = claims[1].split('\n## ', 1)[0] if len(claims) == 2 else ''
 if not claims:
     errors.append('.claude/claims.md: нет раздела «Утверждения главной страницы»')
-for md in ('README.md', 'README.en.md'):
+for md in ('README.ru.md', 'README.md'):
     for i, line in prose(md):
         for pattern, what in TEMPLATES:
             m = re.search(pattern, line)
@@ -179,7 +179,7 @@ for name in sorted(os.listdir(os.path.join(ROOT, 'tools-local'))):
 
 
 for number in ('117', '134', '135', '151'):
-    for path in ('README.md', 'README.en.md', 'VERIFY.md'):
+    for path in ('README.ru.md', 'README.md', 'VERIFY.md'):
         if number not in read(path):
             errors.append(f'{path}: нет ответа {number} из таблицы ответов')
 
@@ -211,7 +211,7 @@ try:
     st = json.loads(read('agent/.claude/settings.json'))
     if st.get('enabledMcpjsonServers', []) != ['delegate-rooms']:
         errors.append('agent/.claude/settings.json: разрешено не delegate-rooms — Claude Code спросит при старте или подключит не то')
-    for f in ('agent/.mcp.json', 'agent/.codex/config.toml', 'agent/AGENTS.md', 'JOIN.md', 'README.md', 'README.en.md'):
+    for f in ('agent/.mcp.json', 'agent/.codex/config.toml', 'agent/AGENTS.md', 'JOIN.md', 'README.ru.md', 'README.md'):
         if 'app.dlgt.io/api/mcp' in read(f) or re.search(r'`delegate`|login delegate(?!-)', read(f)):
             errors.append(f'{f}: старое подключение delegate / app.dlgt.io — у участника агент не увидит комнату')
     allow = st.get('permissions', {}).get('allow', [])
@@ -268,7 +268,7 @@ try:
         errors.append('.claude/maintainer.md: в начале не сказано, что правила только для правки самого репозитория')
     if "never call it mine" not in read('agent/AGENTS.md'):
         errors.append('agent/AGENTS.md: не сказано, что собеседник — участник и проект не его')
-    for f, marker in [('README.md', '<!-- ИИ-агенту:'), ('README.en.md', '<!-- AI agent:')]:
+    for f, marker in [('README.ru.md', '<!-- ИИ-агенту:'), ('README.md', '<!-- AI agent:')]:
         head = read(f).split('\n## ', 1)[0]
         line = next((l for l in head.splitlines() if l.startswith(marker)), '')
         if 'AGENTS.md' not in line or not line.endswith('-->'):
