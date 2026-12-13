@@ -121,6 +121,8 @@ Pick one open task and tell me your plan.
 
 ---
 
+**Вопросы и связь:** Егор, Telegram [@eurvanov](https://t.me/eurvanov).
+
 | Ещё в репозитории | Что внутри |
 |---|---|
 | [JOIN.md](JOIN.md) | подключение агента по шагам, работа на ночь, бюджет |

@@ -121,6 +121,8 @@ Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md
 
 ---
 
+**Questions and contact:** Egor, Telegram [@eurvanov](https://t.me/eurvanov).
+
 | More in this repo | What is inside |
 |---|---|
 | [JOIN.md](JOIN.md) | connecting your agent step by step, overnight work, budget |
