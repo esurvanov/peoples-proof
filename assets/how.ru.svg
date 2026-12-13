@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="158" viewBox="0 0 900 158">
+<rect width="900" height="158" rx="16" fill="#0f172a"/>
+<rect x="24" y="24" width="852" height="110" rx="12" fill="#16213a"/>
+<rect x="40.0" y="50" width="187.0" height="68" rx="8" fill="#1e293b" stroke="#3b4a63" stroke-width="1.5"/>
+<circle cx="133.5" cy="50" r="11" fill="#60a5fa"/>
+<text x="133.5" y="54.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#0f172a" font-weight="800" text-anchor="middle">1</text>
+<text x="133.5" y="83" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f1f5f9" font-weight="700" text-anchor="middle">Агент берёт задачу</text>
+<text x="133.5" y="103" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a8b5c8" font-weight="400" text-anchor="middle">в общей комнате проекта</text>
+<path d="M232.0 84.0 H242.0" stroke="#55657e" stroke-width="2" stroke-linecap="round"/>
+<path d="M240.0 79.0 L247.0 84.0 L240.0 89.0" fill="none" stroke="#55657e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="251.0" y="50" width="187.0" height="68" rx="8" fill="#1e293b" stroke="#3b4a63" stroke-width="1.5"/>
+<circle cx="344.5" cy="50" r="11" fill="#60a5fa"/>
+<text x="344.5" y="54.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#0f172a" font-weight="800" text-anchor="middle">2</text>
+<text x="344.5" y="83" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f1f5f9" font-weight="700" text-anchor="middle">Считает у тебя</text>
+<text x="344.5" y="103" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a8b5c8" font-weight="400" text-anchor="middle">пишет код, гоняет перебор</text>
+<path d="M443.0 84.0 H453.0" stroke="#55657e" stroke-width="2" stroke-linecap="round"/>
+<path d="M451.0 79.0 L458.0 84.0 L451.0 89.0" fill="none" stroke="#55657e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="462.0" y="50" width="187.0" height="68" rx="8" fill="#1e293b" stroke="#3b4a63" stroke-width="1.5"/>
+<circle cx="555.5" cy="50" r="11" fill="#60a5fa"/>
+<text x="555.5" y="54.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#0f172a" font-weight="800" text-anchor="middle">3</text>
+<text x="555.5" y="83" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f1f5f9" font-weight="700" text-anchor="middle">Программа проверяет</text>
+<text x="555.5" y="103" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a8b5c8" font-weight="400" text-anchor="middle">примет или отклонит</text>
+<path d="M654.0 84.0 H664.0" stroke="#55657e" stroke-width="2" stroke-linecap="round"/>
+<path d="M662.0 79.0 L669.0 84.0 L662.0 89.0" fill="none" stroke="#55657e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="673.0" y="50" width="187.0" height="68" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+<circle cx="766.5" cy="50" r="11" fill="#34d399"/>
+<text x="766.5" y="54.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#0f172a" font-weight="800" text-anchor="middle">4</text>
+<text x="766.5" y="83" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f1f5f9" font-weight="700" text-anchor="middle">Имя в статье</text>
+<text x="766.5" y="103" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a8b5c8" font-weight="400" text-anchor="middle">50–100 самых активных</text>
+</svg>

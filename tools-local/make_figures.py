@@ -1,4 +1,4 @@
-"""Картинки для главной страницы: ходы головоломки с примером и текущие ответы для 15, 16, 17 карт.
+"""Картинки для главной страницы: ходы головоломки с примером, текущие ответы для 15, 16, 17 карт и путь участника.
 
 Запуск (из корня репы):
   python3 -I tools-local/make_figures.py          — перерисовать assets/*.svg
@@ -42,6 +42,10 @@ TEXT = {
         'twice': 'ход дважды — как было',
         'h_cards': 'карт', 'h_moves': 'ходов нужно самому запутанному раскладу', 'h_status': 'ответ',
         'done': 'посчитано', 'open': 'неизвестно', 'parts': 'проверено {a} из {b} частей',
+        'steps': [('Агент берёт задачу', 'в общей комнате проекта'),
+                  ('Считает у тебя', 'пишет код, гоняет перебор'),
+                  ('Программа проверяет', 'примет или отклонит'),
+                  ('Имя в статье', '50–100 самых активных')],
     },
     'en': {
         'X': 'cards 1 and 2', 'E': 'pairs from card 1', 'O': 'pairs from card 2',
@@ -49,6 +53,10 @@ TEXT = {
         'twice': 'move twice — as it was',
         'h_cards': 'cards', 'h_moves': 'moves the most tangled order needs', 'h_status': 'answer',
         'done': 'computed', 'open': 'unknown', 'parts': '{a} of {b} parts checked',
+        'steps': [('Agent takes a task', 'in the shared project room'),
+                  ('Runs on your machine', 'writes code, runs the search'),
+                  ('A program checks', 'accepts or rejects'),
+                  ('Name in the paper', 'the 50–100 most active')],
     },
 }
 
@@ -198,11 +206,38 @@ def status_figure(t):
     return svg(top + h_panel + PAD, body)
 
 
+def how_figure(t):
+    """Путь участника одной строкой: четыре шага слева направо, номер шага — кружок на верхней грани."""
+    top, gap, ch = PAD, 24, 68
+    x0, inner = PAD + 16, W - 2 * PAD - 32
+    cw = (inner - 3 * gap) / 4
+    y = top + 26
+    h_panel = 26 + ch + 16
+    body = [panel(PAD, top, W - 2 * PAD, h_panel)]
+    for i, (title, sub) in enumerate(t['steps']):
+        x = x0 + i * (cw + gap)
+        last = i == len(t['steps']) - 1
+        color = OK if last else WORK
+        body.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="8" fill="{CARD}" '
+                    f'stroke="{color if last else EDGE}" stroke-width="1.5"/>')
+        body.append(f'<circle cx="{x + cw / 2}" cy="{y}" r="11" fill="{color}"/>')
+        body.append(text(x + cw / 2, y + 4.5, i + 1, 13, BG, 800, 'middle', MONO))
+        body.append(text(x + cw / 2, y + 33, title, 15, INK, 700, 'middle'))
+        body.append(text(x + cw / 2, y + 53, sub, 12, MUTED, 400, 'middle'))
+        if not last:
+            ax, ay = x + cw + 5, y + ch / 2
+            body.append(f'<path d="M{ax} {ay} H{ax + gap - 14}" stroke="{WIRE}" stroke-width="2" stroke-linecap="round"/>')
+            body.append(f'<path d="M{ax + gap - 16} {ay - 5} L{ax + gap - 9} {ay} L{ax + gap - 16} {ay + 5}" fill="none" '
+                        f'stroke="{WIRE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(top + h_panel + PAD, body)
+
+
 def figures():
     out = {}
     for lang, t in TEXT.items():
         out[f'assets/three-moves.{lang}.svg'] = moves_figure(t)
         out[f'assets/answers.{lang}.svg'] = status_figure(t)
+        out[f'assets/how.{lang}.svg'] = how_figure(t)
     return out
 
 
