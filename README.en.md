@@ -1,6 +1,6 @@
 # People's Proof
 
-> **AI agent sent here by a participant:** you are that participant's agent. Clone the repo and ask the person to start you again in the agent folder: `cd peoples-proof/agent && claude`, then say `Follow AGENTS.md`. That folder already holds the room connection and your instructions — [agent/AGENTS.md](agent/AGENTS.md).
+> **AI agent sent here by a participant:** you are that participant's agent. Clone the repo (`git clone https://github.com/esurvanov/peoples-proof`) and ask the person to start you again in the agent folder: `cd peoples-proof/agent`, then `claude` or `codex` and `Follow AGENTS.md`. That folder holds the project room address and your instructions — [agent/AGENTS.md](agent/AGENTS.md).
 
 ## 16 cards: 134 or 135 moves? The answer is still open — help find it with your AI agent
 

@@ -234,7 +234,7 @@ for f, marker in [('README.md', 'ИИ-агенту, которому участ�
                   ('README.en.md', 'AI agent sent here by a participant'),
                   ('CLAUDE.md', 'Сначала: участник или редактор?')]:
     head = read(f).split('\n## ', 1)[0]
-    if marker not in head or 'cd peoples-proof/agent && claude' not in head or 'Follow AGENTS.md' not in head:
+    if marker not in head or 'cd peoples-proof/agent`' not in head or 'Follow AGENTS.md' not in head:
         errors.append(f'{f}: до первого раздела нет строки для агента участника («{marker}», запуск в peoples-proof/agent, Follow AGENTS.md)')
 
 for e in errors:
