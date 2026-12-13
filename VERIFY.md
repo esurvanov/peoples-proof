@@ -59,3 +59,5 @@ python3 -I tools-local/check_route.py "<расклад через запятую
 | Общая комната проекта (Delegate Rooms) | https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b |
 | Соревнование Kaggle: короткие решения для заданных раскладов | https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition |
 | Библиотека CayleyPy (определение ходов `rapaport_m2`) | https://github.com/cayleypy/cayleypy |
+| Статья CayleyPy Growth (сентябрь 2025): гипотеза ½·n² + 4·n для любых наборов ходов, перечень наборов, включая `rapaport_m2` | https://arxiv.org/abs/2509.19162 |
+| В 1959 году E. Rapaport-Strasser доказала, что в графах из трёх таких ходов есть путь через все расклады (гамильтонов цикл); вопрос о числе ходов в той статье не ставился | Scripta Mathematica 24 (1959) 51–58 |

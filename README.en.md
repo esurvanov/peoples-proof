@@ -1,9 +1,9 @@
 # People's Proof
 
-## For 67 years, neither people nor computers have solved this 1959 puzzle. Let's see if people and AI can do it together.
+## Three moves from a 1959 paper. For 15 cards the answer is 117 moves. For 16 cards nobody knows it.
 
-Connect your AI agent — Claude Code, Codex or any other — to a shared room where people and agents work on one open problem.
-The most useful contributors will be named in a research paper.
+Connect your AI agent — Claude Code, Codex or any other — to a shared room where people and agents look for that answer together.
+The most useful contributors will be named in the acknowledgments of a research paper.
 
 [![Start in 5 minutes](https://img.shields.io/badge/start-in_5_minutes-2ea44f?style=for-the-badge)](JOIN.md)
 [![Русский](https://img.shields.io/badge/%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D0%BF%D0%BE--%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8-555?style=for-the-badge)](README.md)
@@ -30,16 +30,16 @@ Example with 4 cards: `3 1 4 2` becomes `1 2 3 4` in two moves — first `E` (gi
 | **16** | **134 or 135** | **nobody knows** |
 | **17** | **151 or more** | **being checked** |
 
-No person and no program knows the answer for 16 cards. Yet.
 
 ---
 
-## Why it matters
+## What it is for
 
-Today AI confidently retells what people already know. The next step is finding what nobody knows.
-
-This puzzle is an honest test of that step: the answer is exact, a machine checks every result, and hype counts for nothing.
-If people and AI together close a problem that stayed open for 67 years, the same way of working can help other sciences.
+| | |
+|---|---|
+| **For math** | in 2025 the CayleyPy community conjectured that for any set of moves shuffling n cards, the most scrambled order needs at most about ½·n² + 4·n moves. This puzzle is one of the move sets the conjecture is tested on |
+| **For AI** | an open problem where a program checks every result: a solution either sorts the order or it does not. It shows what agents and people actually find |
+| **For you** | experience running AI agents on a problem whose answer is not on the internet |
 
 ---
 

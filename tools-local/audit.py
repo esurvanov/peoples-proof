@@ -12,6 +12,8 @@
   5. у каждой строки со статусом [?] есть [LINK|…] — что сделать для проверки;
   6. главная на русском и на английском называет одни и те же ответы (117, 134, 135, 151),
      а график в VERIFY.md совпадает с таблицей ответов diameter_bfs.py;
+  8. нет выдуманных и шаблонных фраз, уже найденных владельцем (BANNED): ложный возраст задачи,
+     самопохвала «честная», «ни люди, ни компьютеры», рубленое «Пока.»;
   7. check_route.py --selftest и diameter_bfs.py (n = 3…9) завершаются без ошибки.
 """
 import os
@@ -25,6 +27,16 @@ REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'IDEAS.md', 'RO
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
 CAPTION = ('*Схема:', '*График:', '*Diagram:', '*Chart:')
+BANNED = [  # (фраза, почему нельзя) — найдено владельцем 2026-12-13
+    ('67 лет', 'задаче о числе ходов около года; в 1959 году доказали другое свойство'),
+    ('67 years', 'то же на английском'),
+    ('честн', 'самопохвала: честность показывают фактами, а не словом'),
+    ('honest', 'то же на английском'),
+    ('ни люди, ни', 'выдумано: компьютеры решили случаи до 15 карт; шаблон «ни А, ни Б — а вместе?»'),
+    ('neither people nor', 'то же на английском'),
+    (' Пока.', 'рубленая драматическая концовка'),
+    (' Yet.', 'то же на английском'),
+]
 RUNS = [
     (['tools-local/check_route.py', '--selftest'], 'испорченных поймано: 200 из 200'),
     (['tools-local/diameter_bfs.py'], 'n=9 ответ=40'),
@@ -77,6 +89,14 @@ for md in md_files():
             nxt = lines[i + 1] if i + 1 < len(lines) else ''
             if not nxt.startswith(CAPTION):
                 errors.append(f'{md}:{i + 2}: под схемой нет подписи (*Схема: … / *График: …)')
+
+for md in ('README.md', 'README.en.md', 'JOIN.md', 'ROADMAP.md'):
+    for i, line in enumerate(read(md).splitlines(), 1):
+        for phrase, why in BANNED:
+            # фраза с пробелом в начале — точное совпадение с учётом регистра («Yet.», но не «yet.»)
+            hit = phrase in line if phrase.startswith(' ') else phrase.lower() in line.lower()
+            if hit:
+                errors.append(f'{md}:{i}: запрещённая фраза «{phrase.strip()}» — {why}')
 
 for name in sorted(os.listdir(os.path.join(ROOT, 'tools-local'))):
     if name.endswith('.py'):
