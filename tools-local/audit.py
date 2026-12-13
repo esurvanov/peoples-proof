@@ -97,6 +97,12 @@ for md in md_files():
             errors.append(f'{md}:{i}: эмодзи')
         if '`[?]`' in line and '[LINK' not in line:
             errors.append(f'{md}:{i}: [?] без [LINK|что сделать для проверки]')
+    for i in range(len(lines) - 1):
+        # строка заголовка таблицы: следующая — разделитель |---|, предыдущая — не строка таблицы
+        if re.match(r'^\|[\s:|-]+\|$', lines[i + 1]) and lines[i].startswith('|') and not (i and lines[i - 1].startswith('|')):
+            cells = lines[i].strip().strip('|').split('|')
+            if any(not c.strip() for c in cells):
+                errors.append(f'{md}:{i + 1}: у таблицы пустой заголовок столбца — на GitHub это пустая полоса')
     in_mermaid = False
     for i, line in enumerate(lines):
         if line.strip() == '```mermaid':
