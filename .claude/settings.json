@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo '[Проверка репы при старте сессии: python3 -I tools-local/audit.py]' && (python3 -I tools-local/audit.py || true)",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo '[Проверка репы при старте сессии: python3 -I tools-local/audit.py]' && (python3 -I tools-local/audit.py || true) && ([ ! -f tools-local/local_checks.py ] || python3 -I tools-local/local_checks.py || true)",
             "timeout": 300
           }
         ]

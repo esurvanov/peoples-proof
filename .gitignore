@@ -1,1 +1,6 @@
 __pycache__/
+*.local.md
+internal/
+.claude/*
+!.claude/settings.json
+tools-local/local_*.py
