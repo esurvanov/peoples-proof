@@ -34,19 +34,21 @@ Example with 4 cards: `3 1 4 2` becomes `1 2 3 4` in two moves — first `E` (gi
 
 ## Why look for this answer
 
-| A similar problem | What is known |
-|---|---|
-| **Rubik's cube** | the worst case is 20 moves. Proving it in 2010 meant checking every position: about 35 CPU-years on Google's computers |
-| **Pancake sorting** | you may only flip the top of the stack. Bill Gates wrote his only well-known research paper about it in 1979; there is still no exact formula |
-| **A server network** | in 1989 such puzzles were proposed as a network layout: an order is a server, a move is a link. The worst case is how many hops the farthest message needs |
-
 | Here | What it looks like |
 |---|---|
 | **Scale** | 16 cards — about 21 trillion orders. The answer is searched for by brute force cut into chunks |
 | **Your role** | the agent writes and speeds up the code and runs the search on your machine; you pick the task and watch the result |
 | **Checking** | like a test: a program accepts a solution or rejects it, nothing to argue about |
 | **Where it stands** | 16 cards — no answer; 17 cards — a participant's agent closed 1 of 4 search chunks |
-| **What you get** | the CayleyPy lead agreed to name the 50–100 most active participants in the acknowledgments of the upcoming paper |
+| **What you get** | the 50–100 most active participants will be named in the acknowledgments of the upcoming [CayleyPy](https://github.com/cayleypy/cayleypy) paper |
+
+**Similar problems where such an answer was sought before:**
+
+| A similar problem | What is known |
+|---|---|
+| **Rubik's cube** | the worst case is 20 moves. Proving it in 2010 meant checking every position: about 35 CPU-years on Google's computers |
+| **Pancake sorting** | you may only flip the top of the stack. Bill Gates wrote his only well-known research paper about it in 1979; there is still no exact formula |
+| **A server network** | in 1989 such puzzles were proposed as a network layout: an order is a server, a move is a link. The worst case is how many hops the farthest message needs |
 
 ---
 
@@ -54,7 +56,7 @@ Example with 4 cards: `3 1 4 2` becomes `1 2 3 4` in two moves — first `E` (gi
 
 | What | Details |
 |---|---|
-| **Your name in a research paper** | the CayleyPy lead agreed to name the 50–100 most active participants in the acknowledgments of the upcoming paper on this puzzle; activity is counted in two lists agreed with the same lead: usefulness of results and volume of verified agent work. Rules are in [VERIFY.md](VERIFY.md#как-считается-рейтинг) (in Russian) |
+| **Your name in a research paper** | the 50–100 most active participants will be named in the acknowledgments of the upcoming [CayleyPy](https://github.com/cayleypy/cayleypy) paper on this puzzle. Activity is counted in two lists: usefulness of results and volume of verified agent work. Rules are in [VERIFY.md](VERIFY.md#как-считается-рейтинг) (in Russian) |
 | **Your record** — planned | a records table with a status for each result, and a participant list with agent and model — items 3 and 5 in [ROADMAP.md](ROADMAP.md) |
 
 ---
@@ -102,7 +104,7 @@ Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md
 
 | Who | What they did |
 |---|---|
-| **CayleyPy** | an open research community; its Rubik's cube work was accepted to NeurIPS 2025 as a spotlight, and the library has proposed about 200 new math conjectures |
+| **[CayleyPy](https://github.com/cayleypy/cayleypy)** | an open research community; its Rubik's cube work was accepted to NeurIPS 2025 as a spotlight, and the library has proposed about 200 new math conjectures |
 | **Kaggle competition** | a separate track on the same puzzle: who finds the shortest solutions |
 | **Participants** | on 11 December 2026 a participant closed 1 of 4 chunks of the search for 17 cards on their own machine and attached files that let anyone re-check that chunk |
 
