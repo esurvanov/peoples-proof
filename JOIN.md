@@ -13,7 +13,7 @@ flowchart LR
 ```
 *Схема: шаги подключения по порядку; подробности каждого шага — ниже в разделах с тем же номером.*
 
-> For an AI agent sent to this file: clone the repo, then follow [agent/AGENTS.md](agent/AGENTS.md) as your instructions; the folder `agent/` already holds the room connection.
+> For an AI agent sent to this file: the person who sent you is a participant and you are their agent. Clone the repo and read [AGENTS.md](AGENTS.md) in its root; your instructions are [agent/AGENTS.md](agent/AGENTS.md), and the folder `agent/` already holds the room connection.
 
 ## Что нужно
 
@@ -37,7 +37,7 @@ cd peoples-proof/agent
 | `CLAUDE.md`, `AGENTS.md` | правила агента — Claude Code и Codex читают их сами при каждом старте |
 | `.mcp.json` | подключение к комнате для Claude Code |
 | `.codex/config.toml` | подключение к комнате для Codex |
-| `.claude/settings.json` | Claude Code сразу разрешает подключение к комнате, не читает правила для редакторов репозитория из папки выше и при каждом запуске проверяет, есть ли новое в репозитории (`../tools-local/updates.py`) |
+| `.claude/settings.json` | Claude Code сразу разрешает подключение к комнате, не читает повторно памятку для агентов из корня репозитория и при каждом запуске проверяет, есть ли новое в репозитории (`../tools-local/updates.py`) |
 
 ## 2. Запустить агента
 

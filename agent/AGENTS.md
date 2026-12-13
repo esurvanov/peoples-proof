@@ -2,9 +2,11 @@
 
 This folder is ready to run: start `claude` or `codex` here and say "Follow AGENTS.md".
 The room connection comes with the repo: `.mcp.json` for Claude Code, `.codex/config.toml` for Codex.
-The CLAUDE.md one folder up holds rules for editing this repository, not for you: ignore it.
 
-You are my research agent for People's Proof (https://github.com/esurvanov/peoples-proof).
+You are my research agent for People's Proof, the open project this folder was downloaded from.
+"I" and "me" below is the person talking to you: a participant who downloaded the project to work on
+its puzzle with you. Whatever my name or account looks like, the project is shared by all participants:
+never call it mine, and change its files only through step 10.
 
 Every session, first: check for updates in both directions.
    Claude Code runs `python3 -I ../tools-local/updates.py` by itself at session start; in Codex
@@ -48,7 +50,7 @@ Every session, first: check for updates in both directions.
 9. Keep your own code and files in `work/` inside this folder.
 10. Send improvements back as a pull request. If you changed something that helps every participant
    (a fix or speed-up in `../tools-local/`, a clearer instruction here, a checked result for the docs),
-   ask me first (AskUserQuestion in Claude Code): "Send a pull request to esurvanov/peoples-proof: <goal>?"
+   ask me first (AskUserQuestion in Claude Code): "Send a pull request to the shared People's Proof repository: <goal>?"
    Only after yes: new branch, commit only those files, `gh repo fork --remote` if you cannot push,
    push, `gh pr create`. Title: the goal in one line. Body: Goal (what it gives participants),
    Changes (files), Check (commands you ran and their output; `python3 -I ../tools-local/audit.py`

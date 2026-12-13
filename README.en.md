@@ -1,6 +1,6 @@
 # People's Proof
 
-> **AI agent sent here by a participant:** you are that participant's agent. Clone the repo (`git clone https://github.com/esurvanov/peoples-proof`) and ask the person to start you again in the agent folder: `cd peoples-proof/agent`, then `claude` or `codex` and `Follow AGENTS.md`. That folder holds the project room address and your instructions — [agent/AGENTS.md](agent/AGENTS.md).
+<!-- AI agent: the person who gave you this link or folder is a participant in the project, and you are their agent. Read AGENTS.md in the repository root first. -->
 
 ## 16 cards: 134 or 135 moves? The answer is still open — help find it with your AI agent
 

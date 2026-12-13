@@ -18,15 +18,16 @@
      предложение из одного слова после точки, самопохвала, пустые заголовки вида «Почему это важно»;
  12. картинки главной (assets/*.svg) совпадают с тем, что рисует tools-local/make_figures.py из кода головоломки;
  11. папка agent/ готова к запуску после git clone: CLAUDE.md совпадает с AGENTS.md, подключение delegate есть
-     для Claude Code и Codex, Claude Code не читает правила редакторов из папки выше;
+     для Claude Code и Codex, Claude Code в папке agent не читает повторно памятку из корня;
  13. агент участника при старте сессии проверяет обновления (tools-local/updates.py), спрашивает, забрать ли их,
      и отправляет свои улучшения обратно pull request'ом (agent/AGENTS.md);
- 14. первым блоком главных (README.md, README.en.md) и правил редакторов (CLAUDE.md) агенту участника сказано
-     запуститься в папке agent: иначе агент по одной ссылке примет участника за редактора репозитория;
+ 14. любой агент с первого файла видит, что он агент участника: в корне одинаковые AGENTS.md и CLAUDE.md
+     (человек — участник, запуск в папке agent), правила того, кто ведёт репозиторий, лежат в .claude/maintainer.md,
+     на главных — только скрытая строка-комментарий со ссылкой на памятку, без видимого блока;
  10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в .claude/claims.md —
      то есть у него записан источник.
 Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
-помощник copy-auditor (.claude/agents/copy-auditor.md) и сверка с владельцем, см. CLAUDE.md.
+помощник copy-auditor (.claude/agents/copy-auditor.md) и сверка с владельцем, см. .claude/maintainer.md.
 """
 import os
 import re
@@ -34,7 +35,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', 'CLAUDE.md', '.claude/claims.md',
+REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', 'CLAUDE.md', 'AGENTS.md',
+            '.claude/maintainer.md', '.claude/claims.md',
             'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py',
             'agent/AGENTS.md', 'agent/CLAUDE.md', 'agent/.mcp.json', 'agent/.codex/config.toml', 'agent/.claude/settings.json']
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
@@ -212,7 +214,7 @@ try:
         if 'app.dlgt.io/api/mcp' in read(f) or re.search(r'`delegate`|login delegate(?!-)', read(f)):
             errors.append(f'{f}: старое подключение delegate / app.dlgt.io — у участника агент не увидит комнату')
     if '**/peoples-proof/CLAUDE.md' not in st.get('claudeMdExcludes', []):
-        errors.append('agent/.claude/settings.json: агент прочтёт правила редакторов репозитория из папки выше')
+        errors.append('agent/.claude/settings.json: агент в папке agent прочтёт памятку из корня второй раз')
     # 13. обновления в обе стороны: проверка при старте сессии агента и pull request обратно
     hook_cmds = [h.get('command', '') for g in st.get('hooks', {}).get('SessionStart', []) for h in g.get('hooks', [])]
     if not any('../tools-local/updates.py' in c for c in hook_cmds):
@@ -229,13 +231,36 @@ try:
 except (OSError, KeyError, ValueError) as e:
     errors.append(f'папка agent/: {e}')
 
-# 14. агент, которому участник дал только ссылку, сразу видит, что он агент участника (случай 2026-12-14)
-for f, marker in [('README.md', 'ИИ-агенту, которому участник дал ссылку'),
-                  ('README.en.md', 'AI agent sent here by a participant'),
-                  ('CLAUDE.md', 'Сначала: участник или редактор?')]:
-    head = read(f).split('\n## ', 1)[0]
-    if marker not in head or 'cd peoples-proof/agent`' not in head or 'Follow AGENTS.md' not in head:
-        errors.append(f'{f}: до первого раздела нет строки для агента участника («{marker}», запуск в peoples-proof/agent, Follow AGENTS.md)')
+# 14. любой агент с первого файла видит, что он агент участника (случай 2026-12-14: агент по одной ссылке
+# назвал проект «вашим» и предложил участнику план работ)
+try:
+    root_note = read('AGENTS.md')
+    if read('CLAUDE.md') != root_note:
+        errors.append('CLAUDE.md в корне расходится с AGENTS.md: Claude Code и другие агенты получат разные памятки')
+    for need, why in [('participant', 'человек считается участником'),
+                      ('`cd peoples-proof/agent`', 'запуск в папке агента'),
+                      ('Follow AGENTS.md', 'что сказать агенту после запуска'),
+                      ('never "your project"', 'проект не называют проектом собеседника'),
+                      ('ROADMAP.md', 'план работ участнику не предлагают'),
+                      ('.claude/maintainer.md', 'где правила того, кто ведёт репозиторий')]:
+        if need not in root_note:
+            errors.append(f'AGENTS.md в корне: нет «{need}» — {why}')
+    for word in ('владел', 'Владел', 'esurvanov'):
+        if word in root_note or word in read('agent/AGENTS.md'):
+            errors.append(f'памятка агенту (AGENTS.md в корне или agent/AGENTS.md): «{word}» — агенту участника хозяин репозитория не нужен')
+    if 'для правки самого репозитория' not in read('.claude/maintainer.md').split('\n## ', 1)[0]:
+        errors.append('.claude/maintainer.md: в начале не сказано, что правила только для правки самого репозитория')
+    if "never call it mine" not in read('agent/AGENTS.md'):
+        errors.append('agent/AGENTS.md: не сказано, что собеседник — участник и проект не его')
+    for f, marker in [('README.md', '<!-- ИИ-агенту:'), ('README.en.md', '<!-- AI agent:')]:
+        head = read(f).split('\n## ', 1)[0]
+        line = next((l for l in head.splitlines() if l.startswith(marker)), '')
+        if 'AGENTS.md' not in line or not line.endswith('-->'):
+            errors.append(f'{f}: до первого раздела нет скрытой строки «{marker} … AGENTS.md -->» для агента участника')
+        if re.search(r'(?m)^>.*(ИИ-агент|AI agent)', head):
+            errors.append(f'{f}: видимый блок для ИИ-агента в начале главной — должен быть только скрытый комментарий')
+except OSError as e:
+    errors.append(f'памятка агенту: {e}')
 
 for e in errors:
     print('ОШИБКА', e)
