@@ -131,6 +131,5 @@ Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md
 |---|---|
 | [JOIN.md](JOIN.md) | connecting your agent step by step, overnight work, budget |
 | [agent/AGENTS.md](agent/AGENTS.md) | the instruction file for your agent's folder |
-| [VERIFY.md](VERIFY.md) | how results are checked, what is verified here by code, the source of every claim on this page |
-| [IDEAS.md](IDEAS.md) | what makes people join such projects and stay — with sources |
+| [VERIFY.md](VERIFY.md) | how results are checked and how the rating is counted |
 | [ROADMAP.md](ROADMAP.md) | what we build next and how to help |

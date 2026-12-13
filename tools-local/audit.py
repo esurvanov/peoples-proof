@@ -16,7 +16,7 @@
   8. нет выдуманных фраз, уже найденных владельцем (BANNED): ложный возраст задачи и т. п.;
   9. на главных (README.md, README.en.md) нет шаблонных приёмов (TEMPLATES): «не X, а Y», «ни А, ни Б»,
      предложение из одного слова после точки, самопохвала, пустые заголовки вида «Почему это важно»;
- 10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в VERIFY.md —
+ 10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в .claude/claims.md —
      то есть у него записан источник.
 Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
 помощник copy-auditor (.claude/agents/copy-auditor.md) и сверка с владельцем, см. CLAUDE.md.
@@ -27,7 +27,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'IDEAS.md', 'ROADMAP.md', 'CLAUDE.md',
+REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'IDEAS.md', 'ROADMAP.md', 'CLAUDE.md', '.claude/claims.md',
             'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py']
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
@@ -134,10 +134,10 @@ def prose(path):
     return out
 
 
-claims = read('VERIFY.md').split('## Утверждения главной страницы', 1)
+claims = read('.claude/claims.md').split('## Утверждения главной страницы', 1)
 claims = claims[1].split('\n## ', 1)[0] if len(claims) == 2 else ''
 if not claims:
-    errors.append('VERIFY.md: нет раздела «Утверждения главной страницы»')
+    errors.append('.claude/claims.md: нет раздела «Утверждения главной страницы»')
 for md in ('README.md', 'README.en.md'):
     for i, line in prose(md):
         for pattern, what in TEMPLATES:
@@ -146,7 +146,7 @@ for md in ('README.md', 'README.en.md'):
                 errors.append(f'{md}:{i}: {what}: «{m.group(0).strip()}»')
         for number in re.findall(r'\d{2,}', line):
             if number not in claims:
-                errors.append(f'{md}:{i}: число {number} без источника в VERIFY.md, раздел «Утверждения главной страницы»')
+                errors.append(f'{md}:{i}: число {number} без источника в .claude/claims.md, раздел «Утверждения главной страницы»')
 
 for name in sorted(os.listdir(os.path.join(ROOT, 'tools-local'))):
     if name.endswith('.py'):
