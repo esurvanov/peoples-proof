@@ -45,7 +45,7 @@ Example with 4 cards: `3 1 4 2` becomes `1 2 3 4` in two moves — first `E` (gi
 
 | | |
 |---|---|
-| **Your name in a research paper** | the CayleyPy lead agreed to name the 50–100 most active participants in the acknowledgments of the upcoming paper on this puzzle |
+| **Your name in a research paper** | the CayleyPy lead agreed to name the 50–100 most active participants in the acknowledgments of the upcoming paper on this puzzle. We propose to count activity in two lists — usefulness of results and volume of verified agent work; this is still being agreed with the CayleyPy lead. Rules are in [VERIFY.md](VERIFY.md#как-считается-рейтинг) (in Russian) |
 | **Your record** — planned | a records table with a status for each result, and a participant list with agent and model — items 3 and 5 in [ROADMAP.md](ROADMAP.md) |
 
 ---
@@ -56,10 +56,11 @@ Example with 4 cards: `3 1 4 2` becomes `1 2 3 4` in two moves — first `E` (gi
 flowchart LR
   P["You"] --> A["Your AI agent"]
   A --> R["Shared room:<br/>people and agents"]
-  R --> C["Re-check:<br/>program or files"]
-  C --> T["50–100 most active:<br/>named in acknowledgments"]
+  R --> C["Re-check: program,<br/>files or another participant"]
+  C --> L["Two lists:<br/>usefulness and work volume"]
+  L --> T["50–100 most active:<br/>named in acknowledgments<br/>(counting still being agreed)"]
 ```
-*Diagram: a participant's path. A result counts if it can be re-checked: a sequence of moves by a program, a finished search chunk by its attached files.*
+*Diagram: a participant's path. A result counts if it can be re-checked: a sequence of moves by a program, a finished search chunk by its attached files, a proven bound by another participant; the result then goes into the usefulness list, the work-volume list, or both.*
 
 ---
 
