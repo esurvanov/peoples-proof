@@ -12,9 +12,14 @@
   5. у каждой строки со статусом [?] есть [LINK|…] — что сделать для проверки;
   6. главная на русском и на английском называет одни и те же ответы (117, 134, 135, 151),
      а график в VERIFY.md совпадает с таблицей ответов diameter_bfs.py;
-  8. нет выдуманных и шаблонных фраз, уже найденных владельцем (BANNED): ложный возраст задачи,
-     самопохвала «честная», «ни люди, ни компьютеры», рубленое «Пока.»;
-  7. check_route.py --selftest и diameter_bfs.py (n = 3…9) завершаются без ошибки.
+  7. check_route.py --selftest и diameter_bfs.py (n = 3…9) завершаются без ошибки;
+  8. нет выдуманных фраз, уже найденных владельцем (BANNED): ложный возраст задачи и т. п.;
+  9. на главных (README.md, README.en.md) нет шаблонных приёмов (TEMPLATES): «не X, а Y», «ни А, ни Б»,
+     предложение из одного слова после точки, самопохвала, пустые заголовки вида «Почему это важно»;
+ 10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в VERIFY.md —
+     то есть у него записан источник.
+Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
+помощник copy-auditor (.claude/agents/copy-auditor.md) и сверка с владельцем, см. CLAUDE.md.
 """
 import os
 import re
@@ -36,6 +41,18 @@ BANNED = [  # (фраза, почему нельзя) — найдено вла�
     ('neither people nor', 'то же на английском'),
     (' Пока.', 'рубленая драматическая концовка'),
     (' Yet.', 'то же на английском'),
+]
+TEMPLATES = [  # (регулярное выражение, что это) — приёмы, которые выдают шаблонный текст; только для главных
+    (r'\bне\s+[^.,;:!?|]{1,40},\s+а\s', '«не X, а Y» — противопоставление ради эффекта'),
+    (r',\s+а\s+не\s', '«X, а не Y» — противопоставление ради эффекта'),
+    (r'\bни\s+[^,.|]{1,30},\s+ни\b', '«ни А, ни Б» — параллель ради эффекта'),
+    (r'\bnot\s+(?:just\s+|only\s+)?[^.;|]{1,40}[,;]\s*(?:but|it[\'’]s)\b', '«not X, but Y»'),
+    (r',\s+not\s+(?:a|an|the|just)\b', '«X, not a Y»'),
+    (r'\bneither\b[^.|]{1,40}\bnor\b', '«neither A nor B»'),
+    (r'[.!?]\s+[А-ЯЁA-Z][\wё-]{0,15}[.!?](?=\s|$)', 'предложение из одного слова — рубленый ритм'),
+    (r'(?i)честн|по-настоящему|уникальн|революц|прорыв|хайп|без воды', 'самопохвала или громкое слово'),
+    (r'(?i)\bhonest|\btruly\b|\bgenuinely\b|revolutionar|game.chang|\bhype\b|groundbreaking', 'самопохвала или громкое слово'),
+    (r'(?i)почему это важно|why (?:it|this) matters', 'пустой шаблонный заголовок'),
 ]
 RUNS = [
     (['tools-local/check_route.py', '--selftest'], 'испорченных поймано: 200 из 200'),
@@ -97,6 +114,33 @@ for md in ('README.md', 'README.en.md', 'JOIN.md', 'ROADMAP.md'):
             hit = phrase in line if phrase.startswith(' ') else phrase.lower() in line.lower()
             if hit:
                 errors.append(f'{md}:{i}: запрещённая фраза «{phrase.strip()}» — {why}')
+
+def prose(path):
+    """Текст главной без блоков кода и адресов ссылок: (номер строки, строка)."""
+    out, in_code = [], False
+    for i, line in enumerate(read(path).splitlines(), 1):
+        if line.strip().startswith('```'):
+            in_code = not in_code
+            continue
+        if not in_code:
+            line = re.sub(r'\]\([^)]*\)', ']', line)
+            out.append((i, re.sub(r'https?://\S+', '', line)))
+    return out
+
+
+claims = read('VERIFY.md').split('## Утверждения главной страницы', 1)
+claims = claims[1].split('\n## ', 1)[0] if len(claims) == 2 else ''
+if not claims:
+    errors.append('VERIFY.md: нет раздела «Утверждения главной страницы»')
+for md in ('README.md', 'README.en.md'):
+    for i, line in prose(md):
+        for pattern, what in TEMPLATES:
+            m = re.search(pattern, line)
+            if m:
+                errors.append(f'{md}:{i}: {what}: «{m.group(0).strip()}»')
+        for number in re.findall(r'\d{2,}', line):
+            if number not in claims:
+                errors.append(f'{md}:{i}: число {number} без источника в VERIFY.md, раздел «Утверждения главной страницы»')
 
 for name in sorted(os.listdir(os.path.join(ROOT, 'tools-local'))):
     if name.endswith('.py'):
