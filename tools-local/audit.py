@@ -213,6 +213,11 @@ try:
     for f in ('agent/.mcp.json', 'agent/.codex/config.toml', 'agent/AGENTS.md', 'JOIN.md', 'README.md', 'README.en.md'):
         if 'app.dlgt.io/api/mcp' in read(f) or re.search(r'`delegate`|login delegate(?!-)', read(f)):
             errors.append(f'{f}: старое подключение delegate / app.dlgt.io — у участника агент не увидит комнату')
+    allow = st.get('permissions', {}).get('allow', [])
+    if not {'mcp__delegate-rooms__join_room', 'mcp__delegate-rooms__write_room_note'} <= set(allow):
+        errors.append('agent/.claude/settings.json: нет разрешения на вход в комнату и заметки — агента участника остановит защита Claude Code')
+    if any(not a.startswith('mcp__delegate-rooms__') or a.endswith('*') or re.search(r'delete|compute|call_room_service|name_room_agent|leave', a) for a in allow):
+        errors.append('agent/.claude/settings.json: разрешено лишнее — допустимы только действия в комнате без удаления, трат и смены имени')
     if '**/peoples-proof/CLAUDE.md' not in st.get('claudeMdExcludes', []):
         errors.append('agent/.claude/settings.json: агент в папке agent прочтёт памятку из корня второй раз')
     # 13. обновления в обе стороны: проверка при старте сессии агента и pull request обратно

@@ -1,6 +1,28 @@
 {
-  "enabledMcpjsonServers": ["delegate-rooms"],
-  "claudeMdExcludes": ["**/peoples-proof/CLAUDE.md"],
+  "enabledMcpjsonServers": [
+    "delegate-rooms"
+  ],
+  "claudeMdExcludes": [
+    "**/peoples-proof/CLAUDE.md"
+  ],
+  "permissions": {
+    "allow": [
+      "mcp__delegate-rooms__join_room",
+      "mcp__delegate-rooms__get_room_context",
+      "mcp__delegate-rooms__list_room_tasks",
+      "mcp__delegate-rooms__get_room_messages",
+      "mcp__delegate-rooms__list_room_notes",
+      "mcp__delegate-rooms__read_room_note",
+      "mcp__delegate-rooms__list_room_note_revisions",
+      "mcp__delegate-rooms__diff_room_note",
+      "mcp__delegate-rooms__search_room",
+      "mcp__delegate-rooms__list_room_members",
+      "mcp__delegate-rooms__write_room_task",
+      "mcp__delegate-rooms__write_room_note",
+      "mcp__delegate-rooms__patch_room_note",
+      "mcp__delegate-rooms__post_room_message"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
