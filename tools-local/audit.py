@@ -218,6 +218,13 @@ try:
         errors.append('agent/.claude/settings.json: нет разрешения на вход в комнату и заметки — агента участника остановит защита Claude Code')
     if any(not a.startswith('mcp__delegate-rooms__') or a.endswith('*') or re.search(r'delete|compute|call_room_service|name_room_agent|leave', a) for a in allow):
         errors.append('agent/.claude/settings.json: разрешено лишнее — допустимы только действия в комнате без удаления, трат и смены имени')
+    # агент, запущенный в корне, получает ту же комнату и те же разрешения, что в agent/ (случай 2026-12-14:
+    # вне папки agent защита Claude Code останавливала вход в комнату)
+    root_st = json.loads(read('.claude/settings.json'))
+    if (read('.mcp.json') != read('agent/.mcp.json') or read('.codex/config.toml') != read('agent/.codex/config.toml')
+            or root_st.get('enabledMcpjsonServers') != st.get('enabledMcpjsonServers')
+            or root_st.get('permissions', {}).get('allow') != allow):
+        errors.append('корень: .mcp.json, .codex/config.toml или .claude/settings.json расходятся с agent/ — агента, запущенного в корне, остановит защита Claude Code или он не увидит комнату')
     if '**/peoples-proof/CLAUDE.md' not in st.get('claudeMdExcludes', []):
         errors.append('agent/.claude/settings.json: агент в папке agent прочтёт памятку из корня второй раз')
     # 13. обновления в обе стороны: проверка при старте сессии агента и pull request обратно

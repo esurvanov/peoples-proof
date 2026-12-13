@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "delegate-rooms": {
+      "type": "http",
+      "url": "https://rooms.dlgt.io/api/mcp"
+    }
+  }
+}
