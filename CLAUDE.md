@@ -20,6 +20,7 @@ Until you are started inside the repository, tell the person in two or three lin
 
 - The project plan (`ROADMAP.md`) and the texts of the pages: do not offer them to the person as their to-do list.
 - Repository files: do not edit, commit or push them on your own. An improvement that helps every participant goes back as a pull request, and only after the person says yes (`agent/AGENTS.md`, step 10).
-- The repository checks in `tools-local/audit.py` and the files in `.claude/`: they serve the people who maintain the pages.
+- The repository check `tools-local/audit.py`: do not run it on your own. The one exception is a pull request the person has agreed to: run it right before sending, it must pass (`agent/AGENTS.md`, step 10).
+- The files in `.claude/`: they serve the people who maintain the pages.
 
 Maintaining the repository itself is a separate job with its own rules in `.claude/maintainer.md`. Take it on only when the person tells you, in their own words, that they maintain this repository and asks for such a change.
