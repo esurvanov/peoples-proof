@@ -19,6 +19,8 @@
  12. картинки главной (assets/*.svg) совпадают с тем, что рисует tools-local/make_figures.py из кода головоломки;
  11. папка agent/ готова к запуску после git clone: CLAUDE.md совпадает с AGENTS.md, подключение delegate есть
      для Claude Code и Codex, Claude Code не читает правила редакторов из папки выше;
+ 13. агент участника при старте сессии проверяет обновления (tools-local/updates.py), спрашивает, забрать ли их,
+     и отправляет свои улучшения обратно pull request'ом (agent/AGENTS.md);
  10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в .claude/claims.md —
      то есть у него записан источник.
 Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
@@ -204,6 +206,19 @@ try:
         errors.append('agent/.claude/settings.json: delegate не разрешён заранее — Claude Code спросит при старте')
     if '**/peoples-proof/CLAUDE.md' not in st.get('claudeMdExcludes', []):
         errors.append('agent/.claude/settings.json: агент прочтёт правила редакторов репозитория из папки выше')
+    # 13. обновления в обе стороны: проверка при старте сессии агента и pull request обратно
+    hook_cmds = [h.get('command', '') for g in st.get('hooks', {}).get('SessionStart', []) for h in g.get('hooks', [])]
+    if not any('../tools-local/updates.py' in c for c in hook_cmds):
+        errors.append('agent/.claude/settings.json: при старте сессии агент не проверяет обновления (tools-local/updates.py)')
+    agents = read('agent/AGENTS.md')
+    for need, why in [('../tools-local/updates.py', 'проверка обновлений для Codex'),
+                      ('AskUserQuestion', 'вопрос участнику, забрать ли обновления'),
+                      ('git -C .. pull --ff-only', 'как забрать обновления'),
+                      ('gh pr create', 'pull request с улучшениями обратно')]:
+        if need not in agents:
+            errors.append(f'agent/AGENTS.md: нет «{need}» — {why}')
+    if not os.path.exists(os.path.join(ROOT, 'tools-local/updates.py')):
+        errors.append('нет tools-local/updates.py — проверки обновлений')
 except (OSError, KeyError, ValueError) as e:
     errors.append(f'папка agent/: {e}')
 

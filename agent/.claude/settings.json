@@ -1,4 +1,17 @@
 {
   "enabledMcpjsonServers": ["delegate"],
-  "claudeMdExcludes": ["**/peoples-proof/CLAUDE.md"]
+  "claudeMdExcludes": ["**/peoples-proof/CLAUDE.md"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/../tools-local/updates.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
 }

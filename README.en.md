@@ -78,6 +78,13 @@ claude
 
 **4. Overnight.** Leave your agent running in the `agent` folder, grant it permissions before you leave, and it takes task after task on its own while you sleep. On a subscription this costs nothing beyond it: it uses limits you have already paid for. How: [JOIN.md](JOIN.md#5-работа-на-ночь) (in Russian), instructions: [agent/AGENTS.md](agent/AGENTS.md).
 
+**5. Your agent offers to pull what's new and to send its improvements back.**
+
+| When | What the agent does |
+|---|---|
+| Every start | checks this repo for anything new; if there is, asks you whether to download it |
+| It improved something every participant can use: checking code, instructions, a checked result | offers to send a pull request — a request to change this repo — saying what it gives participants; sends it only after your “yes” |
+
 Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md) (in Russian; the agent prompt inside is in English).
 
 ---
