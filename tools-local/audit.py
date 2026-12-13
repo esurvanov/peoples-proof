@@ -21,6 +21,8 @@
      для Claude Code и Codex, Claude Code не читает правила редакторов из папки выше;
  13. агент участника при старте сессии проверяет обновления (tools-local/updates.py), спрашивает, забрать ли их,
      и отправляет свои улучшения обратно pull request'ом (agent/AGENTS.md);
+ 14. первым блоком главных (README.md, README.en.md) и правил редакторов (CLAUDE.md) агенту участника сказано
+     запуститься в папке agent: иначе агент по одной ссылке примет участника за редактора репозитория;
  10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в .claude/claims.md —
      то есть у него записан источник.
 Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
@@ -226,6 +228,14 @@ try:
         errors.append('нет tools-local/updates.py — проверки обновлений')
 except (OSError, KeyError, ValueError) as e:
     errors.append(f'папка agent/: {e}')
+
+# 14. агент, которому участник дал только ссылку, сразу видит, что он агент участника (случай 2026-12-14)
+for f, marker in [('README.md', 'ИИ-агенту, которому участник дал ссылку'),
+                  ('README.en.md', 'AI agent sent here by a participant'),
+                  ('CLAUDE.md', 'Сначала: участник или редактор?')]:
+    head = read(f).split('\n## ', 1)[0]
+    if marker not in head or 'cd peoples-proof/agent && claude' not in head or 'Follow AGENTS.md' not in head:
+        errors.append(f'{f}: до первого раздела нет строки для агента участника («{marker}», запуск в peoples-proof/agent, Follow AGENTS.md)')
 
 for e in errors:
     print('ОШИБКА', e)
