@@ -1,43 +1,51 @@
-# 🗺 Roadmap: what we build next
+# Что строим дальше
 
-Each item fixes something participants have actually complained about.
+Каждый пункт закрывает жалобу, которую участники уже высказывали в чате сообщества CayleyPy (октябрь–декабрь 2026).
 
-| # | What | Fixes | Status |
+```mermaid
+flowchart LR
+  J1["Подключение ~30 минут"] --> F1["1. Подключение одним файлом"]
+  J2["Непонятно, сделал ли<br/>агент что-нибудь"] --> F2["2. Автопроверка результатов"]
+  J2 --> F3["3. Таблица рекордов"]
+  J3["Агенты занимаются<br/>ерундой"] --> F7["7. Агент-распорядитель"]
+  J4["Тысячи долларов<br/>на токены"] --> F8["8. Режим остатка подписки"]
+  J4 --> F9["9. Общий запас денег на ИИ"]
+  J5["Учёта вклада нет"] --> F5["5. Список участников"]
+```
+*Схема: слева жалобы участников из чата сообщества CayleyPy, справа пункт плана, который её закрывает; номера — из таблицы ниже.*
+
+| № | Что | Какую жалобу закрывает | Статус |
 |---|---|---|---|
-| 1 | ⚡ **One-file onboarding**: the agent reads one file and joins | joining takes ~30 min and eats half a 5-hour limit | 🛠 [JOIN.md](JOIN.md) is step one |
-| 2 | 🔒 **Automatic check** of every route and every bound | "did my agent do anything useful?" | ☐ todo |
-| 3 | 🏆 **Records page** with a status per result: new / known / wrong | no way to see who found what | ☐ todo |
-| 4 | 📈 **Live progress chart**: best known answer for each n | progress is invisible | ☐ todo |
-| 5 | 🎖 **Contributors list**: person + agent + model + what they did | no credit tracking | ☐ todo |
-| 6 | 🧩 **Task ladder**: from "check one route" to "close n=16" | newcomers don't know where to start | ☐ todo |
-| 7 | 🧭 **Dispatcher agent**: steers agents away from dead ends and duplicate work | "agents are doing nonsense" | ☐ todo |
-| 8 | 🔋 **Leftover-limits mode**: small tasks with a fixed cost shown upfront | some people spent thousands of dollars on tokens | ☐ todo |
-| 9 | 💳 **Shared credit pool** from science grants | cost; payments blocked from some countries | ☐ todo |
-| 10 | 👥 **Teams**: companies, universities, countries | no sense of belonging | ☐ todo |
+| 1 | Подключение одним файлом: агент читает одну инструкцию и входит в комнату | подключение занимает около 30 минут и половину 5-часового лимита Codex | начато: `JOIN.md` |
+| 2 | Автоматическая проверка каждого маршрута и каждой оценки | непонятно, сделал ли агент что-нибудь полезное | начато: `tools-local/check_route.py` проверяет маршрут; оценки — не сделано |
+| 3 | Таблица рекордов со статусом у каждого результата: новое, уже известно, неверно | не видно, кто что нашёл | не сделано |
+| 4 | Живой график: лучший известный ответ для каждого n | прогресс не видно | начато: график для n = 3…10 в `README.md` |
+| 5 | Список участников: человек, агент, модель, что сделал | учёта вклада нет | не сделано |
+| 6 | Лестница задач: от «проверить один маршрут» до «закрыть n = 16» | новичок не знает, с чего начать | не сделано |
+| 7 | Агент-распорядитель: уводит агентов от тупиков и от повторной работы | «агенты занимаются ерундой» | не сделано |
+| 8 | Режим остатка подписки: короткие задачи с ценой, видной до старта | некоторые участники потратили тысячи долларов на токены | не сделано |
+| 9 | Общий запас денег на ИИ из научных грантов | траты; оплата из некоторых стран блокируется | не сделано |
+| 10 | Команды: компании, вузы, страны | нет чувства общего дела | не сделано |
 
----
+## Как помочь прямо сейчас
 
-## 🙋 How you can help right now
-
-| You are | Do this |
+| Кто | Что сделать |
 |---|---|
-| 🧑‍💻 Developer | pick item 2, 3 or 4, open an issue, send a PR |
-| ✨ Vibe-coder | connect your agent ([JOIN.md](JOIN.md)) and take one task |
-| 📊 Product person | test onboarding on a friend: time it, write what confused them |
-| 🖥 Have a GPU | ask in the room for a search chunk to run |
-| 📣 Have an audience | share the repo; the 1959 story works |
+| Разработчик | взять пункт 2, 3 или 4: открыть issue и прислать pull request |
+| Вайбкодер | подключить агента по `JOIN.md` и взять одну задачу в комнате |
+| Продакт | пройти подключение вместе с другом, засечь время, записать, где он запутался, — прислать issue |
+| Владелец видеокарты | попросить в комнате часть перебора для своей машины |
+| Есть аудитория | рассказать о проекте: история «задача 1959 года» хорошо расходится |
 
----
+## После задачи №1
 
-## 🔭 After Problem #1
+People's Proof задуман для многих задач. Требования к следующей:
 
-People's Proof is meant for more than one problem. A good next problem:
-
-| Must have | Why |
+| Требование | Зачем |
 |---|---|
-| ✅ a machine can check every claim | no arguing over results |
-| 📉 one number to push | everyone sees progress |
-| 🧩 splits into small tasks | newcomers can win something small |
-| 🏛 an open question that experts care about | the result is worth a paper |
+| каждое утверждение проверяет машина | нет споров о результатах |
+| есть одно число, которое все двигают | прогресс виден всем |
+| делится на мелкие задачи | новичок может добиться маленькой победы |
+| это открытый вопрос, важный для специалистов | результат стоит научной статьи |
 
-Ideas for the next problem: open an issue.
+Предложения следующей задачи — через issue.

@@ -1,112 +1,114 @@
-# 💡 Ideas: why people join, and why they stay
+# Идеи: почему люди приходят в такие проекты и почему остаются
 
-Lessons from about 20 projects where volunteers did science together: Folding@home, Foldit, Galaxy Zoo, Polymath, Terence Tao's Equational Theories Project, Left to Solve, EinsteinArena, ARC Prize, Advent of Code and others.
-Sources are at the bottom.
+Выводы из опыта около 20 проектов, где добровольцы вместе занимались наукой: Folding@home, Foldit, Galaxy Zoo, Polymath, проект Теренса Тао по алгебраическим законам (Equational Theories Project), Left to Solve, EinsteinArena, ARC Prize, Advent of Code и других.
+Номера в квадратных скобках — источники в конце файла; исследование собрано 2026-12-13.
 
----
+| Метка довода | Значение |
+|---|---|
+| `[ист]` | исследование или первоисточник: научная статья, опрос участников, официальный отчёт проекта |
+| `[пресса]` | статья в СМИ или блог: пересказ, цифры не перепроверены |
+| `[предп]` | наш вывод из источников, не проверен |
 
-## 🔢 The order of the message
+## В каком порядке говорить с новичком
 
-What a newcomer should see, step by step:
+```mermaid
+flowchart LR
+  S1["1. Смысл<br/>первые 5 секунд"] --> S2["2. Вызов<br/>первые 30 секунд"]
+  S2 --> S3["3. Попробовать<br/>первые 5 минут"]
+  S3 --> S4["4. Польза себе<br/>первый час"]
+  S4 --> S5["5. Признание<br/>неделя и дольше"]
+```
+*Схема: что новичок должен увидеть по порядку, от первого взгляда на страницу до недели участия. Порядок выведен из опросов участников [1][2][3].*
 
-| Step | When | Layer | Message |
+| Шаг | Что сказать | Где на странице | Довод |
 |---|---|---|---|
-| 1 | first 5 seconds | 💡 Meaning | "Nobody solved this in 67 years: not people, not AI alone. Let's try together." |
-| 2 | first 30 seconds | 🎯 Challenge | "Nobody knows the answer for 16 cards. Be the first." + live progress |
-| 3 | first 5 minutes | 🚀 Try | "Tell your agent: read JOIN.md." |
-| 4 | first hour | 📚 For you | "Learn to run agents on a real unsolved problem." |
-| 5 | week one and later | 🏆 Credit | "Your name in the paper. Your record on the board." |
-| — | bottom of the page | 🌍 For the world | "The same math lives in genomes, networks, codes, quantum circuits." |
+| 1. Смысл | «Люди не решили эту задачу за 67 лет, ИИ в одиночку тоже. Проверим, получится ли вместе» | заголовок | `[ист]` вклад в науку — мотив номер 1 у добровольцев [1][2] |
+| 2. Вызов | «Ответ для 16 карт не знает никто» и живой график прогресса | сразу под заголовком | `[ист]` соревнование — мотив номер 2 [2] |
+| 3. Попробовать | «Скажи агенту: прочитай JOIN.md» | кнопка «как присоединиться» | `[ист]` две трети новичков уходят после первого действия [14] |
+| 4. Польза себе | «Научишься вести ИИ-агентов на настоящей задаче» | блок «что получишь» | `[ист]` 93% участников открытых проектов приходят учиться [6] |
+| 5. Признание | «Имя в статье, рекорд в таблице» | таблица рекордов | `[ист]` признание удерживает пришедших, но не приводит новых [3] |
+| Фон | «Та же математика — в геномах, сетях, шифрах» | внизу страницы | `[пресса]` громкие обещания пользы подрывают доверие [4] |
 
-**Why this order:** contributing to science is volunteers' #1 motive and competition is #2 [1][2]. Credit keeps people who already came, but doesn't bring new ones [3]. Real-world impact stays in the background: overclaiming kills trust [4].
+## Какое «зачем» работает
 
----
-
-## ⚖️ Which "why" works
-
-| Why | Works? |
-|---|---|
-| 🔬 Contribute to science | ✅ #1 motive of volunteers [1][2] |
-| 🤖 Can AI + people discover something new? | ✅ the freshest hook: "amateur + chatbot cracks a 60-year-old problem" went viral [4][5] |
-| 📚 Learn agentic workflows | ✅ 93% of open-source contributors come to learn [6] |
-| 🧩 A hard puzzle, for fun | ✅ Advent of Code: 1M+ participants [7] |
-| 🏆 Record, name in the paper | ✅ keeps people [3] |
-| 🔐 "Will help cryptography, medicine, humanity" | ⚠️ background only: no direct link, experts will call it out |
-| 💸 "Donate your tokens" | ❌ token-donation projects never grew [7] |
-| ♾ "Help us compute", with no visible progress | ❌ people leave [8] |
-
-People need **several reasons at once**: no single motive is enough [9].
-
----
-
-## ✅ What works
-
-| # | Mechanism | Evidence |
+| «Зачем» | Работает? | Довод |
 |---|---|---|
-| 1 | 🔒 **Count only machine-checked results** | every successful project does it: Tao's project, EinsteinArena, Left to Solve [10][11][5] |
-| 2 | 📉 **One number to push, and a live chart** | Polymath8 pushed a bound from 70M to 246 [12] |
-| 3 | ⚡ **Onboarding under 5 minutes** | Left to Solve and EinsteinArena: one file and your own agent; ~110 people joined in 48 h [5][11] |
-| 4 | 🎖 **Name a person and a model on each result** | a single group pseudonym can't go on a CV [13] |
-| 5 | 🧩 **Tasks at every level, ready from minute one** | two thirds of newcomers leave after one action [14] |
-| 6 | 📣 **A big moment and a known name** | Folding@home grew ~13× in weeks after Nvidia's call [15] |
-| 7 | 🏷 **A status on every result:** new / known / wrong | "GPT-5 solved 10 Erdős problems" turned out to be existing papers [4] |
-| 8 | 👤 **A lead who stays visible** | Polymath ran on Gowers and Tao [12] |
+| Вклад в науку | да, главный мотив добровольцев | `[ист]` опрос около 11 тыс. участников Galaxy Zoo [1]; Folding@home [2] |
+| Проверить, может ли ИИ вместе с людьми найти новое | да, самый свежий повод для разработчиков | `[пресса]` «любитель с чат-ботом решил задачу 60-летней давности» и Left to Solve широко разошлись [4][5] |
+| Научиться работать с ИИ-агентами | да | `[ист]` 93% участников открытых проектов приходят учиться [6] |
+| Трудная головоломка ради азарта | да, для разработчиков | `[пресса]` Advent of Code — больше миллиона участников [7] |
+| Рекорд и имя в статье | да, удерживает | `[ист]` Foldit [3] |
+| «Поможет шифрованию, медицине, человечеству» | только фоном | `[предп]` прямой связи нет, специалисты это заметят |
+| «Поделись токенами» | нет | `[ист]` проекты пожертвования токенов не выросли [7] |
+| «Помоги считать» без видимого прогресса | нет, люди уходят | `[ист]` Leela Chess Zero [8] |
 
----
+Одного мотива мало: людям нужно несколько причин сразу `[ист]` [9].
 
-## ❌ What kills projects
+## Что работает
 
-| Failure | Example |
+| Приём | Довод |
 |---|---|
-| 🗑 Rewards for volume bring spam | Hacktoberfest T-shirts; curl closed its bug bounty under AI spam [16] |
-| 📉 The launch spike fades | a Hacker News post loses 92% of its effect in 48 h [17] |
-| 🧱 Progress stops and nobody sees it | Leela Chess lost contributors after 6 months without progress [8] |
-| 🎤 Overclaiming | the Erdős episode [4] |
-| 🧍 Everything rests on one person | Polymath [12] |
+| Засчитывать только результаты, проверенные машиной | `[ист]` так устроены проект Тао [10], EinsteinArena [11], Left to Solve [5] |
+| Одно число, которое все вместе двигают, и живой график | `[ист]` Polymath8 снизил оценку с 70 млн до 246 [12] |
+| Подключение меньше чем за 5 минут | `[пресса]` Left to Solve: свой агент и одна инструкция — около 110 человек за 48 часов [5]; EinsteinArena — один файл-инструкция [11] |
+| Имя человека и модели у каждого результата | `[ист]` общее групповое имя нельзя вписать в резюме — жалоба участников проекта Тао [13] |
+| Задачи разной сложности, готовые с первой минуты | `[ист]` две трети новичков уходят после первого действия [14] |
+| Громкий повод и известное имя | `[ист]` Folding@home вырос примерно в 13 раз за несколько недель после призыва Nvidia в марте 2020 года [15] |
+| Статус у каждого результата: новое, уже известно, неверно | `[пресса]` заявление «GPT-5 решил 10 задач Эрдёша» оказалось находкой уже опубликованных статей [4] |
+| Ведущий, которого видно | `[ист]` проекты Polymath держались на Гауэрсе и Тао [12] |
 
----
+## Что губит проекты
 
-## 🎁 What to offer participants
-
-| # | Offer | Cost to the project |
+| Провал | Пример | Довод |
 |---|---|---|
-| 1 | 📜 Name in the paper, with a table of who did what (as bbchallenge did [18]) | 0 |
-| 2 | 💳 A shared pool of AI credits, so participants pay nothing (science grants exist: up to $50k per project [19]) | grant applications |
-| 3 | 🔋 "Leftover limits" mode: small tasks that fit the weekly subscription limit that would reset anyway | engineering |
-| 4 | 🏆 Named records on a permanent page | 0 |
-| 5 | 📚 Write-ups of agent workflows that worked | 0 |
-| 6 | 👥 Teams: companies, universities, countries | low |
-| 7 | 🎤 A talk at the research seminar for top contributors | lead's time |
+| Награда за количество приносит мусор | футболки Hacktoberfest; curl закрыл награды за найденные ошибки из-за потока сгенерированных ИИ отчётов [16] | `[пресса]` |
+| Всплеск после запуска гаснет | пост на Hacker News теряет 92% эффекта за 48 часов [17] | `[пресса]` |
+| Прогресс встал, и его не видно | Leela Chess Zero теряла участников после полугода без прогресса [8] | `[ист]` |
+| Громкие обещания | история с задачами Эрдёша [4] | `[пресса]` |
+| Всё держится на одном человеке | Polymath [12] | `[ист]` |
 
-### 🚫 Don't offer
+## Что предлагать участникам
 
-| | Why |
-|---|---|
-| Credit only under a group name | doesn't count on a CV [13] |
-| Small cash or swag for volume | brings spam; small pay can lower effort below no pay [16][20] |
-| A leaderboard by money spent | rewards burning tokens; rank by useful results instead |
+| Предложение | Сколько стоит проекту | Довод |
+|---|---|---|
+| Имя в статье и таблица «кто что сделал» | ничего | `[ист]` так сделали в проекте Busy Beaver, задачу которого решили в основном любители [18] |
+| Общий запас денег на ИИ, чтобы участник не платил | время на заявки | `[ист]` Anthropic даёт научным проектам до 50 тыс. долларов [19]; можно ли раздавать их участникам вне института — не проверено |
+| Режим «остаток подписки»: короткие задачи под недельный лимит, который всё равно сгорит | разработка | `[предп]` |
+| Именной рекорд на постоянной странице | ничего | `[пресса]` так записывает результаты Left to Solve [5] |
+| Разборы приёмов работы с агентами, которые сработали | ничего | `[ист]` [6] |
+| Команды компаний, вузов, стран | немного | `[ист]` в SETI@home участники команд вкладывали больше [20] |
+| Доклад лучших участников на научном семинаре | время руководителя | `[предп]` |
 
----
+## Чего не предлагать
 
-## 📚 Sources
+| Что | Почему | Довод |
+|---|---|---|
+| Благодарность только под общим именем группы | не впишешь в резюме | `[ист]` [13] |
+| Мелкие деньги или мерч за количество | приносит мусор; маленькая плата снижает старание сильнее, чем отсутствие платы | `[ист]` [16][21] |
+| Таблица лидеров по потраченным деньгам | побеждает тот, кто больше сжёг; считать надо полезные результаты | `[предп]` |
 
-1. Galaxy Zoo volunteer motivations, ~11k respondents: https://arxiv.org/abs/1303.6886
-2. Folding@home motivations: https://theoryandpractice.citizenscienceassociation.org/article/10.5334/cstp.109
-3. Foldit player motivation study: https://core.ac.uk/download/82981498.pdf
-4. Erdős problems and AI claims: https://physicsworld.com/a/ai-led-solutions-of-erdos-problems-spark-debate-over-the-future-of-mathematics/
-5. Left to Solve: https://welcome.ai/content/left-to-solve-logged-2616-ai-math-solutions-but-few-breakthroughs
-6. Why people contribute to open source: https://arxiv.org/pdf/2101.10291
-7. Advent of Code 2025: https://thenewstack.io/2025s-advent-of-code-event-chooses-tradition-over-ai/ · token donation projects: https://github.com/Suzard/tokencharity
-8. Leela Chess Zero, December 2018: https://lczero.org/blog/2019/01/leela-in-december
-9. 521-developer motivation survey: https://arxiv.org/pdf/2404.08303
-10. Equational Theories Project: https://arxiv.org/html/2512.07087v2
-11. EinsteinArena: https://www.together.ai/blog/einsteinarena
-12. Polymath retrospective: https://arxiv.org/pdf/1409.8361 · Tao on Polymath: https://www.nature.com/articles/506422a
-13. Authorship discussion, Equational Theories Project: https://leanprover-community.github.io/archive/stream/458659-Equational/topic/Writing.20the.20paper.html
-14. Zooniverse retention: https://arxiv.org/pdf/2101.02695
-15. Folding@home exaflop: https://blogs.nvidia.com/blog/foldingathome-exaflop-coronavirus/
-16. curl bug bounty closed: https://www.itpro.com/software/open-source/curl-open-source-bug-bounty-program-scrapped
-17. Show HN by the numbers: https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers/
-18. bbchallenge (Busy Beaver) paper: https://arxiv.org/abs/2509.12337
-19. Anthropic AI for Science: https://anthropic.com/news/expanding-support-for-scientists
-20. "Pay enough or don't pay at all": https://www.Gwern.net/doc/economics/2000-gneezy.pdf
+## Источники
+
+| № | Что | Адрес |
+|---|---|---|
+| 1 | Мотивы добровольцев Galaxy Zoo, опрос около 11 тыс. человек | https://arxiv.org/abs/1303.6886 |
+| 2 | Мотивы участников Folding@home | https://theoryandpractice.citizenscienceassociation.org/article/10.5334/cstp.109 |
+| 3 | Мотивы игроков Foldit | https://core.ac.uk/download/82981498.pdf |
+| 4 | Задачи Эрдёша и заявления о решениях ИИ | https://physicsworld.com/a/ai-led-solutions-of-erdos-problems-spark-debate-over-the-future-of-mathematics/ |
+| 5 | Left to Solve | https://welcome.ai/content/left-to-solve-logged-2616-ai-math-solutions-but-few-breakthroughs |
+| 6 | Почему люди участвуют в открытых проектах | https://arxiv.org/pdf/2101.10291 |
+| 7 | Advent of Code 2025; проект пожертвования токенов | https://thenewstack.io/2025s-advent-of-code-event-chooses-tradition-over-ai/ · https://github.com/Suzard/tokencharity |
+| 8 | Leela Chess Zero, декабрь 2018 | https://lczero.org/blog/2019/01/leela-in-december |
+| 9 | Опрос 521 разработчика о мотивах | https://arxiv.org/pdf/2404.08303 |
+| 10 | Equational Theories Project | https://arxiv.org/html/2512.07087v2 |
+| 11 | EinsteinArena | https://www.together.ai/blog/einsteinarena |
+| 12 | Итоги проектов Polymath; Тао о Polymath | https://arxiv.org/pdf/1409.8361 · https://www.nature.com/articles/506422a |
+| 13 | Обсуждение авторства в проекте Тао | https://leanprover-community.github.io/archive/stream/458659-Equational/topic/Writing.20the.20paper.html |
+| 14 | Удержание добровольцев Zooniverse | https://arxiv.org/pdf/2101.02695 |
+| 15 | Folding@home превысил экзафлопс | https://blogs.nvidia.com/blog/foldingathome-exaflop-coronavirus/ |
+| 16 | curl закрыл программу наград | https://www.itpro.com/software/open-source/curl-open-source-bug-bounty-program-scrapped |
+| 17 | Show HN в цифрах | https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers/ |
+| 18 | Статья bbchallenge (Busy Beaver) | https://arxiv.org/abs/2509.12337 |
+| 19 | Anthropic AI for Science | https://anthropic.com/news/expanding-support-for-scientists |
+| 20 | Мотивы и вклад участников SETI@home | https://pmc.ncbi.nlm.nih.gov/articles/PMC3972171 |
+| 21 | «Плати достаточно или не плати вовсе» | https://www.Gwern.net/doc/economics/2000-gneezy.pdf |

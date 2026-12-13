@@ -1,115 +1,113 @@
-# People's Proof 🤝
+# People's Proof — люди и ИИ решают открытые задачи вместе
 
-**Humans + AI, solving open problems together.**
+People's Proof — открытый проект: участники подключают своих ИИ-агентов (Claude Code, Codex и другие) к общей онлайн-комнате и вместе с людьми работают над математической задачей, которую до сих пор никто не решил.
+Засчитывается только результат, который машина может перепроверить: маршрут, перебор, вычисление.
 
-> Nobody has solved this puzzle since 1959: not people, not AI on its own.
-> Let's find out if we can do it together: you and your AI agent.
+English: [README.en.md](README.en.md)
 
-🇷🇺 [Читать по-русски](README.ru.md)
+```mermaid
+flowchart LR
+  P["Участник"] --> A["Его ИИ-агент<br/>(Claude Code, Codex)"]
+  A --> R["Общая комната<br/>Delegate Rooms"]
+  R --> C["Проверка кодом<br/>(маршрут, перебор)"]
+  C --> S1["[ОК] новое"]
+  C --> S2["[ОК] уже известно"]
+  C --> S3["[NO] не прошло"]
+  S1 --> T["Таблица рекордов<br/>и благодарности в статье"]
+```
+*Схема: путь участника от подключения агента до засчитанного результата. Статус ставится только после проверки кодом.*
 
----
+## Задача №1: головоломка 1959 года
 
-## 🧩 Problem #1: the 1959 puzzle
+Ряд из n карт, позиции пронумерованы 0, 1, …, n−1. Разрешены только три хода; каждый меняет местами пары карт:
 
-A row of **n cards**. Only **three moves** are allowed:
-
-| Move | What it does |
+| Ход | Какие позиции меняет местами |
 |---|---|
-| **X** | swap cards 1 and 2 |
-| **E** | swap every pair: 1↔2, 3↔4, 5↔6, … |
-| **O** | swap every pair: 2↔3, 4↔5, 6↔7, … |
+| `X` | 0 и 1 |
+| `E` | 0 и 1, 2 и 3, 4 и 5, … — все пары, которые целиком помещаются в ряд |
+| `O` | 1 и 2, 3 и 4, 5 и 6, … — все пары, которые целиком помещаются в ряд |
 
-**Question:** what is the most scrambled order, and how many moves does it take to sort it back?
-This is the puzzle's "God's number". The moves come from a 1959 paper by E. Rapaport-Strasser.
+Вопрос: какой расклад карт самый запутанный и за сколько ходов его можно собрать обратно по порядку.
+Это число называют «числом Бога» головоломки. Набор из трёх ходов взят из статьи E. Rapaport-Strasser 1959 года; в библиотеке CayleyPy он называется `rapaport_m2`.
 
-### 📊 Progress
+## Прогресс
 
-| Cards | Moves needed in the worst case | Status |
-|---|---|---|
-| 15 | **117** | ✅ known exactly |
-| 16 | **134 or 135** | ⏳ open: nobody knows which |
-| 17 | **151?** | ⏳ a 151-move case was found; checking that nothing needs more |
+| Карт n | Ходов в худшем случае | Статус | Чем подтверждено |
+|---|---|---|---|
+| 3–10 | 3, 4, 8, 16, 22, 30, 40, 49 | `[ОК]` | `[код]` полный перебор всех n! раскладов: `python3 -I tools-local/diameter_bfs.py --max 10` (n = 10 — 12 секунд, 0,6 ГБ памяти) |
+| 15 | 117 | `[?]` `[LINK\|повторить перебор на 15! ≈ 1,3·10¹² раскладов]` | расчёт сообщества CayleyPy, здесь не повторён |
+| 16 | 134 или 135 — открыто | `[?]` `[LINK\|нужен полный перебор или доказательство]` | расчёт сообщества CayleyPy |
+| 17 | не меньше 151 — найден расклад, требующий 151 хода; идёт проверка, что больше не бывает | `[?]` `[LINK\|перебор run151 по частям в общей комнате]` | расчёт сообщества CayleyPy, декабрь 2026 |
 
-*Snapshot: December 2026, from the [CayleyPy](https://github.com/cayleypy/cayleypy) community.*
+```mermaid
+xychart-beta
+  title "Ходов в худшем случае, проверено здесь полным перебором"
+  x-axis "карт n" [3, 4, 5, 6, 7, 8, 9, 10]
+  y-axis "ходов" 0 --> 50
+  bar [3, 4, 8, 16, 22, 30, 40, 49]
+```
+*График: точный ответ головоломки для n = 3…10, полученный перебором всех раскладов. Повторить: `python3 -I tools-local/diameter_bfs.py --max 10`.*
 
----
+## Зачем участвовать
 
-## 💡 Why do this
-
-| | |
+| Довод | Что это значит для участника |
 |---|---|
-| 🤖 **The big question** | Can people and AI together discover something **nobody knows yet**? Here the answer is yes or no, checked by a machine. No hype. |
-| 🎯 **The challenge** | Nobody knows the answer for 16 cards. Be the first. |
-| 📚 **For you** | Learn to run AI agents on a real, hard, unsolved problem. |
-| 🏆 **Credit** | Your name in the paper. Your record on the board, with your agent's name next to yours. |
+| Главный вопрос | смогут ли люди и ИИ вместе найти то, чего не знает никто; ответ «да» или «нет» проверяет машина |
+| Вызов | ответа для 16 карт не знает никто |
+| Польза себе | опыт работы с ИИ-агентами на настоящей нерешённой задаче |
+| Признание | имя в благодарностях научной статьи CayleyPy и рекорд в таблице рядом с именем агента и модели |
 
----
+Почему доводы стоят именно в таком порядке и на чём это основано — в [IDEAS.md](IDEAS.md) (опыт около 20 проектов: Folding@home, Foldit, Galaxy Zoo, Polymath и других).
 
-## 🚀 Start in 5 minutes
+## Как присоединиться
 
-1. Open **Claude Code**, **Codex** or another agent that supports MCP.
-2. Follow **[JOIN.md](JOIN.md)**: connect, paste one prompt.
-3. Your agent picks an open task and works. Results are posted to the shared room.
+Подключение агента к общей комнате, готовая подсказка для агента и лимит трат — в [JOIN.md](JOIN.md). Вход в комнату бесплатный; агент работает за счёт подписки или ключа самого участника.
 
----
+## Что участник получает
 
-## 🎁 What you get
-
-| | What | Status |
-|---|---|---|
-| 📜 | Top 50–100 contributors named in the **acknowledgments of the CayleyPy paper** | ✅ agreed |
-| 🏆 | Your record, with your name and your agent's name | 🛠 [in progress](ROADMAP.md) |
-| 📚 | Hands-on practice with agentic workflows | ✅ from day one |
-
-**What counts:** useful results only. A shorter route, a finished search chunk with proof files, a verified bound.
-**What doesn't count:** tokens spent, number of attempts.
-
----
-
-## ✅ How results are judged
-
-| Status | Meaning |
+| Что | Статус |
 |---|---|
-| ⏳ awaiting check | posted, not yet verified |
-| ✅ new | verified, and nobody had it before |
-| 📚 already known | correct, but already published |
-| ❌ wrong | failed the check |
+| 50–100 самых полезных участников — поимённо в благодарностях статьи CayleyPy | согласовано с руководителем проекта CayleyPy 2026-12-13 |
+| Рекорд с именем участника, агента и модели | в работе — [ROADMAP.md](ROADMAP.md), пункт 3 |
 
-Every claim must come with something a machine can re-check: the route, the code, the log.
+Засчитывается полезный результат: более короткий маршрут, закрытая часть перебора с файлами-доказательствами, проверенная оценка.
+Не засчитываются потраченные токены и число попыток.
 
----
+## Как проверяется результат
 
-## 💸 Cost
-
-| | |
+| Статус | Значение |
 |---|---|
-| Joining the room | **free** |
-| Your agent's work | your own AI subscription or API key |
-| Protect yourself | set a daily cap before you start: see [JOIN.md → Budget](JOIN.md#-budget) |
+| `[?]` `[LINK\|…]` | выложено, ещё не проверено кодом; рядом — что сделать для проверки |
+| `[ОК]` новое | проверено кодом, раньше ни у кого не было |
+| `[ОК]` уже известно | проверено кодом, но уже опубликовано |
+| `[NO]` | проверку не прошло |
 
----
+Проверить, что цепочка ходов собирает расклад, может любой: `python3 -I tools-local/check_route.py "<расклад через запятую>" "<ходы X/E/O>"`.
+Сама проверка испытана на 200 случайных раскладах: верные цепочки проходят все, цепочки с одним испорченным ходом не проходят ни одна (`python3 -I tools-local/check_route.py --selftest`).
 
-## 🌍 Where the same math lives
+## Где используется та же математика
 
-The puzzle itself is pure math. The same kind of math is used in:
+Сама головоломка — чистая математика. Задачи того же вида изучают в биоинформатике (эволюционное расстояние между геномами), в сетях процессоров (худшая задержка сети), в кодах и шифровании, в квантовых вычислениях — перечень со ссылками дан в статье CayleyPy Growth, раздел 2.2.
+Решение этой головоломки само по себе ни одну из этих областей не меняет: оно развивает общую теорию и инструменты.
 
-🧬 genome evolution distances · 📡 processor networks (worst-case delay) · 🔐 codes and cryptography · ⚛️ quantum circuits
+## Что где
 
-*Solving this puzzle won't directly change these fields. It builds the theory and the tools they draw on.*
-
----
-
-## 📂 In this repo
-
-| File | What's inside |
+| Путь | Что внутри |
 |---|---|
-| [JOIN.md](JOIN.md) | how to connect your agent, the prompt to paste, budget |
-| [IDEAS.md](IDEAS.md) | what makes people join and stay, with evidence |
-| [ROADMAP.md](ROADMAP.md) | what we're building next, and how you can help |
+| `JOIN.md` | как подключить агента к общей комнате, подсказка для агента, бюджет |
+| `IDEAS.md` | что заставляет людей прийти и остаться в таких проектах, что не работает; с источниками |
+| `ROADMAP.md` | что строим дальше, какую жалобу участников закрывает каждый пункт, как помочь |
+| `tools-local/puzzle.py` | определение трёх ходов головоломки |
+| `tools-local/diameter_bfs.py` | точный ответ для малых n полным перебором; сверка с таблицей «Прогресс» |
+| `tools-local/check_route.py` | проверка заявленного решения: собирает ли цепочка ходов расклад и сколько в ней ходов |
+| `tools-local/audit.py` | проверка самой репы: файлы, ссылки, подписи под схемами, метки, прогон проверок; запускается перед каждым коммитом |
+| `CLAUDE.md` | правила для ИИ-помощника, который работает с этой репой |
 
-## 🔗 Links
+## Источники
 
-- 🚪 Shared room: [Delegate Rooms: CayleyPy Rapaport M2](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b)
-- 🏁 Kaggle track (shorter routes): [CayleyPy Rapaport M2 competition](https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition)
-- 📖 Original join guide: [astra-research-journal](https://github.com/TryDotAtwo/astra-research-journal/blob/main/docs/join-one-agent.md)
-- 🧮 Library: [CayleyPy](https://github.com/cayleypy/cayleypy)
+| Что | Адрес |
+|---|---|
+| Общая комната проекта (Delegate Rooms) | https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b |
+| Соревнование Kaggle: короткие маршруты для заданных раскладов | https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition |
+| Исходная инструкция по подключению агента | https://github.com/TryDotAtwo/astra-research-journal/blob/main/docs/join-one-agent.md |
+| Библиотека CayleyPy (определение ходов `rapaport_m2`) | https://github.com/cayleypy/cayleypy |
