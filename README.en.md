@@ -34,16 +34,19 @@ Example with 4 cards: `3 1 4 2` becomes `1 2 3 4` in two moves — first `E` (gi
 
 ## Why look for this answer
 
-| Where such an answer was sought before | What is known |
+| A similar problem | What is known |
 |---|---|
-| **Rubik's cube** | how many moves the most scrambled cube needs — 20; found in 2010, the search took about 35 CPU-years on Google's computers |
-| **A stack of pancakes** | the same question for flipping a stack — the subject of Bill Gates's only well-known research paper (1979); there is still no general formula |
-| **Networks of processors** | such puzzles were proposed as a network model (1989): an order is a node, a move is a link; the worst-case number of moves is how many hops the farthest message needs |
+| **Rubik's cube** | the worst case is 20 moves. Proving it in 2010 meant checking every position: about 35 CPU-years on Google's computers |
+| **Pancake sorting** | you may only flip the top of the stack. Bill Gates wrote his only well-known research paper about it in 1979; there is still no exact formula |
+| **A server network** | in 1989 such puzzles were proposed as a network layout: an order is a server, a move is a link. The worst case is how many hops the farthest message needs |
 
-| What an answer here gives | How |
+| Here | What it looks like |
 |---|---|
-| **Math** | the next exact number in the sequence 3, 4, 8, 16, 22, 30, 40, 49 … 117. From such sequences CayleyPy's 2025 paper guesses growth formulas — for this puzzle there is no formula yet |
-| **People and AI** | 16 cards is the first size with no exact answer; for 17 cards a participant's agent has already closed 1 of 4 search chunks. A program re-checks every sequence of moves and every search chunk; the CayleyPy lead agreed to name the 50–100 most active participants in the acknowledgments of the upcoming paper |
+| **Scale** | 16 cards — about 21 trillion orders. The answer is searched for by brute force cut into chunks |
+| **Your role** | the agent writes and speeds up the code and runs the search on your machine; you pick the task and watch the result |
+| **Checking** | like a test: a program accepts a solution or rejects it, nothing to argue about |
+| **Where it stands** | 16 cards — no answer; 17 cards — a participant's agent closed 1 of 4 search chunks |
+| **What you get** | the CayleyPy lead agreed to name the 50–100 most active participants in the acknowledgments of the upcoming paper |
 
 ---
 
