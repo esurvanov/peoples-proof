@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>People's Proof: собери карты</title>
+<title>People's Proof: sort the cards</title>
 <meta name="claude:search" content="Интерактивная инфографика о головоломке с рядом карт и тремя ходами. Слева ряд карт и три кнопки-картинки, которые показывают, какие карты меняются местами; справа вращаемая объёмная карта всех раскладов, где точка — расклад, цвет — сколько ходов до собранного ряда, а белая нить ведёт к цели. Ниже кольца показывают, для какого числа карт самый трудный расклад найден, а для какого нет, и четыре шага участия со своим ИИ-агентом. Тёмная страница, похожа на звёздную карту или граф Кэли.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@ cd peoples-proof/agent && claude "Follow AGENTS.md"</pre><button id="copy" data-
 const $=id=>document.getElementById(id);
 const TX={ru:{h1:'Собери карты по порядку',lab:'Ходов всего три. Нажми — светлые карты поменяются местами',hard:'нужно самому трудному раскладу',hint:'Ход к цели',shf:'Перемешать',far:'Самый трудный',cards:'Карт',leg1:'точка — расклад карт · цвет: ',near:'цель близко',far2:'далеко',click:' · нажми на точку',h2a:'Начиная с 16 карт точного ответа нет',k1:'ответ найден',k2:'ответ неизвестен',g1a:'5 карт',g1b:'120 раскладов',g2a:'16 карт',g2b:'21 триллион раскладов',g3b:'134 или 135 ходов',g4a:'17 карт',g4b:'не меньше 151 хода',h2b:'Ответ ищут ИИ-агенты участников',c1:'Агент берёт задачу',c1s:'из общего списка проекта',c2:'Считает у тебя',c2s:'на твоём компьютере',c3:'Программа проверяет',c3s:'принято или отклонено',c4:'Имя в статье',c4s:'у 50–100 самых активных',copy:'Скопировать',copied:'Скопировано',nocopy:'Выдели и скопируй',l1:'страница проекта',l2:'комната с задачами',lang:'English',solved:'собрано',goal:'цель: собрано',here:'ты здесь',hereS:'ты здесь: собрано',hardest:'самый трудный',r10:'10 карт',r49:'49 ходов',r16:'134 или 135',r17:'не меньше 151',r18:'18+',unk:'неизвестно',r0:'0 ходов',title:"People's Proof: собери карты",mv:'Ход: меняет местами светлые карты'},
 en:{h1:'Put the cards in order',lab:'There are only three moves. Press one: the light cards swap places',hard:'needed by the hardest order',hint:'Move toward the goal',shf:'Shuffle',far:'The hardest',cards:'Cards',leg1:'a dot is one order of the cards · colour: ',near:'goal is near',far2:'far',click:' · click a dot',h2a:'From 16 cards on, the exact answer is unknown',k1:'answer found',k2:'answer unknown',g1a:'5 cards',g1b:'120 orders',g2a:'16 cards',g2b:'21 trillion orders',g3b:'134 or 135 moves',g4a:'17 cards',g4b:'at least 151 moves',h2b:"Participants' AI agents search for the answer",c1:'The agent takes a task',c1s:"from the project's shared list",c2:'It computes on your side',c2s:'on your computer',c3:'A program checks',c3s:'accepted or rejected',c4:'Your name in the paper',c4s:'for the 50–100 most active',copy:'Copy',copied:'Copied',nocopy:'Select and copy',l1:'project page',l2:'room with tasks',lang:'Русский',solved:'solved',goal:'goal: solved',here:'you are here',hereS:'you are here: solved',hardest:'the hardest',r10:'10 cards',r49:'49 moves',r16:'134 or 135',r17:'at least 151',r18:'18+',unk:'unknown',r0:'0 moves',title:"People's Proof: sort the cards",mv:'Move: swaps the light cards'}};
-let L=location.hash==='#en'||(location.hash!=='#ru'&&!/^(ru|uk|be|kk)/i.test(navigator.language||'ru'))?'en':'ru',T=TX[L];
+let L=location.hash==='#ru'?'ru':'en',T=TX[L];
 const MV=[
  a=>{const b=a.slice();[b[0],b[1]]=[b[1],b[0]];return b},
  a=>{const b=a.slice();for(let i=0;i+1<b.length;i+=2)[b[i],b[i+1]]=[b[i+1],b[i]];return b},
@@ -237,7 +237,7 @@ function rings(){
   `<circle cx="${X}" cy="${Y}" r="4" fill="#dff1f7"/><text x="${X-8}" y="${Y+20}" text-anchor="end">${T.r0}</text>`;
 }
 function lang(l){L=l;T=TX[l];document.documentElement.lang=l;document.title=T.title;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t]});rings();if(G){$('moves').querySelectorAll('button').forEach(b=>b.setAttribute('aria-label',T.mv));panel()}}
-$('lang').addEventListener('click',e=>{e.preventDefault();lang(L==='ru'?'en':'ru')});
+$('lang').addEventListener('click',e=>{e.preventDefault();lang(L==='ru'?'en':'ru');try{history.replaceState(null,'','#'+L)}catch(_){}});
 lang(L);
 }
 </script>
