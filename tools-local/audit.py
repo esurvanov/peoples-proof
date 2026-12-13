@@ -53,6 +53,11 @@ TEMPLATES = [  # (регулярное выражение, что это) — п
     (r'(?i)честн|по-настоящему|уникальн|революц|прорыв|хайп|без воды', 'самопохвала или громкое слово'),
     (r'(?i)\bhonest|\btruly\b|\bgenuinely\b|revolutionar|game.chang|\bhype\b|groundbreaking', 'самопохвала или громкое слово'),
     (r'(?i)почему это важно|why (?:it|this) matters', 'пустой шаблонный заголовок'),
+    # оговорки и ссылки на источник — во внутренней таблице .claude/claims.md, читателю главной — прямое утверждение
+    (r'(?i)по расчёту|расчёт сообщества|согласил|руководител|не замеря|не проверя|ещё не решено|в планах|по данным|как сообща',
+     'оговорка или ссылка на источник в тексте для читателя: сказать прямо или убрать утверждение'),
+    (r'(?i)\bby \w+[\'’]s computation|community computation|agreed to|\blead\b|not been measured|not yet (?:decided|verified)|\bplanned\b|according to',
+     'оговорка или ссылка на источник в тексте для читателя (англ.)'),
 ]
 RUNS = [
     (['tools-local/check_route.py', '--selftest'], 'испорченных поймано: 200 из 200'),
@@ -120,6 +125,12 @@ for md in ('README.md', 'README.en.md', 'JOIN.md', 'ROADMAP.md'):
             hit = phrase in line if phrase.startswith(' ') else phrase.lower() in line.lower()
             if hit:
                 errors.append(f'{md}:{i}: запрещённая фраза «{phrase.strip()}» — {why}')
+
+for md in ('README.md', 'README.en.md'):
+    # первое упоминание CayleyPy на главной — ссылкой: читатель не обязан знать, что это
+    first = re.search(r'CayleyPy', read(md))
+    if first and read(md)[max(0, first.start() - 1)] != '[':
+        errors.append(f'{md}: первое упоминание CayleyPy не оформлено ссылкой')
 
 def prose(path):
     """Текст главной без блоков кода и адресов ссылок: (номер строки, строка)."""
