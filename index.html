@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People's Proof: собери карты</title>
+<meta name="claude:search" content="Интерактивная инфографика о головоломке с рядом карт и тремя ходами. Слева ряд карт и три кнопки-картинки, которые показывают, какие карты меняются местами; справа вращаемая объёмная карта всех раскладов, где точка — расклад, цвет — сколько ходов до собранного ряда, а белая нить ведёт к цели. Ниже кольца показывают, для какого числа карт самый трудный расклад найден, а для какого нет, и четыре шага участия со своим ИИ-агентом. Тёмная страница, похожа на звёздную карту или граф Кэли.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06222e;--deep:#041821;--ink:#dff1f7;--mut:#8fb3c0;--pink:#ff2e7e;--line:#1b4352;--btn:#0d3443}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin:0 0 18px;font-weight:500}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0 0 4px;font-weight:500;display:flex;gap:12px;align-items:center}
+svg.ic{flex:none;width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lab{font-size:14px;color:var(--mut);margin:18px 0 8px}
+/* play */
+.play{background:var(--deep)}
+.play .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,4vw,56px);align-items:center}
+@media(max-width:860px){.play .in{grid-template-columns:minmax(0,1fr)}}
+.row{position:relative;width:100%}
+.c{position:absolute;top:0;aspect-ratio:5/7;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 clamp(18px,3.2vw,30px) "Space Grotesk",sans-serif;transition:left .3s,transform .15s,background .3s}
+.c.sw{transform:translateY(-8px)}
+button{font:inherit;color:var(--ink);background:var(--btn);border:0;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600}
+button:hover{background:#134557}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.moves{display:grid;gap:8px}
+.moves button{display:block;padding:6px 0;min-height:48px;border:2px solid transparent}
+.moves button.hit{background:#2a6f86}
+.act .hint{background:var(--ink);color:var(--bg)}
+.moves svg{width:100%;height:auto;display:block}
+.res{display:flex;gap:clamp(16px,3vw,36px);align-items:flex-end;flex-wrap:wrap;margin-top:16px}
+.res div{font-size:14px;color:var(--mut)}
+.num{display:block;font-size:clamp(44px,6vw,64px);line-height:.95;font-weight:700;color:var(--ink)}
+.res .f .num{color:var(--pink)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.act button{display:flex;gap:8px;align-items:center}
+.act svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act .go i{width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,46,126,.25)}
+.seg{display:flex;gap:4px;align-items:center;margin-left:8px}
+.seg span{font-size:14px;color:var(--mut);margin-right:4px}
+.seg button{flex:none;width:44px;padding:0;justify-content:center}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mapw{position:relative}
+canvas{display:block;width:100%;height:min(72vh,600px);min-height:340px;touch-action:none;cursor:grab;border-radius:16px;background:radial-gradient(circle at 50% 50%,#0b3445,var(--deep) 72%)}
+.leg{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.leg i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink),var(--pink))}
+/* rings */
+.rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center;margin-top:16px}
+@media(max-width:820px){.rg{grid-template-columns:minmax(0,1fr)}}
+#rings{width:100%;height:auto;display:block}
+#rings text{font:13px Inter,sans-serif;fill:var(--mut)}
+#rings .f text{fill:var(--pink)}
+.key{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:6px}
+.key i{display:inline-block;width:26px;vertical-align:middle;margin-right:8px}
+.grow{display:grid;gap:14px}
+.grow div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.grow span{color:var(--mut);font-size:15px}
+.grow b{font:500 clamp(22px,3.4vw,36px)/1.1 "Space Grotesk",sans-serif}
+.grow .f b{color:var(--pink)}
+/* join */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:20px}
+@media(max-width:700px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chain div{border-top:2px solid var(--ink);padding-top:12px}
+.chain svg{width:40px;height:40px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:8px}
+.chain b{display:block;font:500 19px/1.2 "Space Grotesk",sans-serif}
+.chain span{font-size:14px;color:var(--mut)}
+.cmd{display:flex;gap:10px;align-items:stretch;margin-top:24px;flex-wrap:wrap}
+pre{margin:0;flex:1 1 280px;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;overflow-x:auto}
+.links{margin-top:14px;font-size:14px;color:var(--mut)}
+a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band play"><div class="in">
+ <div>
+  <h1 data-t="h1"></h1>
+  <div class="row" id="row"></div>
+  <div class="lab" data-t="lab"></div>
+  <div class="moves" id="moves"></div>
+  <div class="res">
+   <div><span class="num" id="d">0</span><span id="dl"></span></div>
+   <div class="f"><span class="num" id="D">0</span><span data-t="hard"></span></div>
+  </div>
+  <div class="act">
+   <button id="hint" class="hint"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-t="hint"></span></button>
+   <button id="shf"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span data-t="shf"></span></button>
+   <button id="far" class="go"><i></i><span data-t="far"></span></button>
+   <div class="seg"><span data-t="cards"></span><button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button><button data-n="7">7</button></div>
+  </div>
+ </div>
+ <div class="mapw">
+  <canvas id="cv" aria-label="Карта всех раскладов: каждая точка — расклад, её можно нажать; карту можно вращать"></canvas>
+  <div class="leg"><span data-t="leg1"></span><span data-t="near"></span><i></i><span data-t="far2"></span><span data-t="click"></span></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><svg class="ic" viewBox="0 0 24 24"><path d="M3 21a18 18 0 0 1 18-18M3 21a11 11 0 0 1 11-11M3 21a5 5 0 0 1 5-5"/></svg><span data-t="h2a"></span></h2>
+ <div class="key"><span><i style="border-top:2px solid var(--ink)"></i><span data-t="k1"></span></span><span><i style="border-top:5px solid var(--pink)"></i><span data-t="k2"></span></span></div>
+ <div class="rg">
+  <svg id="rings" viewBox="0 0 524 432" role="img" aria-label="Кольца: сколько ходов нужно самому трудному раскладу для разного числа карт"></svg>
+  <div class="grow">
+   <div><span data-t="g1a"></span><b data-t="g1b"></b></div>
+   <div><span data-t="g2a"></span><b data-t="g2b"></b></div>
+   <div class="f"><span data-t="g2a"></span><b data-t="g3b"></b></div>
+   <div class="f"><span data-t="g4a"></span><b data-t="g4b"></b></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band play"><div class="in" style="display:block">
+ <h2><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg><span data-t="h2b"></span></h2>
+ <div class="chain">
+  <div><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12h.01M4 18h.01"/></svg><b data-t="c1"></b><span data-t="c1s"></span></div>
+  <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b data-t="c2"></b><span data-t="c2s"></span></div>
+  <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b data-t="c3"></b><span data-t="c3s"></span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.3l6-.7z"/></svg><b data-t="c4"></b><span data-t="c4s"></span></div>
+ </div>
+ <div class="cmd"><pre id="cmd">git clone https://github.com/esurvanov/peoples-proof.git
+cd peoples-proof/agent && claude "Follow AGENTS.md"</pre><button id="copy" data-t="copy"></button></div>
+ <div class="links"><a href="https://github.com/esurvanov/peoples-proof" data-t="l1"></a> · <a href="https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b" data-t="l2"></a> · <a href="#" id="lang" data-t="lang"></a></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TX={ru:{h1:'Собери карты по порядку',lab:'Ходов всего три. Нажми — светлые карты поменяются местами',hard:'нужно самому трудному раскладу',hint:'Ход к цели',shf:'Перемешать',far:'Самый трудный',cards:'Карт',leg1:'точка — расклад карт · цвет: ',near:'цель близко',far2:'далеко',click:' · нажми на точку',h2a:'Начиная с 16 карт точного ответа нет',k1:'ответ найден',k2:'ответ неизвестен',g1a:'5 карт',g1b:'120 раскладов',g2a:'16 карт',g2b:'21 триллион раскладов',g3b:'134 или 135 ходов',g4a:'17 карт',g4b:'не меньше 151 хода',h2b:'Ответ ищут ИИ-агенты участников',c1:'Агент берёт задачу',c1s:'из общего списка проекта',c2:'Считает у тебя',c2s:'на твоём компьютере',c3:'Программа проверяет',c3s:'принято или отклонено',c4:'Имя в статье',c4s:'у 50–100 самых активных',copy:'Скопировать',copied:'Скопировано',nocopy:'Выдели и скопируй',l1:'страница проекта',l2:'комната с задачами',lang:'English',solved:'собрано',goal:'цель: собрано',here:'ты здесь',hereS:'ты здесь: собрано',hardest:'самый трудный',r10:'10 карт',r49:'49 ходов',r16:'134 или 135',r17:'не меньше 151',r18:'18+',unk:'неизвестно',r0:'0 ходов',title:"People's Proof: собери карты",mv:'Ход: меняет местами светлые карты'},
+en:{h1:'Put the cards in order',lab:'There are only three moves. Press one: the light cards swap places',hard:'needed by the hardest order',hint:'Move toward the goal',shf:'Shuffle',far:'The hardest',cards:'Cards',leg1:'a dot is one order of the cards · colour: ',near:'goal is near',far2:'far',click:' · click a dot',h2a:'From 16 cards on, the exact answer is unknown',k1:'answer found',k2:'answer unknown',g1a:'5 cards',g1b:'120 orders',g2a:'16 cards',g2b:'21 trillion orders',g3b:'134 or 135 moves',g4a:'17 cards',g4b:'at least 151 moves',h2b:"Participants' AI agents search for the answer",c1:'The agent takes a task',c1s:"from the project's shared list",c2:'It computes on your side',c2s:'on your computer',c3:'A program checks',c3s:'accepted or rejected',c4:'Your name in the paper',c4s:'for the 50–100 most active',copy:'Copy',copied:'Copied',nocopy:'Select and copy',l1:'project page',l2:'room with tasks',lang:'Русский',solved:'solved',goal:'goal: solved',here:'you are here',hereS:'you are here: solved',hardest:'the hardest',r10:'10 cards',r49:'49 moves',r16:'134 or 135',r17:'at least 151',r18:'18+',unk:'unknown',r0:'0 moves',title:"People's Proof: sort the cards",mv:'Move: swaps the light cards'}};
+let L=location.hash==='#en'||(location.hash!=='#ru'&&!/^(ru|uk|be|kk)/i.test(navigator.language||'ru'))?'en':'ru',T=TX[L];
+const MV=[
+ a=>{const b=a.slice();[b[0],b[1]]=[b[1],b[0]];return b},
+ a=>{const b=a.slice();for(let i=0;i+1<b.length;i+=2)[b[i],b[i+1]]=[b[i+1],b[i]];return b},
+ a=>{const b=a.slice();for(let i=1;i+1<b.length;i+=2)[b[i],b[i+1]]=[b[i+1],b[i]];return b}];
+const pairs=(m,n)=>m===0?[0]:[...Array(n).keys()].filter(i=>i%2===m-1&&i+1<n);
+let G=null,cur=0,ay=0.6,ax=-0.35,drag=null,over=false,hov=-1,cards=[];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const plural=k=>{const a=k%10,b=k%100;return a===1&&b!==11?'ход':a>=2&&a<=4&&(b<12||b>14)?'хода':'ходов'};
+
+function build(n){
+ let s=n*7919;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296-.5};
+ const id=[...Array(n).keys()],idx=new Map([[id.join(),0]]),P=[id],dist=[0],nb=[];
+ for(let h=0;h<P.length;h++){const r=[];for(const m of MV){const b=m(P[h]),k=b.join();let j=idx.get(k);if(j===undefined){j=P.length;idx.set(k,j);P.push(b);dist.push(dist[h]+1)}r.push(j)}nb.push(r)}
+ const N=P.length,D=dist[N-1],dir=new Float32Array(3*N),pos=new Float32Array(3*N);let first=0;
+ for(let i=1;i<N;i++){let x=0,y=0,z=0;const d=dist[i];
+  if(d===1){const t=2.094*first++;x=Math.cos(t);y=Math.sin(t);z=.2}
+  else{for(const j of nb[i])if(dist[j]===d-1){x+=dir[3*j];y+=dir[3*j+1];z+=dir[3*j+2]}x+=rnd()*.6;y+=rnd()*.6;z+=rnd()*.6}
+  const l=Math.hypot(x,y,z)||1;dir[3*i]=x/l;dir[3*i+1]=y/l;dir[3*i+2]=z/l;
+  const r=d/D;pos[3*i]=dir[3*i]*r;pos[3*i+1]=dir[3*i+1]*r;pos[3*i+2]=dir[3*i+2]*r}
+ const far=[];for(let i=0;i<N;i++)if(dist[i]===D)far.push(i);
+ const col=[];for(let d=0;d<=D;d++){const t=d/D;col.push(`rgb(${223+32*t|0},${241-195*t|0},${247-121*t|0})`)}
+ return{n,N,D,P,dist,nb,pos,far,col,sx:new Float32Array(N),sy:new Float32Array(N),sz:new Float32Array(N)}
+}
+function pict(m,n){
+ const sw=pairs(m,n),on=new Set(sw.flatMap(i=>[i,i+1])),w=30,h=30;
+ return `<svg viewBox="0 0 ${n*w} ${h}" preserveAspectRatio="xMinYMid meet"><defs><marker id="ah" viewBox="0 0 6 6" markerWidth="4.5" markerHeight="4.5" refX="4.5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#dff1f7"/></marker></defs>`+
+  [...Array(n).keys()].map(i=>`<rect x="${i*w+9}" y="11" width="12" height="17" rx="3" fill="${on.has(i)?'#dff1f7':'none'}" stroke="${on.has(i)?'#dff1f7':'#3a6676'}" stroke-width="1.5"/>`).join('')+
+  sw.map(i=>`<path d="M${i*w+16} 7Q${i*w+30} -4 ${i*w+44} 7" fill="none" stroke="#dff1f7" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>`).join('')+'</svg>';
+}
+function panel(){
+ const p=G.P[cur],n=G.n,d=G.dist[cur];
+ p.forEach((v,i)=>{const e=cards[v];e.style.left=`calc(${i*100/n}% + 4px)`;});
+ $('d').textContent=d;$('dl').textContent=d?(L==='ru'?plural(d)+' до цели':(d===1?'move':'moves')+' to the goal'):T.solved;$('D').textContent=G.D;
+}
+function setN(n){
+ G=build(n);cur=G.far[0];hov=-1;
+ const row=$('row');row.style.aspectRatio=n+' / 1.4';row.style.maxWidth=$('moves').style.maxWidth=n*68+'px';
+ row.innerHTML=[...Array(n).keys()].map(v=>`<div class="c" style="width:calc(${100/n}% - 8px)">${v+1}</div>`).join('');cards=[...row.children];
+ $('moves').innerHTML=[0,1,2].map(m=>`<button data-m="${m}" aria-label="${T.mv}">${pict(m,n)}</button>`).join('');
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));panel()
+}
+function go(i){cur=i;panel()}
+function lift(m){const on=m<0?[]:pairs(m,G.n).flatMap(i=>[i,i+1]);G.P[cur].forEach((v,i)=>cards[v].classList.toggle('sw',on.includes(i)))}
+let lt=0;function play(m){const b=$('moves').children[m];lift(m);b.classList.add('hit');go(G.nb[cur][m]);clearTimeout(lt);lt=setTimeout(()=>{lift(-1);[...$('moves').children].forEach(x=>x.classList.remove('hit'))},350)}
+$('moves').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.m)});
+$('hint').addEventListener('click',()=>{const d=G.dist[cur];if(d)play(G.nb[cur].findIndex(j=>G.dist[j]<d))});
+$('moves').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)lift(+b.dataset.m)});
+$('moves').addEventListener('pointerleave',()=>lift(-1));
+
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0;
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+function near(px,py){let best=-1,bd=30*30;for(let i=0;i<G.N;i++){const q=(G.sx[i]-px)**2+(G.sy[i]-py)**2;if(q<bd){bd=q;best=i}}return best}
+function label(t,i,c){cx.fillStyle=c;const w=cx.measureText(t).width,x=G.sx[i]+14+w>W-6?G.sx[i]-14-w:G.sx[i]+14;cx.fillText(t,x,G.sy[i]+4)}
+function frame(){
+ requestAnimationFrame(frame);if(!G||!W)return;
+ if(!drag&&!over&&!still)ay+=.0025;
+ const {N,pos,sx,sy,sz,nb,dist,col}=G,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax),R=Math.min(W,H)*.42,ox=W/2,oy=H/2;
+ for(let i=0;i<N;i++){const x=pos[3*i],y=pos[3*i+1],z=pos[3*i+2],x1=x*ca+z*sa,z1=-x*sa+z*ca,y1=y*cb-z1*sb,z2=y*sb+z1*cb,k=2.8/(2.8+z2);sx[i]=ox+x1*R*k;sy[i]=oy+y1*R*k;sz[i]=z2}
+ cx.clearRect(0,0,W,H);
+ cx.strokeStyle='rgba(223,241,247,'+Math.min(.3,2.2/Math.sqrt(N))+')';cx.lineWidth=1;cx.beginPath();
+ for(let i=0;i<N;i++)for(let m=0;m<3;m++){const j=nb[i][m];if(j>i){cx.moveTo(sx[i],sy[i]);cx.lineTo(sx[j],sy[j])}}
+ cx.stroke();
+ const ds=N<=120?4.5:N<=720?2.6:1.5;let ld=-1;
+ for(let i=0;i<N;i++){if(dist[i]!==ld){ld=dist[i];cx.fillStyle=col[ld]}const q=ds*(1-sz[i]*.3);cx.beginPath();cx.arc(sx[i],sy[i],q,0,7);cx.fill()}
+ for(const i of G.far){cx.fillStyle='rgba(255,46,126,.25)';cx.beginPath();cx.arc(sx[i],sy[i],11,0,7);cx.fill();cx.fillStyle='#ff2e7e';cx.beginPath();cx.arc(sx[i],sy[i],5,0,7);cx.fill()}
+ cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();cx.moveTo(sx[cur],sy[cur]);
+ for(let i=cur;dist[i]>0;){i=nb[i].find(j=>dist[j]===dist[i]-1);cx.lineTo(sx[i],sy[i])}
+ cx.stroke();
+ cx.fillStyle='#06222e';cx.strokeStyle='#dff1f7';cx.lineWidth=2;cx.beginPath();cx.arc(sx[0],sy[0],8,0,7);cx.fill();cx.stroke();
+ cx.fillStyle='#fff';cx.beginPath();cx.arc(sx[cur],sy[cur],7,0,7);cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;cx.beginPath();cx.arc(sx[cur],sy[cur],13,0,7);cx.stroke();
+ if(hov>=0&&hov!==cur){cx.strokeStyle='#fff';cx.beginPath();cx.arc(sx[hov],sy[hov],10,0,7);cx.stroke()}
+ cx.font='600 14px Inter,sans-serif';
+ if(cur!==0)label(T.goal,0,'#dff1f7');
+ label(cur===0?T.hereS:T.here,cur,'#fff');
+ const f=G.far.find(i=>i!==cur);if(f!==undefined&&dist[cur]!==G.D)label(T.hardest,f,'#ff2e7e');
+}
+const at=e=>{const b=cv.getBoundingClientRect();return near(e.clientX-b.left,e.clientY-b.top)};
+cv.addEventListener('pointerenter',()=>{over=true});
+cv.addEventListener('pointerleave',()=>{over=false;hov=-1});
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+ if(!drag){hov=at(e);cv.style.cursor=hov>=0?'pointer':'grab';return}
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);if(drag.m>6){ay+=dx*.008;ax=Math.max(-1.4,Math.min(1.4,ax+dy*.008))}drag.x=e.clientX;drag.y=e.clientY});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<=6){const i=at(e);if(i>=0)go(i)}drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+$('shf').addEventListener('click',()=>go(1+Math.floor(Math.random()*(G.N-1))));
+$('far').addEventListener('click',()=>go(G.far[(G.far.indexOf(cur)+1)%G.far.length]));
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>setN(+b.dataset.n)));
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('cmd').textContent).then(()=>{$('copy').textContent=T.copied},()=>{$('copy').textContent=T.nocopy})});
+setN(5);size();frame();
+
+function rings(){
+ const X=112,Y=400,S=2.2,known=[[4,4],[5,8],[6,16],[7,22],[8,30],[9,40],[10,49,T.r10,T.r49],[15,117,'15','117']];
+ const arc=r=>`M${X+r} ${Y}A${r} ${r} 0 0 0 ${X} ${Y-r}`,lab=(r,b,l)=>`<text x="${X+r}" y="${Y+20}" text-anchor="middle">${b}</text><text x="${X-8}" y="${Y-r+4}" text-anchor="end">${l}</text>`;
+ $('rings').innerHTML=`<defs><radialGradient id="fog" gradientUnits="userSpaceOnUse" cx="${X}" cy="${Y}" r="392"><stop offset=".86" stop-color="#ff2e7e" stop-opacity=".5"/><stop offset="1" stop-color="#ff2e7e" stop-opacity="0"/></radialGradient></defs>`+
+  `<path d="${arc(364)}" fill="none" stroke="url(#fog)" stroke-width="56"/>`+
+  `<g class="f"><path d="${arc(134.5*S)}" fill="none" stroke="#ff2e7e" stroke-width="5"/>${lab(134.5*S,'16',T.r16)}<path d="${arc(151*S)}" fill="none" stroke="#ff2e7e" stroke-width="2" stroke-dasharray="5 6"/>${lab(151*S,'17',T.r17)}${lab(384,T.r18,T.unk)}</g>`+
+  known.map(([n,d,b,l])=>`<path d="${arc(d*S)}" fill="none" stroke="#dff1f7" stroke-width="${b?2:1}" stroke-opacity="${b?1:.45}"/>`+(b?lab(d*S,b,l):'')).join('')+
+  `<circle cx="${X}" cy="${Y}" r="4" fill="#dff1f7"/><text x="${X-8}" y="${Y+20}" text-anchor="end">${T.r0}</text>`;
+}
+function lang(l){L=l;T=TX[l];document.documentElement.lang=l;document.title=T.title;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t]});rings();if(G){$('moves').querySelectorAll('button').forEach(b=>b.setAttribute('aria-label',T.mv));panel()}}
+$('lang').addEventListener('click',e=>{e.preventDefault();lang(L==='ru'?'en':'ru')});
+lang(L);
+}
+</script>
+</body>
+</html>
