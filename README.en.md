@@ -9,6 +9,7 @@ The 50–100 most active participants will be named in the acknowledgments of th
 
 **Questions and contact:** Egor, Telegram [@eurvanov](https://t.me/eurvanov), [LinkedIn](https://www.linkedin.com/in/eurvanov/).
 
+[![Try the puzzle](https://img.shields.io/badge/try_the-puzzle-ff2e7e?style=for-the-badge)](https://esurvanov.github.io/peoples-proof/#en)
 [![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
 [![Русский](https://img.shields.io/badge/%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D0%BF%D0%BE--%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8-555?style=for-the-badge)](README.md)
 
