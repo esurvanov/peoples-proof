@@ -16,6 +16,8 @@
   8. нет выдуманных фраз, уже найденных владельцем (BANNED): ложный возраст задачи и т. п.;
   9. на главных (README.md, README.en.md) нет шаблонных приёмов (TEMPLATES): «не X, а Y», «ни А, ни Б»,
      предложение из одного слова после точки, самопохвала, пустые заголовки вида «Почему это важно»;
+ 11. папка agent/ готова к запуску после git clone: CLAUDE.md совпадает с AGENTS.md, подключение delegate есть
+     для Claude Code и Codex, Claude Code не читает правила редакторов из папки выше;
  10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в .claude/claims.md —
      то есть у него записан источник.
 Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
@@ -28,7 +30,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ['README.md', 'README.en.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', 'CLAUDE.md', '.claude/claims.md',
-            'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py']
+            'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py',
+            'agent/AGENTS.md', 'agent/CLAUDE.md', 'agent/.mcp.json', 'agent/.codex/config.toml', 'agent/.claude/settings.json']
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
 CAPTION = ('*Схема:', '*График:', '*Diagram:', '*Chart:')
@@ -182,6 +185,25 @@ for args, expect in RUNS:
                          capture_output=True, text=True, timeout=300)
     if run.returncode != 0 or expect not in run.stdout:
         errors.append(f'{" ".join(args)}: код {run.returncode}, ожидалось «{expect}»; вывод: {run.stdout.strip()[-200:]}')
+
+# 11. папка agent/ готова к запуску сразу после git clone
+import json
+try:
+    if read('agent/CLAUDE.md') != read('agent/AGENTS.md'):
+        errors.append('agent/CLAUDE.md расходится с agent/AGENTS.md: Claude Code и Codex получат разные правила')
+    if '../tools-local/check_route.py' not in read('agent/AGENTS.md'):
+        errors.append('agent/AGENTS.md: путь к проверке маршрута должен быть ../tools-local/check_route.py')
+    if json.loads(read('agent/.mcp.json'))['mcpServers']['delegate']['url'] != 'https://app.dlgt.io/api/mcp':
+        errors.append('agent/.mcp.json: у delegate не тот адрес')
+    if '[mcp_servers.delegate]' not in read('agent/.codex/config.toml') or 'https://app.dlgt.io/api/mcp' not in read('agent/.codex/config.toml'):
+        errors.append('agent/.codex/config.toml: нет подключения delegate для Codex')
+    st = json.loads(read('agent/.claude/settings.json'))
+    if 'delegate' not in st.get('enabledMcpjsonServers', []):
+        errors.append('agent/.claude/settings.json: delegate не разрешён заранее — Claude Code спросит при старте')
+    if '**/peoples-proof/CLAUDE.md' not in st.get('claudeMdExcludes', []):
+        errors.append('agent/.claude/settings.json: агент прочтёт правила редакторов репозитория из папки выше')
+except (OSError, KeyError, ValueError) as e:
+    errors.append(f'папка agent/: {e}')
 
 for e in errors:
     print('ОШИБКА', e)

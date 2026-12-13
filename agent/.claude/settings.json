@@ -1,0 +1,4 @@
+{
+  "enabledMcpjsonServers": ["delegate"],
+  "claudeMdExcludes": ["**/peoples-proof/CLAUDE.md"]
+}
