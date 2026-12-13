@@ -201,8 +201,8 @@ def status_figure(t):
 def figures():
     out = {}
     for lang, t in TEXT.items():
-        out[f'assets/moves.{lang}.svg'] = moves_figure(t)
-        out[f'assets/status.{lang}.svg'] = status_figure(t)
+        out[f'assets/three-moves.{lang}.svg'] = moves_figure(t)
+        out[f'assets/answers.{lang}.svg'] = status_figure(t)
     return out
 
 

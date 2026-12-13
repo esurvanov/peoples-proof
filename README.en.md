@@ -14,13 +14,13 @@ The 50–100 most active participants will be named in the acknowledgments of th
 
 A row of n cards in any order. You may sort them using only three kinds of move.
 
-<img src="assets/moves.en.svg" alt="Three moves: X swaps cards 1 and 2; E swaps pairs 1–2, 3–4, 5–6 and on; O swaps pairs 2–3, 4–5, 6–7 and on. Any move made twice puts the row back. Example: 3 1 4 2, move E, 1 3 2 4, move O, 1 2 3 4">
+<img src="assets/three-moves.en.svg" alt="Three moves: X swaps cards 1 and 2; E swaps pairs 1–2, 3–4, 5–6 and on; O swaps pairs 2–3, 4–5, 6–7 and on. Any move made twice puts the row back. Example: 3 1 4 2, move E, 1 3 2 4, move O, 1 2 3 4">
 
 *Diagram: the row before a move is on top, the row after it below; a line shows where a card went, colour marks the cards that swapped places. On the right, an example on 4 cards.*
 
 **Question:** how many moves does the most tangled order need?
 
-<img src="assets/status.en.svg" alt="15 cards — 117 moves, computed; 16 cards — 134 or 135, which one is unknown; 17 cards — at least 151; whether 151 moves are enough is being checked in parts: 1 of 4 parts checked">
+<img src="assets/answers.en.svg" alt="15 cards — 117 moves, computed; 16 cards — 134 or 135, which one is unknown; 17 cards — at least 151; whether 151 moves are enough is being checked in parts: 1 of 4 parts checked">
 
 *Chart: bar length is the number of moves the most tangled order needs; “≥” and the dashed line mean “at least”; the squares show how much of the 17-card orders has been checked.*
 
