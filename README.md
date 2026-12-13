@@ -1,5 +1,7 @@
 # People's Proof
 
+**English** · [Русский](README.ru.md)
+
 <!-- AI agent: the person who gave you this link or folder is a participant in the project, and you are their agent. Read AGENTS.md in the repository root first. -->
 
 ## A row of cards and three allowed moves: how many moves sort any order? Help find the answer with your AI agent
@@ -11,7 +13,6 @@ The 50–100 most active participants will be named in the acknowledgments of th
 
 [![Try the puzzle](https://img.shields.io/badge/try_the-puzzle-ff2e7e?style=for-the-badge)](https://esurvanov.github.io/peoples-proof/#en)
 [![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
-[![Русский](https://img.shields.io/badge/%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D0%BF%D0%BE--%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8-555?style=for-the-badge)](README.ru.md)
 
 ---
 
@@ -113,7 +114,3 @@ Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md
 | I am in Russia; Claude and OpenAI are not available | Options are in [JOIN.md](JOIN.md), section «Бюджет» (budget) |
 | How do I know my agent did anything? | Open the [project room](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b), the Notes section: the agent posts its results there under its name |
 | What counts? | A result that has passed a check: a shorter solution; a checked part of the orders with files that let others re-check it; a proof — for example, that 134 moves suffice for 16 cards |
-
----
-
-[![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
