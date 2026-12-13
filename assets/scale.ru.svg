@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="316" viewBox="0 0 900 316">
+<rect width="900" height="316" rx="16" fill="#0f172a"/>
+<rect x="24" y="24" width="852" height="268" rx="12" fill="#16213a"/>
+<text x="40" y="54" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#7f8ea3" font-weight="400" text-anchor="start">карт</text>
+<text x="112" y="54" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#7f8ea3" font-weight="400" text-anchor="start">раскладов у ряда карт · каждое деление шкалы — в 1000 раз больше</text>
+<line x1="112.0" y1="72" x2="112.0" y2="256" stroke="#3b4a63" stroke-dasharray="2 4"/>
+<line x1="261.6" y1="72" x2="261.6" y2="256" stroke="#3b4a63" stroke-dasharray="2 4"/>
+<text x="261.6" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#7f8ea3" font-weight="400" text-anchor="middle">1 тыс.</text>
+<line x1="411.2" y1="72" x2="411.2" y2="256" stroke="#3b4a63" stroke-dasharray="2 4"/>
+<text x="411.2" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#7f8ea3" font-weight="400" text-anchor="middle">1 млн</text>
+<line x1="560.8" y1="72" x2="560.8" y2="256" stroke="#3b4a63" stroke-dasharray="2 4"/>
+<text x="560.8" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#7f8ea3" font-weight="400" text-anchor="middle">1 млрд</text>
+<line x1="710.4" y1="72" x2="710.4" y2="256" stroke="#3b4a63" stroke-dasharray="2 4"/>
+<text x="710.4" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#7f8ea3" font-weight="400" text-anchor="middle">1 трлн</text>
+<line x1="860.0" y1="72" x2="860.0" y2="256" stroke="#3b4a63" stroke-dasharray="2 4"/>
+<text x="40" y="97" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" fill="#f1f5f9" font-weight="700" text-anchor="start">10</text>
+<rect x="112" y="80" width="748" height="24" rx="6" fill="#1e293b"/>
+<rect x="112" y="80" width="327.1" height="24" rx="6" fill="#34d399"/>
+<text x="429.1135165727894" y="97" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#0f172a" font-weight="800" text-anchor="end">3,6 млн</text>
+<text x="40" y="145" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" fill="#f1f5f9" font-weight="700" text-anchor="start">15</text>
+<rect x="112" y="128" width="748" height="24" rx="6" fill="#1e293b"/>
+<rect x="112" y="128" width="604.2" height="24" rx="6" fill="#34d399"/>
+<text x="706.2094472746869" y="145" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#0f172a" font-weight="800" text-anchor="end">1,3 трлн</text>
+<text x="40" y="193" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" fill="#f1f5f9" font-weight="700" text-anchor="start">16</text>
+<rect x="112" y="176" width="748" height="24" rx="6" fill="#1e293b"/>
+<rect x="112" y="176" width="664.3" height="24" rx="6" fill="#fbbf24"/>
+<text x="766.2548970764623" y="193" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#0f172a" font-weight="800" text-anchor="end">21 трлн</text>
+<text x="40" y="241" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" fill="#f1f5f9" font-weight="700" text-anchor="start">17</text>
+<rect x="112" y="224" width="748" height="24" rx="6" fill="#1e293b"/>
+<rect x="112" y="224" width="725.6" height="24" rx="6" fill="#60a5fa"/>
+<text x="827.6132832891923" y="241" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#0f172a" font-weight="800" text-anchor="end">356 трлн</text>
+</svg>

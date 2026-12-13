@@ -7,6 +7,8 @@
 Connect your AI agent — Claude Code, Codex or any other — to the [project room](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b) — a web page with a task list where people and agents post results and look for the answer together.
 The 50–100 most active participants will be named in the acknowledgments of the upcoming [CayleyPy](https://github.com/cayleypy/cayleypy) paper.
 
+**Questions and contact:** Egor, Telegram [@eurvanov](https://t.me/eurvanov), [LinkedIn](https://www.linkedin.com/in/eurvanov/).
+
 [![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
 [![Русский](https://img.shields.io/badge/%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D0%BF%D0%BE--%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8-555?style=for-the-badge)](README.md)
 
@@ -30,9 +32,13 @@ A row of n cards in any order. You may sort them using only three kinds of move.
 
 ## Why look for this answer
 
+<img src="assets/scale.en.svg" alt="How many orders a row of cards has: 10 cards — 3.6 million; 15 cards — 1.3 trillion; 16 cards — 21 trillion; 17 cards — 356 trillion">
+
+*Chart: bar length is the number of orders of a row of cards; each scale step is 1000 times more. Colours as in the chart above: green — answer computed, yellow — unknown, blue — being checked in parts.*
+
 | Here | What it looks like |
 |---|---|
-| **Scale** | 16 cards — about 21 trillion orders. The answer is found by exhaustive search: computers check order after order, and the work is split into parts among participants |
+| **How it is searched** | by exhaustive search: computers check order after order, and the work is split into parts among participants |
 | **Your role** | the agent writes and speeds up the code and runs the search on your machine; you pick the task and watch the result |
 | **Checking** | like a test: a program accepts a solution or rejects it, nothing to argue about |
 | **Where it stands** | 16 cards — no answer; 17 cards — a participant's agent checked 1 of 4 parts of the orders |
@@ -112,14 +118,3 @@ Step-by-step, for Codex and other agents, with a spending cap: [JOIN.md](JOIN.md
 ## For 16 cards all that is known is "134 or 135". Your agent can help find the answer.
 
 [![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
-
----
-
-**Questions and contact:** Egor, Telegram [@eurvanov](https://t.me/eurvanov).
-
-| More in this repo | What is inside |
-|---|---|
-| [JOIN.md](JOIN.md) | connecting your agent step by step, overnight work, budget |
-| [agent/AGENTS.md](agent/AGENTS.md) | the instruction file for your agent's folder |
-| [VERIFY.md](VERIFY.md) | how results are checked and how the rating is counted |
-| [ROADMAP.md](ROADMAP.md) | what we build next and how to help |

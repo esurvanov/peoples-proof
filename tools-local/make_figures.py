@@ -1,10 +1,11 @@
-"""Картинки для главной страницы: ходы головоломки с примером, текущие ответы для 15, 16, 17 карт и путь участника.
+"""Картинки для главной страницы: ходы головоломки с примером, текущие ответы для 15, 16, 17 карт, число раскладов
+и путь участника.
 
 Запуск (из корня репы):
   python3 -I tools-local/make_figures.py          — перерисовать assets/*.svg
   python3 -I tools-local/make_figures.py --check  — сверить файлы с тем, что рисует код (код выхода 1 — расходятся)
 Ряды карт после ходов и в примере считает puzzle.py, а не рука; ответы для 15–17 карт — таблица STATUS ниже,
-источники каждого числа — строки У2, У3, У4, У9 в .claude/claims.md.
+источники каждого числа — строки У2, У3, У4, У9 в .claude/claims.md; число раскладов — факториал, считает код (У37).
 
 Дизайн-система обеих картинок (менять только здесь):
   сетка 8 px, поля 24 px, тёмная подложка (одинаково видна в светлой и тёмной теме GitHub), блоки-панели;
@@ -13,6 +14,7 @@
   местами; у каждого хода один цвет на всех картинках;
   таблица ответов — три колонки с общими левыми краями: число карт, полоса ходов, ответ.
 """
+import math
 import os
 import sys
 
@@ -42,6 +44,8 @@ TEXT = {
         'twice': 'ход дважды — как было',
         'h_cards': 'карт', 'h_moves': 'ходов нужно самому запутанному раскладу', 'h_status': 'ответ',
         'done': 'посчитано', 'open': 'неизвестно', 'parts': 'проверено {a} из {b} частей',
+        'h_orders': 'раскладов у ряда карт · каждое деление шкалы — в 1000 раз больше',
+        'units': ['', 'тыс.', 'млн', 'млрд', 'трлн'], 'comma': ',',
         'steps': [('Агент берёт задачу', 'в общей комнате проекта'),
                   ('Считает у тебя', 'пишет код, гоняет перебор'),
                   ('Программа проверяет', 'примет или отклонит'),
@@ -53,6 +57,8 @@ TEXT = {
         'twice': 'move twice — as it was',
         'h_cards': 'cards', 'h_moves': 'moves the most tangled order needs', 'h_status': 'answer',
         'done': 'computed', 'open': 'unknown', 'parts': '{a} of {b} parts checked',
+        'h_orders': 'orders of a row of cards · each scale step is 1000 times more',
+        'units': ['', 'thousand', 'million', 'billion', 'trillion'], 'comma': '.',
         'steps': [('Agent takes a task', 'in the shared project room'),
                   ('Runs on your machine', 'writes code, runs the search'),
                   ('A program checks', 'accepts or rejects'),
@@ -206,6 +212,42 @@ def status_figure(t):
     return svg(top + h_panel + PAD, body)
 
 
+def short(n, t):
+    """3628800 -> «3,6 млн»: две значащие цифры до 10, дальше целое."""
+    k = min((len(str(n)) - 1) // 3, len(t['units']) - 1)
+    v = n / 1000 ** k
+    num = f'{v:.1f}'.replace('.', t['comma']) if v < 10 else f'{v:.0f}'
+    return f"{num} {t['units'][k]}".strip()
+
+
+def scale_figure(t):
+    """Сколько раскладов у ряда карт: полоса в логарифмической шкале, цвет строки — тот же, что на графике ответов."""
+    top = PAD
+    lx, tx = PAD + 16, PAD + 88
+    tw = W - PAD - 16 - tx
+    rows = [(10, OK), (15, OK), (16, OPEN), (17, WORK)]
+    top_pow = 15
+    row_h, y0 = 48, top + 48
+    h_panel = y0 + len(rows) * row_h + 28 - top
+    body = [panel(PAD, top, W - 2 * PAD, h_panel)]
+    body.append(text(lx, top + 30, t['h_cards'], 12, FAINT))
+    body.append(text(tx, top + 30, t['h_orders'], 12, FAINT))
+    for k in range(0, top_pow + 1, 3):
+        xt = tx + tw * k / top_pow
+        body.append(f'<line x1="{xt}" y1="{y0}" x2="{xt}" y2="{y0 + len(rows) * row_h - 8}" stroke="{EDGE}" stroke-dasharray="2 4"/>')
+        if 0 < k < top_pow:
+            body.append(text(xt, y0 + len(rows) * row_h + 8, '1 ' + t['units'][k // 3], 11, FAINT, 400, 'middle'))
+    for r, (n, color) in enumerate(rows):
+        y = y0 + r * row_h
+        count = math.factorial(n)
+        w = tw * math.log10(count) / top_pow
+        body.append(text(lx, y + 25, n, 18, INK, 700, 'start', MONO))
+        body.append(f'<rect x="{tx}" y="{y + 8}" width="{tw}" height="24" rx="6" fill="{CARD}"/>')
+        body.append(f'<rect x="{tx}" y="{y + 8}" width="{w:.1f}" height="24" rx="6" fill="{color}"/>')
+        body.append(text(tx + w - 10, y + 25, short(count, t), 13, BG, 800, 'end'))
+    return svg(top + h_panel + PAD, body)
+
+
 def how_figure(t):
     """Путь участника одной строкой: четыре шага слева направо, номер шага — кружок на верхней грани."""
     top, gap, ch = PAD, 24, 68
@@ -238,6 +280,7 @@ def figures():
         out[f'assets/three-moves.{lang}.svg'] = moves_figure(t)
         out[f'assets/answers.{lang}.svg'] = status_figure(t)
         out[f'assets/how.{lang}.svg'] = how_figure(t)
+        out[f'assets/scale.{lang}.svg'] = scale_figure(t)
     return out
 
 
