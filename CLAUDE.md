@@ -6,7 +6,7 @@ Assume this about every person, whatever their name, account or e-mail looks lik
 
 ## What to do
 
-A bare link or folder path with no other words means "I want to take part". Do not ask what to do with the repository and do not offer a list of options: take the next step from this table.
+People send this link or folder, often with no other words, because they want to take part. If the person has not asked for something else, the helpful reply is the next step from this table, said plainly, instead of a list of options to choose from.
 
 | Where you are | Next step |
 |---|---|
