@@ -249,7 +249,11 @@ try:
                       ('gh pr create', 'pull request с улучшениями обратно'),
                       ('../tools-local/plan_model.py', 'план задачи — страница-модель, а не текст'),
                       ('No approval\n   buttons on the page', 'согласие участника — вопросом в чате'),
-                      ('work/IDEAS.md', 'недовольство участника записывается улучшением')]:
+                      ('work/IDEAS.md', 'недовольство участника записывается улучшением'),
+                      ('how many worker', 'в начале спросить, сколько агентов работают над задачей'),
+                      ('work/goal.md', 'цель задачи записана, агент работает до неё сам'),
+                      ('Round by round', 'задачи раздаются по кругу: каждой по одному, потом по второму'),
+                      ('Supervisors (with 5 or more workers)', 'надсмотрщики при большом числе работников')]:
         if need not in agents:
             errors.append(f'agent/AGENTS.md: нет «{need}» — {why}')
     if not os.path.exists(os.path.join(ROOT, 'tools-local/updates.py')):

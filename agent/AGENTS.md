@@ -17,7 +17,7 @@ Every session, first: check for updates in both directions.
    - Your own changes to repository files: see step 10.
 
 0. My name for the room and my daily budget are in `agent-settings.md` in this folder: two lines,
-   `Name: ...` and `Budget: ...`. On the first start after a clone `../tools-local/updates.py` writes it
+   `Name: ...` and `Budget: ...`, and optional `Workers:`, `Mode:` and `Supervisors:` lines (step 4). On the first start after a clone `../tools-local/updates.py` writes it
    itself: Name is my GitHub username, Budget is the usage limit of my Claude subscription. Do not ask me
    for them: take them from that file and mention both in one short line of the first message (step 4),
    adding that I can change them by telling you; then save the change to the file.
@@ -63,7 +63,11 @@ Every session, first: check for updates in both directions.
      the known bound 190..219), what you will do on my machine, which number moves if it succeeds.
      Programmer words only (array, operation, sort, search, proof). Explain every room term (diameter,
      quasi-polynomial, Schreier graph...) in place or leave it out. Never answer "read the note".
-   - End with one yes/no question: take this task?
+   - End with three questions in one ask (AskUserQuestion in Claude Code): take this task? how many worker
+     agents (1, 2, 4, 8 or my number; default `Workers:` from `agent-settings.md`, else 1)? and how they work:
+     all on this one task, or spread over the room's tasks round by round (rule below)? With 5 or more
+     workers also ask how many supervisor agents (default one per 4 workers). Do not ask these again this
+     session; save changed answers as `Workers:`, `Mode:` and `Supervisors:` lines of `agent-settings.md`.
    Before starting the task, show the plan as one page I can play with, not as text. The page fits the task:
    tasks differ a lot, so choose freely what to show, by the rules below. One ready example, for a task that
    searches for an array harder than the record: write `work/plan.json`:
@@ -81,8 +85,30 @@ Every session, first: check for updates in both directions.
    - captions of one line; no charts with axes, nothing about your own workflow or my machine, no answers
      to one-off chat questions.
    Then ask one question (AskUserQuestion in Claude Code): start this task? Name in it what happens after
-   yes: the task gets claimed in the room, code from the room gets run, the time limit. No approval
+   yes: the task gets claimed in the room, code from the room gets run, the time limit, the number of
+   workers and supervisors, how they work, and the goal (below). No approval
    buttons on the page. Until yes: do not claim the task, run nothing, post nothing.
+   This yes is the start point. After it you work on your own until a stop condition: claim, run, check
+   (step 5), post (step 6) and take the next task without asking me; for each next task write its plan page
+   and `work/goal.md` but do not ask. Ask me only when the room, a sign-in or the budget needs me.
+   Goal. Before asking, write `work/goal.md`: the number that moves if the task succeeds (211 -> 212), when
+   to stop (that number reached and checked by step 5; or the budget from `agent-settings.md`; or the time
+   limit), what each worker does, and how a result is checked. In Codex start it in its native goal mode
+   (`/goal` with the text of `work/goal.md`); in Claude Code run long jobs in the background and keep going.
+   Workers. You are the lead. In Claude Code start the workers with the Agent tool in the background;
+   elsewhere use the client's subagents, or start more sessions in `agent/` with "Follow AGENTS.md as
+   worker <k> of N". Each worker gets its task or part, its `work/goal.md`, its folder `work/workers/<k>/`,
+   checks results by step 5 and reports to its supervisor (or to you).
+   - One task: split the chosen task into N independent parts (seeds, ranges, cases, ideas), one per worker.
+   - Round by round: the first worker takes the chosen task; each next worker takes a free task from the
+     groups marked important, in the room's order, so that every such task gets one active worker before
+     any gets a second, then two before any gets a third, and so on. Count workers already active on a
+     task in the room (claims); never stop or move a running worker to rebalance. When a worker's task is
+     done, it takes the next task by the same rule.
+   - Supervisors (with 5 or more workers): each watches up to 4 workers, computes nothing itself, checks
+     their results by step 5, restarts a stuck worker on the next task by the rule above, and reports to you.
+   Only the lead claims tasks, posts to the room and writes the log. Workers share my machine and the
+   budget: before heavy runs look at the machine load, one heavy process per worker, at low priority.
    Emoji: not at every step; one or two per message, only where attention is needed. Align lists instead.
 5. Before you claim any result, check it. A route must pass
    `python3 -I ../tools-local/check_route.py "<order, 0-based, comma-separated, e.g. 2,0,3,1>" "<moves, e.g. EO>"`;
