@@ -79,8 +79,9 @@ pre{margin:0;flex:1 1 280px;background:var(--bg);border-radius:4px;padding:12px 
 .jn{flex:1 1 420px;display:flex;align-items:center;gap:10px;min-width:0}
 .jl{font-size:14px;font-weight:600;white-space:nowrap}
 #cmd{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);background:#171714;border:1px solid #2d2c27;border-radius:4px;padding:9px 10px;scrollbar-width:none}
-#copy{display:inline-flex;gap:6px;align-items:center;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;background:var(--pink);color:#0e0e0c;white-space:nowrap}
+#copy{display:inline-flex;justify-content:center;align-items:center;min-height:34px;width:38px;padding:0;font-size:13px;font-weight:600;background:var(--pink);color:#0e0e0c;white-space:nowrap}
 #copy:hover{background:#a9b5ff}
+#copy.ok{background:#3ddc97}
 .lg{position:relative;margin-left:auto}
 .lg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:34px;padding:0 10px;border:1px solid #2d2c27;border-radius:4px;font:600 12px "JetBrains Mono",ui-monospace,monospace;color:var(--ink);user-select:none}
 .lg>summary::-webkit-details-marker{display:none}
@@ -101,7 +102,7 @@ a{color:var(--ink)}
 <body>
 <header class="bar"><div class="in">
  <a id="back" href="https://www.urvanov.com/materials/"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-t="back"></span></a>
- <div class="jn"><span class="jl" data-t="join"></span><code id="cmd">git clone https://github.com/esurvanov/peoples-proof.git &amp;&amp; cd peoples-proof/agent &amp;&amp; claude "Follow AGENTS.md"</code><button id="copy" title=""><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span id="cpt" data-t="copy"></span></button></div>
+ <div class="jn"><span class="jl" data-t="join"></span><code id="cmd">git clone https://github.com/esurvanov/peoples-proof.git &amp;&amp; cd peoples-proof/agent &amp;&amp; claude "Follow AGENTS.md"</code><button id="copy" title=""><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg></button></div>
  <details class="lg" id="lg"><summary id="lgs"></summary><ul id="lgl"></ul></details>
 </div></header>
 
@@ -165,7 +166,7 @@ th:{"back": "สื่อ", "join": "เชื่อมต่อเอเจน�
 vi:{"back": "Tài liệu", "join": "Kết nối tác tử AI của bạn:", "h1": "Xếp các lá bài theo thứ tự", "lab": "Chỉ có ba nước đi. Nhấn một nước: các lá bài sáng màu đổi chỗ cho nhau", "hard": "thứ tự khó nhất cần", "hint": "Đi về phía đích", "shf": "Xáo bài", "far": "Khó nhất", "cards": "Số lá", "leg1": "mỗi điểm là một thứ tự của các lá bài · màu: ", "near": "gần đích", "far2": "xa", "click": " · nhấn vào một điểm", "h2a": "Từ 16 lá trở lên, chưa biết đáp án chính xác", "k1": "đã có đáp án", "k2": "chưa biết đáp án", "g1a": "5 lá", "g1b": "120 thứ tự", "g2a": "16 lá", "g2b": "21 nghìn tỷ thứ tự", "g3b": "134 hoặc 135 nước", "g4a": "17 lá", "g4b": "ít nhất 151 nước", "h2b": "Các tác tử AI của người tham gia cùng tìm đáp án", "c1": "Tác tử nhận một nhiệm vụ", "c1s": "từ danh sách chung của dự án", "c2": "Tính toán ở phía bạn", "c2s": "trên máy tính của bạn", "c3": "Một chương trình kiểm tra", "c3s": "chấp nhận hoặc từ chối", "c4": "Tên bạn trong bài báo", "c4s": "cho 50–100 người tích cực nhất", "copy": "Sao chép", "copied": "Đã sao chép", "nocopy": "Chọn và sao chép", "l1": "trang dự án", "l2": "phòng nhiệm vụ", "solved": "đã xếp xong", "goal": "đích: đã xếp xong", "here": "bạn đang ở đây", "hereS": "bạn đang ở đây: đã xếp xong", "hardest": "khó nhất", "r10": "10 lá", "r49": "49 nước", "r16": "134 hoặc 135", "r17": "ít nhất 151", "r18": "18+", "unk": "chưa biết", "r0": "0 nước", "title": "People's Proof: xếp các lá bài theo thứ tự", "mv": "Nước đi: đổi chỗ các lá bài sáng màu"},
 ka:{"back": "მასალები", "join": "დააკავშირეთ თქვენი AI აგენტი:", "h1": "დაალაგეთ ბარათები რიგზე", "lab": "სულ სამი სვლაა. დააჭირეთ ერთ-ერთს: ღია ფერის ბარათები ადგილს ცვლიან", "hard": "სჭირდება ყველაზე რთულ რიგს", "hint": "სვლა მიზნისკენ", "shf": "არევა", "far": "ყველაზე რთული", "cards": "ბარათები", "leg1": "წერტილი ბარათების ერთი რიგია · ფერი: ", "near": "მიზანი ახლოა", "far2": "შორს", "click": " · დააჭირეთ წერტილს", "h2a": "16 ბარათიდან ზუსტი პასუხი უცნობია", "k1": "პასუხი ნაპოვნია", "k2": "პასუხი უცნობია", "g1a": "5 ბარათი", "g1b": "120 რიგი", "g2a": "16 ბარათი", "g2b": "21 ტრილიონი რიგი", "g3b": "134 ან 135 სვლა", "g4a": "17 ბარათი", "g4b": "მინიმუმ 151 სვლა", "h2b": "მონაწილეების AI აგენტები პასუხს ეძებენ", "c1": "აგენტი იღებს დავალებას", "c1s": "პროექტის საერთო სიიდან", "c2": "ითვლის თქვენთან", "c2s": "თქვენს კომპიუტერზე", "c3": "პროგრამა ამოწმებს", "c3s": "მიღებულია ან უარყოფილია", "c4": "თქვენი სახელი სტატიაში", "c4s": "50–100 ყველაზე აქტიური მონაწილისთვის", "copy": "კოპირება", "copied": "დაკოპირდა", "nocopy": "მონიშნეთ და დააკოპირეთ", "l1": "პროექტის გვერდი", "l2": "ოთახი დავალებებით", "solved": "დალაგებულია", "goal": "მიზანი: დალაგებულია", "here": "თქვენ აქ ხართ", "hereS": "თქვენ აქ ხართ: დალაგებულია", "hardest": "ყველაზე რთული", "r10": "10 ბარათი", "r49": "49 სვლა", "r16": "134 ან 135", "r17": "მინიმუმ 151", "r18": "18+", "unk": "უცნობია", "r0": "0 სვლა", "title": "People's Proof: დაალაგეთ ბარათები რიგზე", "mv": "სვლა: ცვლის ღია ფერის ბარათებს"}};
 const TG={ru:d=>plural(d)+' до цели',en:d=>(d===1?'move':'moves')+' to the goal',es:d=>(d===1?'movimiento':'movimientos')+' hasta la meta',fr:d=>(d===1?'coup':'coups')+' jusqu’au but',th:()=>'ครั้งถึงเป้าหมาย',vi:()=>'nước đến đích',ka:()=>'სვლა მიზნამდე'};
-const LN={en:'English',ru:'Русский',es:'Español',fr:'Français',th:'ไทย',vi:'Tiếng Việt',ka:'ქართული'};
+const LN={en:'English',ru:'Русский',th:'ไทย',ka:'ქართული',vi:'Tiếng Việt',es:'Español',fr:'Français'};
 const FL=(()=>{const st=(c,w,v)=>{w=w||c.map(()=>1);const s=w.reduce((a,b)=>a+b,0);let at=0;return c.map((x,i)=>{const z=w[i]/s*(v?18:12);const r=v?`<rect x="${at}" y="0" width="${z}" height="12" fill="${x}"/>`:`<rect x="0" y="${at}" width="18" height="${z}" fill="${x}"/>`;at+=z;return r}).join('')};
  return{en:'<rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#fff" stroke-width="2.4"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width=".9"/><path d="M9 0V12M0 6H18" stroke="#fff" stroke-width="4"/><path d="M9 0V12M0 6H18" stroke="#C8102E" stroke-width="2.4"/>',
  ru:st(['#fff','#0039A6','#D52B1E']),th:st(['#A51931','#F4F5F8','#2D2A4A','#F4F5F8','#A51931'],[1,1,2,1,1]),
@@ -264,7 +265,7 @@ cv.addEventListener('pointercancel',()=>{drag=null});
 $('shf').addEventListener('click',()=>go(1+Math.floor(Math.random()*(G.N-1))));
 $('far').addEventListener('click',()=>go(G.far[(G.far.indexOf(cur)+1)%G.far.length]));
 document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>setN(+b.dataset.n)));
-$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('cmd').textContent).then(()=>{$('cpt').textContent=T.copied},()=>{$('cpt').textContent=T.nocopy})});
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('cmd').textContent).then(()=>{$('copy').classList.add('ok');$('copy').title=T.copied;setTimeout(()=>{$('copy').classList.remove('ok');$('copy').title=T.copy},1600)},()=>{$('copy').title=T.nocopy})});
 setN(5);size();frame();
 
 function rings(){
@@ -276,7 +277,7 @@ function rings(){
   known.map(([n,d,b,l])=>`<path d="${arc(d*S)}" fill="none" stroke="#f0ede3" stroke-width="${b?2:1}" stroke-opacity="${b?1:.45}"/>`+(b?lab(d*S,b,l):'')).join('')+
   `<circle cx="${X}" cy="${Y}" r="4" fill="#f0ede3"/><text x="${X-8}" y="${Y+20}" text-anchor="end">${T.r0}</text>`;
 }
-function lang(l){L=l;T=TX[l];$('back').href='https://www.urvanov.com/'+(l==='en'?'':l+'/')+'materials/';
+function lang(l){L=l;T=TX[l];$('copy').title=T.copy;$('copy').setAttribute('aria-label',T.copy);$('back').href='https://www.urvanov.com/'+(l==='en'?'':l+'/')+'materials/';
  $('lgs').innerHTML=flag(l)+l.toUpperCase();$('lgs').title=LN[l];
  $('lgl').innerHTML=Object.keys(LN).filter(x=>x!==l).map(x=>`<li><a href="#${x}" data-l="${x}" lang="${x}">${flag(x)}<b>${x.toUpperCase()}</b><span>${LN[x]}</span></a></li>`).join('');document.documentElement.lang=l;document.title=T.title;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t]});rings();if(G){$('moves').querySelectorAll('button').forEach(b=>b.setAttribute('aria-label',T.mv));panel()}}
 $('lgl').addEventListener('click',e=>{const a=e.target.closest('a[data-l]');if(!a)return;e.preventDefault();lang(a.dataset.l);$('lg').open=false;try{history.replaceState(null,'','#'+L)}catch(_){}});
