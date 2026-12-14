@@ -8,7 +8,7 @@ the smallest model) for a brief of at most 5 lines. The brief is shown to the pa
 added to the agent's context.
 
 Gathered: tools-local/updates.py output, agent/agent-settings.md, the end of agent/night-log.md,
-the newest files in agent/work/. Nothing is sent anywhere else.
+the newest files in agent/work/, and when the room's task list was last saved (agent/work/tasks.json). Nothing is sent anywhere else.
 Never blocks the session: without the `claude` command, on error or after 90 seconds it prints
 one line and exits 0. The child session gets PP_PREFLIGHT_CHILD=1 and only user settings,
 so it does not run this hook again.
@@ -28,16 +28,19 @@ AGENT = os.path.join(ROOT, 'agent')
 PROMPT = """You check the start of a session for an AI agent that works on People's Proof, an open puzzle
 (a row of n cards, three allowed kinds of move: how many moves sort any order). Below is the state of the
 participant's copy, gathered just now. Answer in the participant's language (system locale: {lang}),
-exactly 4 lines, no preamble, plain words. Start every line with a status word, then " | ", then a short
+exactly 5 lines, no preamble, plain words. Start every line with a status word, then " | ", then a short
 label of 1-3 words, then ": ", then the text. Status words (always in English):
 OK   - in order, nothing to do;
 WARN - needs the participant's attention or answer (new commits to pull, local changes, unfinished work);
 FAIL - missing or broken, the work cannot go on without it (no settings file, an error).
-The 4 lines:
+The 5 lines:
 1. What is new in the shared repository (new commits: the agent asks the participant before pulling).
 2. What is already in progress or done (night log, recent work files); nothing yet on a first start is OK.
 3. What is wrong (missing settings, errors) or "nothing wrong".
-4. The agent's first step in this session, one sentence; its status is the worst of lines 1-3.
+4. The room: when the task list was last received from it, how many tasks, how many free. OK if today;
+   WARN if older or never (then the agent connects to the room first). Say it is the last received list,
+   not a live check of the connection.
+5. The agent's first step in this session, one sentence; its status is the worst of lines 1-4.
 Example line: OK | Updates: none, this copy is up to date.
 Use only facts from the state below; do not invent.
 
@@ -66,6 +69,18 @@ def recent_work(limit=8):
     return '\n'.join(f'{time.strftime("%Y-%m-%d %H:%M", time.localtime(t))}  {p}' for t, p in found[:limit]) or '(none)'
 
 
+def room_tasks():
+    path = os.path.join(AGENT, 'work', 'tasks.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            tasks = json.load(f).get('tasks', [])
+        saved = time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(path)))
+    except (OSError, ValueError, AttributeError):
+        return '(never: no task list saved yet)'
+    free = sum(bool(t.get('free')) for t in tasks)
+    return f'saved {saved}, today is {time.strftime("%Y-%m-%d")}; tasks {len(tasks)}, free {free}'
+
+
 def gather():
     try:
         upd = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools-local', 'updates.py')],
@@ -77,6 +92,7 @@ def gather():
         '## agent/agent-settings.md\n' + read_tail(os.path.join(AGENT, 'agent-settings.md'), 10),
         '## agent/night-log.md, last 15 lines\n' + read_tail(os.path.join(AGENT, 'night-log.md'), 15),
         '## Newest files in agent/work/\n' + recent_work(),
+        '## Room task list last received (agent/work/tasks.json)\n' + room_tasks(),
     ])
 
 

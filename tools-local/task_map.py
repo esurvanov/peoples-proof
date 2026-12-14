@@ -122,7 +122,8 @@ def main():
     free = sum(t['f'] for t in tasks)
     print(f'карта: {out} · задач {len(tasks)}, свободно {free}')
     if missing:
-        print(f'нет пересказа ({len(missing)}) — допишите "summary" в {src}:')
+        print(f'окно с картой не открыто: нет пересказа у задач ({len(missing)}) — допишите "summary" в {src}'
+              ' и запустите снова; участнику скажите, почему окна пока нет:')
         for t in missing:
             print('  ' + t)
         return
