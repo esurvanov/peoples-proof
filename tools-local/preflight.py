@@ -82,10 +82,13 @@ def gather():
 
 # Status marks: green check, yellow warning triangle, red cross (written as code points, see audit.py).
 MARKS = {'OK': chr(0x2705), 'WARN': chr(0x26A0) + chr(0xFE0F), 'FAIL': chr(0x274C)}
+# Text colour of the line on the participant's screen (ANSI: green, yellow, red); the agent gets plain text.
+COLORS = {'OK': '\x1b[32m', 'WARN': '\x1b[33m', 'FAIL': '\x1b[31m'}
+RESET = '\x1b[0m'
 
 
 def mark(brief):
-    """Turn "OK | text" lines into "<mark> text"; a line with an unknown status gets the warning mark."""
+    """Turn "OK | text" lines into (status, "<mark> text"); a line with an unknown status counts as WARN."""
     out = []
     for line in brief.splitlines():
         line = line.strip().lstrip('0123456789. ')
@@ -93,16 +96,17 @@ def mark(brief):
             continue
         status, sep, text = line.partition('|')
         status = status.strip().upper()
-        if sep and status in MARKS:
-            out.append(f'{MARKS[status]} {text.strip()}')
-        else:
-            out.append(f'{MARKS["WARN"]} {line}')
-    return '\n'.join(out)
+        if not (sep and status in MARKS):
+            status, text = 'WARN', line
+        out.append((status, f'{MARKS[status]} {text.strip()}'))
+    return out
 
 
-def emit(brief):
+def emit(lines):
+    brief = '\n'.join(text for _, text in lines)
+    shown = '\n'.join(f'{COLORS[status]}{text}{RESET}' for status, text in lines)
     print(json.dumps({
-        'systemMessage': 'Start-of-session check:\n' + brief,
+        'systemMessage': 'Start-of-session check:\n' + shown,
         'hookSpecificOutput': {
             'hookEventName': 'SessionStart',
             'additionalContext': "Start-of-session check by a separate model (tools-local/preflight.py); "
