@@ -76,7 +76,7 @@ cd peoples-proof/agent
 claude
 ```
 
-**2. Tell your agent** `Follow AGENTS.md`. It asks once for the name it will show in the room and a daily spending limit.
+**2. Tell your agent** `Follow AGENTS.md`. It takes the name for the room from your GitHub username and the daily limit from your subscription, and tells you both; to change them, just tell it.
 
 **3. Sign in through the browser:** in Claude Code type the `/mcp` command (the list of connected services), pick `delegate-rooms`, choose Authenticate and sign in. The first sign-in creates a free Delegate account; no passwords go into the agent chat. If the agent reports “pending” (joining awaits approval), the room organizer lets new members in.
 

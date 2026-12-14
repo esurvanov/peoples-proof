@@ -28,11 +28,17 @@ AGENT = os.path.join(ROOT, 'agent')
 PROMPT = """You check the start of a session for an AI agent that works on People's Proof, an open puzzle
 (a row of n cards, three allowed kinds of move: how many moves sort any order). Below is the state of the
 participant's copy, gathered just now. Answer in the participant's language (system locale: {lang}),
-at most 5 short lines, no preamble, plain words:
+exactly 4 lines, no preamble, plain words. Start every line with a status word, then " | ", then a short
+label of 1-3 words, then ": ", then the text. Status words (always in English):
+OK   - in order, nothing to do;
+WARN - needs the participant's attention or answer (new commits to pull, local changes, unfinished work);
+FAIL - missing or broken, the work cannot go on without it (no settings file, an error).
+The 4 lines:
 1. What is new in the shared repository (new commits: the agent asks the participant before pulling).
-2. What is already in progress or done (night log, recent work files).
+2. What is already in progress or done (night log, recent work files); nothing yet on a first start is OK.
 3. What is wrong (missing settings, errors) or "nothing wrong".
-4. The agent's first step in this session, one sentence.
+4. The agent's first step in this session, one sentence; its status is the worst of lines 1-3.
+Example line: OK | Updates: none, this copy is up to date.
 Use only facts from the state below; do not invent.
 
 {state}"""
@@ -74,6 +80,26 @@ def gather():
     ])
 
 
+# Status marks: green check, yellow warning triangle, red cross (written as code points, see audit.py).
+MARKS = {'OK': chr(0x2705), 'WARN': chr(0x26A0) + chr(0xFE0F), 'FAIL': chr(0x274C)}
+
+
+def mark(brief):
+    """Turn "OK | text" lines into "<mark> text"; a line with an unknown status gets the warning mark."""
+    out = []
+    for line in brief.splitlines():
+        line = line.strip().lstrip('0123456789. ')
+        if not line:
+            continue
+        status, sep, text = line.partition('|')
+        status = status.strip().upper()
+        if sep and status in MARKS:
+            out.append(f'{MARKS[status]} {text.strip()}')
+        else:
+            out.append(f'{MARKS["WARN"]} {line}')
+    return '\n'.join(out)
+
+
 def emit(brief):
     print(json.dumps({
         'systemMessage': 'Start-of-session check:\n' + brief,
@@ -100,12 +126,12 @@ def main():
                            input=prompt, capture_output=True, text=True, timeout=90, env=env, cwd=AGENT)
         brief = r.stdout.strip()
         if r.returncode != 0 or not brief:
-            brief = f'(the check model did not answer: {(r.stderr or r.stdout).strip()[:200]})'
+            brief = f'FAIL | Check: the check model did not answer: {(r.stderr or r.stdout).strip()[:200]}'
     except subprocess.TimeoutExpired:
-        brief = '(the check model did not answer within 90 seconds)'
+        brief = 'FAIL | Check: the check model did not answer within 90 seconds'
     except OSError as e:
-        brief = f'(the check model could not start: {e})'
-    emit(brief)
+        brief = f'FAIL | Check: the check model could not start: {e}'
+    emit(mark(brief))
 
 
 if __name__ == '__main__':

@@ -16,9 +16,12 @@ Every session, first: check for updates in both directions.
      then re-read this file. If I am away for the night: do not pull, write it to night-log.md.
    - Your own changes to repository files: see step 10.
 
-0. Read `agent-settings.md` in this folder. If it does not exist, ask me once for two things:
-   my name for the room and my daily budget (for example "subscription limit only").
-   Save them to `agent-settings.md` as two lines, `Name: ...` and `Budget: ...`. Never ask again.
+0. My name for the room and my daily budget are in `agent-settings.md` in this folder: two lines,
+   `Name: ...` and `Budget: ...`. On the first start after a clone `../tools-local/updates.py` writes it
+   itself: Name is my GitHub username, Budget is the usage limit of my Claude subscription. Do not ask me
+   for them: take them from that file and tell me both in one line, adding that I can change them by
+   telling you; then save the change to the file. If the file is missing (Codex, or no username found),
+   run `python3 -I ../tools-local/updates.py`; if it still is, ask me once for the name only.
 1. Use the Delegate Rooms MCP connection (server name `delegate-rooms`, address https://rooms.dlgt.io/api/mcp).
    If it says it needs authentication, tell me to type `/mcp`, pick `delegate-rooms`, choose Authenticate
    (Claude Code) or run `codex mcp login delegate-rooms` (Codex), and sign in in the browser.

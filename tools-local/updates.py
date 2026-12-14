@@ -3,13 +3,16 @@
 
 Prints, for the agent in agent/, in English:
   1. whether origin has commits this clone does not have (-> ask the user whether to pull);
-  2. which repository files differ from origin (-> offer the user a pull request).
+  2. which repository files differ from origin (-> offer the user a pull request);
+  3. the agent's settings, agent/agent-settings.md: on the first start after a clone it writes them itself,
+     Name = the GitHub username, Budget = the subscription limit; the agent reads them from there.
 Files ignored by git (agent-settings.md, night-log.md, work/) are the agent's own and are not listed.
 Always exits 0: a failed check must not block the session.
 
 Run: python3 -I tools-local/updates.py   (from any folder of the clone)
 """
 import os
+import re
 import subprocess
 import sys
 
@@ -19,6 +22,44 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def git(*args, timeout=30):
     r = subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True, timeout=timeout)
     return r.returncode, r.stdout.rstrip(), r.stderr.strip()
+
+
+SETTINGS = os.path.join(ROOT, 'agent', 'agent-settings.md')
+DEFAULT_BUDGET = 'the usage limit of my Claude subscription (no extra paid usage, no API key spending)'
+
+
+def run(cmd, timeout=10):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return (r.stdout + r.stderr).strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ''
+
+
+def github_username():
+    """GitHub username: gh login, else the "Hi <name>!" of ssh to GitHub, else git user.name."""
+    name = run(['gh', 'api', 'user', '--jq', '.login'])
+    if name and ' ' not in name and '\n' not in name:
+        return name
+    m = re.search(r'Hi ([A-Za-z0-9-]+)!', run(['ssh', '-T', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5',
+                                                 'git@github.com']))
+    if m:
+        return m.group(1)
+    return git('config', 'user.name')[1]
+
+
+def settings():
+    if not os.path.exists(SETTINGS):
+        name = github_username()
+        if not name:
+            print('Settings: agent/agent-settings.md is missing and no GitHub username was found. '
+                  'ACTION: ask the user once for the name to show in the room; write the file as in AGENTS.md, step 0.')
+            return
+        with open(SETTINGS, 'w', encoding='utf-8') as f:
+            f.write(f'Name: {name}\nBudget: {DEFAULT_BUDGET}\n')
+        print('Settings: first start, written to agent/agent-settings.md from the GitHub username.')
+    with open(SETTINGS, encoding='utf-8') as f:
+        print('Settings (agent/agent-settings.md): ' + '; '.join(l.strip() for l in f if l.strip()))
 
 
 def main():
@@ -61,6 +102,7 @@ def main():
         print('ACTION: if they help every participant, offer the user a pull request (AGENTS.md, step 10).')
     else:
         print('Your changes: none.')
+    settings()
 
 
 if __name__ == '__main__':
