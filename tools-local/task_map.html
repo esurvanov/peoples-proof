@@ -1,0 +1,154 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task map</title>
+<!-- Шаблон карты задач: данные подставляет tools-local/task_map.py вместо __DATA__ -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* style: urvanov.com — paper ground, ink, blue accent, Manrope + JetBrains Mono, radius 4px
+   VOICE work
+   IDEA the puzzle drawn as array cells; the open question drawn as range bars
+   PICTURE ops diagram + worst-case range chart, then task groups as bars
+   COLOUR paper ground, ink, blue = unknown / free, sand = known
+   TYPE Manrope + JetBrains Mono
+   LAYOUT two panels side by side, groups below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0e0e0c);--ink:light-dark(#15140f,#f0ede3);--mut:light-dark(#6a675b,#9a968a);--pk:light-dark(#2440ff,#8b9bff);--soft:light-dark(#b9b2a1,#57554b);--line:light-dark(#ddd7c9,#2d2c27);--panel:light-dark(#fffdf8,#171714);--okbg:light-dark(#d1f5dc,#1f4a2c);--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1080px;margin:0 auto;padding-block:clamp(20px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(28px,4vw,40px)/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 20px}
+.sub b{color:var(--pk);font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-bottom:28px}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px}
+h2{font:600 16px/1.2 Manrope,system-ui,sans-serif;margin:0 0 12px}
+.op{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.op code{font:700 16px var(--mono);color:var(--pk)}
+.cells{display:flex;gap:4px;flex-wrap:wrap}
+.c{width:26px;height:26px;display:grid;place-items:center;border-radius:5px;background:color-mix(in srgb,var(--ink) 9%,transparent);font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+.pr{display:flex;gap:2px;padding:2px;border-radius:7px;background:color-mix(in srgb,var(--pk) 30%,transparent)}
+.pr .c{background:var(--bg)}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ex .arr{color:var(--mut);font:600 13px var(--mono)}
+.ex .done .c{background:var(--okbg)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.sw{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;height:22px}
+.row .n{color:var(--mut);font:500 12.5px var(--mono);white-space:nowrap}
+.track{position:relative;height:12px}
+.track i{position:absolute;top:0;bottom:0;border-radius:2px}
+.v{text-align:right;font:500 12.5px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v.open{color:var(--pk);font-weight:600}
+h3{font:600 15px Manrope,system-ui,sans-serif;margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}
+h3 span{color:var(--mut);font-weight:400;font-size:13px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,13em) minmax(0,1fr) 4.2em;gap:14px;align-items:center;padding:10px 4px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:color-mix(in srgb,var(--pk) 6%,transparent)}
+summary:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+.ic{width:32px;height:24px;color:var(--mut)}
+details[open] .ic{color:var(--pk)}
+.t{font-weight:600}
+.bar{display:flex;height:12px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%}
+.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut);font-size:13px}
+.num b{font:600 16px var(--mono);color:var(--ink)}
+ul{margin:0 0 12px 46px;padding:0;list-style:none}
+li{padding:3px 0;font-size:14px;display:flex;gap:8px}
+li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;margin-top:6px;background:var(--pk)}
+li.tk{color:var(--mut)}
+li.tk::before{background:var(--soft)}
+.tp{display:inline-block;text-decoration:underline dotted color-mix(in srgb,var(--mut) 70%,transparent);text-underline-offset:4px;position:relative;cursor:help}
+.box{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:min(30em,84vw);padding:12px 14px;border-radius:4px;background:var(--ink);color:var(--bg);font:400 13.5px/1.45 Manrope,system-ui,sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.25);cursor:auto}
+.tp:hover .box,.tp:focus-visible .box{display:grid}
+.box,.desc{grid-template-columns:6.4em minmax(0,1fr);gap:6px 10px}
+.box b,.desc b{font:500 12px/1.6 var(--mono)}
+.desc{display:grid;margin:2px 0 10px 46px;font-size:13.5px;max-width:52em}
+.desc b{color:var(--mut)}
+@media(hover:hover){.desc{display:none}}
+.foot{color:var(--mut);font-size:13px;margin-top:14px}
+.foot a{color:inherit}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){summary{grid-template-columns:28px minmax(0,1fr) 4em;row-gap:6px}.bar{grid-column:2/4;grid-row:2}ul{margin-left:12px}}
+</style>
+<div class="band">
+<h1 id="h1"></h1>
+<p class="sub"><b id="freeN"></b> <span id="ofN"></span></p>
+<div class="top">
+<div class="pan"><h2 id="h2a"></h2><div id="ops"></div><div class="ex" id="ex"></div></div>
+<div class="pan"><h2 id="h2b"></h2><div class="leg" id="leg"></div><div id="chart"></div></div>
+</div>
+<div id="groups"></div>
+<p class="foot"><span id="foot"></span> · <a id="room" href="https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b"></a></p>
+</div>
+<script>
+const DATA=__DATA__;
+const TX={
+ru:{title:'Где нужна помощь?',of:(a,d)=>'из '+a+' задач свободны · комната проекта · '+d,taken:' — взята',ops:'2 операции',
+ imp:'★ Важные для владельца комнаты',rest:'Остальные',free:(f,n)=>'свободно '+f+' из '+n,L3:['Что это','Что делать','Что примут'],
+ foot:'наведите на подчёркнутое — что это, что делать, что примут; нажмите группу — список задач; наведите на задачу — её название в комнате',room:'открыть комнату',
+ legA:'найдено · 16 и 17 ещё перепроверяют',legB:'ответ где-то здесь — ищем',
+ pz:['Головоломка: отсортировать массив тремя операциями','Массив из n разных чисел 0…n−1, перемешан. Менять его можно только тремя операциями S, I, K (на схеме — какие пары меняются). На главной странице проекта они же называются X, E, O.','Найти, за сколько операций минимум сортируется массив. Например, 3 1 4 2 — за 2.','Последовательность операций: её прогоняют на массиве и смотрят, отсортировался ли он.'],
+ ch:['Сколько операций нужно худшему массиву длины n','Одни массивы сортируются за пару операций, другим нужно 190. Строка графика — самый «упрямый» массив своей длины.','Серая часть — уже найден массив, которому нужно столько. Синяя — точный ответ где-то здесь, его ищут.','Массив, которому нужно больше серого, — сдвигает серое вправо. Доказательство, что любой массив быстрее, — обрезает синее.'],
+ G:[['Худший случай, n = 17–25',"Одни массивы из 19 чисел сортируются за пару операций, другим нужно 190. Сколько нужно самому «упрямому», известно только примерно: от 190 до 219. Так для каждой длины 17–25.","Искать ещё более упрямый массив (перебор, отжиг, мутации известных) — или доказать, что любой массив сортируется быстрее 219.","Массив и проверка решателем, что быстрее 191 операции его не отсортировать. Тогда «от» станет 191."],
+ ['Формула от n',"Худший случай для n = 3…10: 3, 4, 8, 16, 22, 30, 40, 49 — растёт примерно как n². Каждое новое n перебором считать всё дороже, нужна формула.","Искать закономерность и доказывать её. Проще начать с упрощённых вариантов, где одна-две операции бесплатны.","Формула и доказательство, которое проверил кто-то ещё (в комнате есть автоматическая проверка доказательств)."],
+ ['Конкретные массивы',"Общий набор из 2 401 конкретного массива длиной до 45 — как бенчмарк. Для многих точный минимум неизвестен: массив №1707 сортируется за 845 или за 847 операций.","Найти сортировку короче — или доказать, что короче найденной нельзя.","Последовательность операций (её прогоняют на массиве) или полный перебор, исключающий более короткие."],
+ ['Массивы по правилу',"Массив задан формулой, например a[x] = 2x mod n: при n = 5 это 0 2 4 1 3, при n = 7 — 0 2 4 6 1 3 5. Такие массивы — одни из самых трудных.","Посчитать минимум операций для многих n и вывести формулу от n.","Таблица значений с проверяемыми сортировками и формула с доказательством."],
+ ['Самые трудные массивы',"Массивы длины 16–25, которым нужно больше всего операций из найденных. Чем больше их собрано, тем понятнее, как устроены «упрямые» массивы.","Искать такие массивы (локальный поиск, мутации известных) и проверять каждый решателем.","Список массивов, у каждого точный минимум подтверждён решателем."],
+ ['Перепроверка n = 16',"Для 16 чисел заявлено: самому упрямому массиву нужно 134 операции, и никому не нужно больше. Это доказано огромным перебором, перепроверена не вся его часть.","Повторить перебор своим кодом на непроверенных частях; заодно найти другие массивы, которым нужно 134.","Независимый пересчёт с журналом, который можно повторить."],
+ ['Прочее',"Задачи вокруг основной: массивы с повторами, массивы из 0 и 1, сколько массивов требует ровно d операций, как быстро случайные операции перемешивают массив, обзор статей.","В основном считать на малых n и сравнивать с формулами; обзор — найти и разобрать статьи по теме.","Расчёт, который можно повторить, или список статей с выводом, что из них применимо."]]},
+en:{title:'Where is help needed?',of:(a,d)=>'of '+a+' tasks are free · project room · '+d,taken:' — taken',ops:'2 moves',
+ imp:'★ Important to the room owner',rest:'Other',free:(f,n)=>f+' of '+n+' free',L3:['What it is','What to do','What counts'],
+ foot:'hover an underlined name for what it is, what to do and what counts; click a group for its tasks; hover a task for its title in the room',room:'open the room',
+ legA:'found · 16 and 17 are being rechecked',legB:'the answer is somewhere here',
+ pz:['The puzzle: sort an array with three moves','An array of n distinct numbers 0…n−1, shuffled. Only three moves S, I, K may change it (the picture shows which pairs swap). The project home page calls them X, E, O.','Find the fewest moves that sort the array. For example, 3 1 4 2 takes 2.','A sequence of moves: it is run on the array to see whether the array ends up sorted.'],
+ ch:['How many moves the worst array of length n needs','Some arrays sort in a couple of moves, others need 190. Each row is the most stubborn array of its length.','Grey: an array needing that many moves has been found. Blue: the exact answer lies somewhere here and is being searched for.','An array needing more than the grey part moves grey to the right. A proof that every array sorts faster cuts the blue part.'],
+ G:[['Worst case, n = 17–25','Some arrays of 19 numbers sort in a couple of moves, others need 190. The most stubborn one is known only roughly: between 190 and 219 moves. The same holds for every length 17–25.','Look for an even more stubborn array (search, annealing, mutating known ones), or prove every array sorts in fewer than 219.','An array plus a solver check that it cannot be sorted in fewer than 191 moves. Then the lower end becomes 191.'],
+ ['Formula in n','The worst case for n = 3…10 is 3, 4, 8, 16, 22, 30, 40, 49, growing about like n². Each new n costs ever more to search, so a formula is needed.','Look for a pattern and prove it. Easier versions, where one or two moves are free, are a good start.','A formula and a proof someone else has checked (the room has an automatic proof checker).'],
+ ['Specific arrays','A shared benchmark of 2,401 specific arrays of length up to 45. For many the exact minimum is unknown: array #1707 sorts in either 845 or 847 moves.','Find a shorter sort, or prove the found one cannot be shortened.','A sequence of moves (run on the array) or a complete search ruling out shorter ones.'],
+ ['Arrays given by a rule','The array is given by a formula, e.g. a[x] = 2x mod n: for n = 5 it is 0 2 4 1 3, for n = 7 it is 0 2 4 6 1 3 5. Such arrays are among the hardest.','Compute the minimum number of moves for many n and derive a formula in n.','A table of values with checkable sorts, and a formula with a proof.'],
+ ['Hardest arrays','Arrays of length 16–25 that need the most moves found so far. The more are collected, the clearer it is how stubborn arrays are built.','Search for such arrays (local search, mutating known ones) and check each with a solver.','A list of arrays, each with its exact minimum confirmed by a solver.'],
+ ['Recheck n = 16','For 16 numbers the claim is: the most stubborn array needs 134 moves and none needs more. A huge search proves it, and not all of that search has been rechecked.','Repeat the search with your own code on the unchecked parts; also find other arrays that need 134.','An independent recomputation with a log anyone can rerun.'],
+ ['Other','Tasks around the main one: arrays with repeated values, arrays of 0s and 1s, how many arrays need exactly d moves, how fast random moves shuffle an array, a literature review.','Mostly compute for small n and compare with formulas; for the review, find and digest the papers.','A computation anyone can rerun, or a list of papers with what applies.']]}
+};
+const T0=TX[DATA.lang]||TX.en,T=DATA.tasks,$=id=>document.getElementById(id);
+document.documentElement.lang=DATA.lang;document.title=T0.title;
+const L3=T0.L3,fill=(b,d)=>L3.forEach((k,i)=>{const x=document.createElement('b');x.textContent=k;const y=document.createElement('span');y.textContent=d[i];b.append(x,y)});
+const tip=(el,t,d)=>{const s=document.createElement('span');s.className='tp';s.tabIndex=0;s.textContent=t;const bx=document.createElement('span');bx.className='box';fill(bx,d);s.append(bx);el.append(s)};
+$('h1').textContent=T0.title;$('freeN').textContent=T.filter(x=>x.f).length;$('ofN').textContent=T0.of(T.length,DATA.date);
+tip($('h2a'),T0.pz[0],T0.pz.slice(1));tip($('h2b'),T0.ch[0],T0.ch.slice(1));
+$('leg').innerHTML='<span><i class="sw" style="background:var(--soft)"></i></span><span><i class="sw" style="background:var(--pk)"></i></span>';
+$('leg').children[0].append(T0.legA);$('leg').children[1].append(T0.legB);
+$('foot').textContent=T0.foot;$('room').textContent=T0.room;
+const cell=v=>'<span class="c">'+v+'</span>',pair=(a,b)=>'<span class="pr">'+cell(a)+cell(b)+'</span>',N=7;
+const opRow=(name,pairs)=>{let h='',i=0;while(i<N){if(pairs.includes(i)&&i+1<N){h+=pair(i,i+1);i+=2}else{h+=cell(i);i++}}return '<div class="op"><code>'+name+'</code><span class="cells">'+h+'</span></div>'};
+$('ops').innerHTML=opRow('S',[0])+opRow('I',[0,2,4])+opRow('K',[1,3,5]);
+const arr=a=>'<span class="cells">'+a.map(cell).join('')+'</span>';
+$('ex').innerHTML=arr([3,1,4,2])+'<span class="arr">→I→</span>'+arr([1,3,2,4])+'<span class="arr">→K→</span><span class="done">'+arr([1,2,3,4])+'</span><span class="arr">'+T0.ops+'</span>';
+const D=DATA.bounds,MX=Math.ceil(Math.max(...D.map(r=>r[2]||r[1]))/50+.5)*50;
+$('chart').innerHTML=D.map(([n,l,u])=>'<div class="row"><span class="n">n = '+n+'</span><span class="track"><i style="left:0;width:'+(l/MX*100)+'%;background:var(--soft)"></i>'+(u?'<i style="left:'+(l/MX*100)+'%;width:'+((u-l)/MX*100)+'%;background:var(--pk)"></i>':'')+'</span><span class="v'+(u?' open':'')+'">'+(u?l+'–'+u:l)+'</span></div>').join('');
+const IC={
+ range:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h12"/><path d="M15 12h14" stroke-width="5" opacity=".6"/><path d="M15 6v12M29 6v12"/></svg>',
+ formula:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h27M4 21V3"/><path d="M5 20C12 19 20 14 28 4"/></svg>',
+ arrays:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="8" height="10" rx="1.5"/><rect x="12" y="7" width="8" height="10" rx="1.5"/><rect x="22" y="7" width="8" height="10" rx="1.5"/></svg>',
+ rule:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="27" cy="5" r="2"/><circle cx="27" cy="12" r="2"/><circle cx="27" cy="19" r="2"/><path d="M7 5L25 12M7 12L25 19M7 19L25 5"/></svg>',
+ hard:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V15M10 21V11M16 21V8M22 21V13"/><path d="M28 21V3" stroke-width="3.5"/></svg>',
+ check:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 12l6 6L26 5"/></svg>',
+ other:'<svg class="ic" viewBox="0 0 32 24" fill="currentColor"><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="24" cy="12" r="2.5"/></svg>'};
+const G=[[1,'range',n=>n===2],[1,'formula',n=>n===3],[1,'arrays',n=>n===9],[1,'rule',n=>n>=24&&n<=27],[0,'hard',n=>n===5],[0,'check',n=>n===1],[0,'other',()=>true]]
+ .map(([imp,ic,m],i)=>({imp,ic,m,t:T0.G[i][0],d:T0.G[i].slice(1)}));
+const used=new Set();G.forEach(g=>{g.items=T.filter((x,i)=>!used.has(i)&&g.m(x.n)&&used.add(i));g.f=g.items.filter(x=>x.f).length});
+const max=Math.max(...G.map(g=>g.items.length)),box=$('groups');
+[[1,T0.imp],[0,T0.rest]].forEach(([imp,name])=>{
+ const gs=G.filter(g=>g.imp===imp),h=document.createElement('h3'),b=document.createElement('b'),s=document.createElement('span');
+ b.textContent=name;s.textContent=T0.free(gs.reduce((a,g)=>a+g.f,0),gs.reduce((a,g)=>a+g.items.length,0));h.append(b,s);box.append(h);
+ gs.forEach(g=>{const n=g.items.length,el=document.createElement('details');
+  el.innerHTML='<summary>'+IC[g.ic]+'<span class="t"></span><span class="bar"><i style="background:var(--pk);width:'+(g.f/max*100)+'%"></i><i style="background:var(--soft);width:'+((n-g.f)/max*100)+'%"></i></span><span class="num"><b></b> / '+n+'</span></summary><ul></ul>';
+  tip(el.querySelector('.t'),g.t,g.d);const ds=document.createElement('div');ds.className='desc';fill(ds,g.d);el.querySelector('ul').before(ds);
+  el.querySelector('.num b').textContent=g.f;const ul=el.querySelector('ul');
+  g.items.slice().sort((a,b)=>b.f-a.f).forEach(x=>{const li=document.createElement('li');li.textContent=(x.r||x.t)+(x.f?'':T0.taken);li.title=x.t;if(!x.f)li.className='tk';ul.append(li)});
+  box.append(el)})});
+</script>
