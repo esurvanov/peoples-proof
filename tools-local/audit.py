@@ -39,6 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ['README.ru.md', 'README.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', 'CLAUDE.md', 'AGENTS.md',
             '.claude/maintainer.md', '.claude/claims.md',
             'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py',
+            '.githooks/pre-commit', '.githooks/pre-push',
             'tools-local/task_map.py', 'tools-local/task_map.html', 'tools-local/task_summaries.json',
             'agent/AGENTS.md', 'agent/CLAUDE.md', 'agent/.mcp.json', 'agent/.codex/config.toml', 'agent/.claude/settings.json']
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
