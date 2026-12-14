@@ -11,7 +11,7 @@
 
 **Вопросы и связь:** Егор, Telegram [@eurvanov](https://t.me/eurvanov), [LinkedIn](https://www.linkedin.com/in/eurvanov/).
 
-**Материалы:** [граф головоломки в браузере и другие интерактивы](https://www.urvanov.com/ru/materials/interactive/) — все расклады ряда как точки, ходы как связи.
+**Материалы:** [граф головоломки в браузере и другие материалы](https://www.urvanov.com/ru/materials/) — все расклады ряда как точки, ходы как связи.
 
 [![Попробовать головоломку](https://img.shields.io/badge/%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D0%BC%D0%BA%D1%83-ff2e7e?style=for-the-badge)](https://esurvanov.github.io/peoples-proof/#ru)
 [![Как присоединиться](https://img.shields.io/badge/%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%B8%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B8%D1%82%D1%8C%D1%81%D1%8F-2ea44f?style=for-the-badge)](JOIN.md)

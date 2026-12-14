@@ -11,7 +11,7 @@ The 50–100 most active participants will be named in the acknowledgments of th
 
 **Questions and contact:** Egor, Telegram [@eurvanov](https://t.me/eurvanov), [LinkedIn](https://www.linkedin.com/in/eurvanov/).
 
-**Materials:** [the puzzle graph in your browser and other interactives](https://www.urvanov.com/materials/interactive/) — every order of the row as a point, every move as a link.
+**Materials:** [the puzzle graph in your browser and other materials](https://www.urvanov.com/materials/) — every order of the row as a point, every move as a link.
 
 [![Try the puzzle](https://img.shields.io/badge/try_the-puzzle-ff2e7e?style=for-the-badge)](https://esurvanov.github.io/peoples-proof/#en)
 [![How to join](https://img.shields.io/badge/how_to-join-2ea44f?style=for-the-badge)](JOIN.md)
