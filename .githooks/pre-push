@@ -1,0 +1,12 @@
+#!/bin/sh
+# Перед отправкой: в общие ветки main и gh-pages напрямую не отправлять.
+# Правка уходит отдельной веткой и попадает туда только через принятый pull request (.claude/maintainer.md, раздел 5).
+# Подключается само при старте сессии: git config core.hooksPath .githooks
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/gh-pages)
+      echo "Отправка прямо в ${remote_ref#refs/heads/} запрещена: отправьте отдельную ветку и откройте pull request." >&2
+      exit 1 ;;
+  esac
+done
+exit 0

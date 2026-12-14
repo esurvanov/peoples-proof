@@ -23,6 +23,7 @@ def git(*args, timeout=30):
 
 def main():
     print('[People\'s Proof: update check, tools-local/updates.py]')
+    git('config', 'core.hooksPath', '.githooks')  # pre-commit audit, pre-push: no direct push to main
     code, upstream, _ = git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}')
     if code != 0:
         print('Updates: unknown, this branch has no upstream branch. Tell the user once; do not pull.')

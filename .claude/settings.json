@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo '[Проверка репы при старте сессии: python3 -I tools-local/audit.py]' && (python3 -I tools-local/audit.py || true)",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git config core.hooksPath .githooks; echo '[Проверка репы при старте сессии: python3 -I tools-local/audit.py]' && (python3 -I tools-local/audit.py || true)",
             "timeout": 300
           }
         ]
