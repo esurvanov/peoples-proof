@@ -25,6 +25,8 @@
  14. любой агент с первого файла видит, что он агент участника: в корне одинаковые AGENTS.md и CLAUDE.md
      (человек — участник, запуск в папке agent), правила того, кто ведёт репозиторий, лежат в .claude/maintainer.md,
      на главных — только скрытая строка-комментарий со ссылкой на памятку, без видимого блока;
+ 15. план задачи агент показывает страницей-моделью (tools-local/plan_model.py: массив, карта всех массивов,
+     поиск, четыре параметра), согласие спрашивает вопросом в чате, недовольство участника пишет в work/IDEAS.md;
  10. каждое число из двух и более цифр на главных есть в таблице «Утверждения главной страницы» в .claude/claims.md —
      то есть у него записан источник.
 Что сюда не входит и проверяется иначе: правдивость утверждений без чисел и «звучит ли как шаблон» в целом —
@@ -41,6 +43,7 @@ REQUIRED = ['README.ru.md', 'README.md', 'JOIN.md', 'VERIFY.md', 'ROADMAP.md', '
             'tools-local/puzzle.py', 'tools-local/diameter_bfs.py', 'tools-local/check_route.py',
             '.githooks/pre-commit', '.githooks/pre-push',
             'tools-local/task_map.py', 'tools-local/task_map.html', 'tools-local/task_summaries.json',
+            'tools-local/plan_model.py', 'tools-local/plan_model.html',
             'agent/AGENTS.md', 'agent/CLAUDE.md', 'agent/.mcp.json', 'agent/.codex/config.toml', 'agent/.claude/settings.json']
 EMOJI = re.compile('[' + chr(0x2600) + '-' + chr(0x27BF) + chr(0x1F000) + '-' + chr(0x1FAFF) + chr(0xFE0F) + ']')
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
@@ -76,6 +79,7 @@ RUNS = [
     (['tools-local/check_route.py', '--selftest'], 'испорченных поймано: 200 из 200'),
     (['tools-local/diameter_bfs.py'], 'n=9 ответ=40'),
     (['tools-local/make_figures.py', '--check'], 'картинки совпадают с кодом'),
+    (['tools-local/plan_model.py', '--selftest'], 'модель плана собирается'),
 ]
 
 errors = []
@@ -240,7 +244,10 @@ try:
     for need, why in [('../tools-local/updates.py', 'проверка обновлений для Codex'),
                       ('AskUserQuestion', 'вопрос участнику, забрать ли обновления'),
                       ('git -C .. pull --ff-only', 'как забрать обновления'),
-                      ('gh pr create', 'pull request с улучшениями обратно')]:
+                      ('gh pr create', 'pull request с улучшениями обратно'),
+                      ('../tools-local/plan_model.py', 'план задачи — страница-модель, а не текст'),
+                      ('No approval\n   buttons on the page', 'согласие участника — вопросом в чате'),
+                      ('work/IDEAS.md', 'недовольство участника записывается улучшением')]:
         if need not in agents:
             errors.append(f'agent/AGENTS.md: нет «{need}» — {why}')
     if not os.path.exists(os.path.join(ROOT, 'tools-local/updates.py')):
