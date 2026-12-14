@@ -90,46 +90,30 @@ const TX={
 ru:{title:'Где нужна помощь?',of:(a,d)=>'из '+a+' задач свободны · комната проекта · '+d,taken:' — взята',ops:'2 операции',
  imp:'★ Важные для владельца комнаты',rest:'Остальные',free:(f,n)=>'свободно '+f+' из '+n,L3:['Что это','Что делать','Что примут'],
  foot:'наведите на подчёркнутое — что это, что делать, что примут; нажмите группу — список задач; наведите на задачу — её название в комнате',room:'открыть комнату',
- legA:'найдено · 16 и 17 ещё перепроверяют',legB:'ответ где-то здесь — ищем',
- pz:['Головоломка: отсортировать массив тремя операциями','Массив из n разных чисел 0…n−1, перемешан. Менять его можно только тремя операциями S, I, K (на схеме — какие пары меняются). На главной странице проекта они же называются X, E, O.','Найти, за сколько операций минимум сортируется массив. Например, 3 1 4 2 — за 2.','Последовательность операций: её прогоняют на массиве и смотрят, отсортировался ли он.'],
- ch:['Сколько операций нужно худшему массиву длины n','Одни массивы сортируются за пару операций, другим нужно 190. Строка графика — самый «упрямый» массив своей длины.','Серая часть — уже найден массив, которому нужно столько. Синяя — точный ответ где-то здесь, его ищут.','Массив, которому нужно больше серого, — сдвигает серое вправо. Доказательство, что любой массив быстрее, — обрезает синее.'],
- G:[['Худший случай, n = 17–25',"Одни массивы из 19 чисел сортируются за пару операций, другим нужно 190. Сколько нужно самому «упрямому», известно только примерно: от 190 до 219. Так для каждой длины 17–25.","Искать ещё более упрямый массив (перебор, отжиг, мутации известных) — или доказать, что любой массив сортируется быстрее 219.","Массив и проверка решателем, что быстрее 191 операции его не отсортировать. Тогда «от» станет 191."],
- ['Формула от n',"Худший случай для n = 3…10: 3, 4, 8, 16, 22, 30, 40, 49 — растёт примерно как n². Каждое новое n перебором считать всё дороже, нужна формула.","Искать закономерность и доказывать её. Проще начать с упрощённых вариантов, где одна-две операции бесплатны.","Формула и доказательство, которое проверил кто-то ещё (в комнате есть автоматическая проверка доказательств)."],
- ['Конкретные массивы',"Общий набор из 2 401 конкретного массива длиной до 45 — как бенчмарк. Для многих точный минимум неизвестен: массив №1707 сортируется за 845 или за 847 операций.","Найти сортировку короче — или доказать, что короче найденной нельзя.","Последовательность операций (её прогоняют на массиве) или полный перебор, исключающий более короткие."],
- ['Массивы по правилу',"Массив задан формулой, например a[x] = 2x mod n: при n = 5 это 0 2 4 1 3, при n = 7 — 0 2 4 6 1 3 5. Такие массивы — одни из самых трудных.","Посчитать минимум операций для многих n и вывести формулу от n.","Таблица значений с проверяемыми сортировками и формула с доказательством."],
- ['Самые трудные массивы',"Массивы длины 16–25, которым нужно больше всего операций из найденных. Чем больше их собрано, тем понятнее, как устроены «упрямые» массивы.","Искать такие массивы (локальный поиск, мутации известных) и проверять каждый решателем.","Список массивов, у каждого точный минимум подтверждён решателем."],
- ['Перепроверка n = 16',"Для 16 чисел заявлено: самому упрямому массиву нужно 134 операции, и никому не нужно больше. Это доказано огромным перебором, перепроверена не вся его часть.","Повторить перебор своим кодом на непроверенных частях; заодно найти другие массивы, которым нужно 134.","Независимый пересчёт с журналом, который можно повторить."],
- ['Прочее',"Задачи вокруг основной: массивы с повторами, массивы из 0 и 1, сколько массивов требует ровно d операций, как быстро случайные операции перемешивают массив, обзор статей.","В основном считать на малых n и сравнивать с формулами; обзор — найти и разобрать статьи по теме.","Расчёт, который можно повторить, или список статей с выводом, что из них применимо."]]},
+ pz:['Головоломка: отсортировать массив тремя операциями','Массив из n разных чисел 0…n−1, перемешан. Менять его можно только тремя операциями S, I, K (на схеме — какие пары меняются). На главной странице проекта они же называются X, E, O.','Найти, за сколько операций минимум сортируется массив. Например, 3 1 4 2 — за 2.','Последовательность операций: её прогоняют на массиве и смотрят, отсортировался ли он.']
+},
 en:{title:'Where is help needed?',of:(a,d)=>'of '+a+' tasks are free · project room · '+d,taken:' — taken',ops:'2 moves',
  imp:'★ Important to the room owner',rest:'Other',free:(f,n)=>f+' of '+n+' free',L3:['What it is','What to do','What counts'],
  foot:'hover an underlined name for what it is, what to do and what counts; click a group for its tasks; hover a task for its title in the room',room:'open the room',
- legA:'found · 16 and 17 are being rechecked',legB:'the answer is somewhere here',
- pz:['The puzzle: sort an array with three moves','An array of n distinct numbers 0…n−1, shuffled. Only three moves S, I, K may change it (the picture shows which pairs swap). The project home page calls them X, E, O.','Find the fewest moves that sort the array. For example, 3 1 4 2 takes 2.','A sequence of moves: it is run on the array to see whether the array ends up sorted.'],
- ch:['How many moves the worst array of length n needs','Some arrays sort in a couple of moves, others need 190. Each row is the most stubborn array of its length.','Grey: an array needing that many moves has been found. Blue: the exact answer lies somewhere here and is being searched for.','An array needing more than the grey part moves grey to the right. A proof that every array sorts faster cuts the blue part.'],
- G:[['Worst case, n = 17–25','Some arrays of 19 numbers sort in a couple of moves, others need 190. The most stubborn one is known only roughly: between 190 and 219 moves. The same holds for every length 17–25.','Look for an even more stubborn array (search, annealing, mutating known ones), or prove every array sorts in fewer than 219.','An array plus a solver check that it cannot be sorted in fewer than 191 moves. Then the lower end becomes 191.'],
- ['Formula in n','The worst case for n = 3…10 is 3, 4, 8, 16, 22, 30, 40, 49, growing about like n². Each new n costs ever more to search, so a formula is needed.','Look for a pattern and prove it. Easier versions, where one or two moves are free, are a good start.','A formula and a proof someone else has checked (the room has an automatic proof checker).'],
- ['Specific arrays','A shared benchmark of 2,401 specific arrays of length up to 45. For many the exact minimum is unknown: array #1707 sorts in either 845 or 847 moves.','Find a shorter sort, or prove the found one cannot be shortened.','A sequence of moves (run on the array) or a complete search ruling out shorter ones.'],
- ['Arrays given by a rule','The array is given by a formula, e.g. a[x] = 2x mod n: for n = 5 it is 0 2 4 1 3, for n = 7 it is 0 2 4 6 1 3 5. Such arrays are among the hardest.','Compute the minimum number of moves for many n and derive a formula in n.','A table of values with checkable sorts, and a formula with a proof.'],
- ['Hardest arrays','Arrays of length 16–25 that need the most moves found so far. The more are collected, the clearer it is how stubborn arrays are built.','Search for such arrays (local search, mutating known ones) and check each with a solver.','A list of arrays, each with its exact minimum confirmed by a solver.'],
- ['Recheck n = 16','For 16 numbers the claim is: the most stubborn array needs 134 moves and none needs more. A huge search proves it, and not all of that search has been rechecked.','Repeat the search with your own code on the unchecked parts; also find other arrays that need 134.','An independent recomputation with a log anyone can rerun.'],
- ['Other','Tasks around the main one: arrays with repeated values, arrays of 0s and 1s, how many arrays need exactly d moves, how fast random moves shuffle an array, a literature review.','Mostly compute for small n and compare with formulas; for the review, find and digest the papers.','A computation anyone can rerun, or a list of papers with what applies.']]}
+ pz:['The puzzle: sort an array with three moves','An array of n distinct numbers 0…n−1, shuffled. Only three moves S, I, K may change it (the picture shows which pairs swap). The project home page calls them X, E, O.','Find the fewest moves that sort the array. For example, 3 1 4 2 takes 2.','A sequence of moves: it is run on the array to see whether the array ends up sorted.']
+}
 };
 const T0=TX[DATA.lang]||TX.en,T=DATA.tasks,$=id=>document.getElementById(id);
 document.documentElement.lang=DATA.lang;document.title=T0.title;
 const L3=T0.L3,fill=(b,d)=>L3.forEach((k,i)=>{const x=document.createElement('b');x.textContent=k;const y=document.createElement('span');y.textContent=d[i];b.append(x,y)});
 const tip=(el,t,d)=>{const s=document.createElement('span');s.className='tp';s.tabIndex=0;s.textContent=t;const bx=document.createElement('span');bx.className='box';fill(bx,d);s.append(bx);el.append(s)};
 $('h1').textContent=T0.title;$('freeN').textContent=T.filter(x=>x.f).length;$('ofN').textContent=T0.of(T.length,DATA.date);
-tip($('h2a'),T0.pz[0],T0.pz.slice(1));tip($('h2b'),T0.ch[0],T0.ch.slice(1));
+const C=DATA.chart;tip($('h2a'),T0.pz[0],T0.pz.slice(1));tip($('h2b'),C.title,C.about);
 $('leg').innerHTML='<span><i class="sw" style="background:var(--soft)"></i></span><span><i class="sw" style="background:var(--pk)"></i></span>';
-$('leg').children[0].append(T0.legA);$('leg').children[1].append(T0.legB);
+$('leg').children[0].append(C.legend[0]);$('leg').children[1].append(C.legend[1]);
 $('foot').textContent=T0.foot;$('room').textContent=T0.room;
 const cell=v=>'<span class="c">'+v+'</span>',pair=(a,b)=>'<span class="pr">'+cell(a)+cell(b)+'</span>',N=7;
 const opRow=(name,pairs)=>{let h='',i=0;while(i<N){if(pairs.includes(i)&&i+1<N){h+=pair(i,i+1);i+=2}else{h+=cell(i);i++}}return '<div class="op"><code>'+name+'</code><span class="cells">'+h+'</span></div>'};
 $('ops').innerHTML=opRow('S',[0])+opRow('I',[0,2,4])+opRow('K',[1,3,5]);
 const arr=a=>'<span class="cells">'+a.map(cell).join('')+'</span>';
 $('ex').innerHTML=arr([3,1,4,2])+'<span class="arr">→I→</span>'+arr([1,3,2,4])+'<span class="arr">→K→</span><span class="done">'+arr([1,2,3,4])+'</span><span class="arr">'+T0.ops+'</span>';
-const D=DATA.bounds,MX=Math.ceil(Math.max(...D.map(r=>r[2]||r[1]))/50+.5)*50;
-$('chart').innerHTML=D.map(([n,l,u])=>'<div class="row"><span class="n">n = '+n+'</span><span class="track"><i style="left:0;width:'+(l/MX*100)+'%;background:var(--soft)"></i>'+(u?'<i style="left:'+(l/MX*100)+'%;width:'+((u-l)/MX*100)+'%;background:var(--pk)"></i>':'')+'</span><span class="v'+(u?' open':'')+'">'+(u?l+'–'+u:l)+'</span></div>').join('');
+const D=C.rows,MX=Math.max(...D.map(r=>r.high||r.low))*1.05,esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+$('chart').innerHTML=D.map(({label,low:l,high:u})=>'<div class="row"><span class="n">'+esc(label)+'</span><span class="track"><i style="left:0;width:'+(l/MX*100)+'%;background:var(--soft)"></i>'+(u?'<i style="left:'+(l/MX*100)+'%;width:'+((u-l)/MX*100)+'%;background:var(--pk)"></i>':'')+'</span><span class="v'+(u?' open':'')+'">'+(u?l+'–'+u:l)+'</span></div>').join('');
 const IC={
  range:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h12"/><path d="M15 12h14" stroke-width="5" opacity=".6"/><path d="M15 6v12M29 6v12"/></svg>',
  formula:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h27M4 21V3"/><path d="M5 20C12 19 20 14 28 4"/></svg>',
@@ -138,9 +122,8 @@ const IC={
  hard:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V15M10 21V11M16 21V8M22 21V13"/><path d="M28 21V3" stroke-width="3.5"/></svg>',
  check:'<svg class="ic" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 12l6 6L26 5"/></svg>',
  other:'<svg class="ic" viewBox="0 0 32 24" fill="currentColor"><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="24" cy="12" r="2.5"/></svg>'};
-const G=[[1,'range',n=>n===2],[1,'formula',n=>n===3],[1,'arrays',n=>n===9],[1,'rule',n=>n>=24&&n<=27],[0,'hard',n=>n===5],[0,'check',n=>n===1],[0,'other',()=>true]]
- .map(([imp,ic,m],i)=>({imp,ic,m,t:T0.G[i][0],d:T0.G[i].slice(1)}));
-const used=new Set();G.forEach(g=>{g.items=T.filter((x,i)=>!used.has(i)&&g.m(x.n)&&used.add(i));g.f=g.items.filter(x=>x.f).length});
+const G=DATA.groups.map(g=>({imp:g.important?1:0,ic:IC[g.icon]?g.icon:'other',t:g.name,d:g.about,ts:new Set(g.tasks)}));
+G.forEach(g=>{g.items=T.filter(x=>g.ts.has(x.t));g.f=g.items.filter(x=>x.f).length});
 const max=Math.max(...G.map(g=>g.items.length)),box=$('groups');
 [[1,T0.imp],[0,T0.rest]].forEach(([imp,name])=>{
  const gs=G.filter(g=>g.imp===imp),h=document.createElement('h3'),b=document.createElement('b'),s=document.createElement('span');
