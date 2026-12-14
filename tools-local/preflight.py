@@ -96,8 +96,9 @@ def gather():
     ])
 
 
-# Status marks: green check, yellow warning triangle, red cross (written as code points, see audit.py).
-MARKS = {'OK': chr(0x2705), 'WARN': chr(0x26A0) + chr(0xFE0F), 'FAIL': chr(0x274C)}
+# Status marks: plain text signs, not emoji, coloured with their line: check, triangle, cross
+# (written as code points, see audit.py).
+MARKS = {'OK': chr(0x2713), 'WARN': chr(0x25B2), 'FAIL': chr(0x2717)}
 # Text colour of the line on the participant's screen (ANSI: green, yellow, red); the agent gets plain text.
 COLORS = {'OK': '\x1b[32m', 'WARN': '\x1b[33m', 'FAIL': '\x1b[31m'}
 RESET = '\x1b[0m'
