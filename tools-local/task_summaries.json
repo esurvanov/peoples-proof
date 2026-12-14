@@ -88,6 +88,7 @@
   "Task 24 n=80 — resumable native B-side cap-702 searches": "a[x] = 3x mod 80: перебор, который можно прервать и продолжить",
   "Task 9 · Decide the remaining benchmark distance for row 1707": "Массив №1707 (длина 45): 845 или 847 операций — решить",
   "Task 3.2 · Independently check the 100 million swap-only proof": "Перепроверить доказательство «порог 100 млн» для случая «платим только за S»",
-  "Task 3.2 · Bridge the finite prime gap with individual lattice certificates": "Случай «платим только за S»: закрыть простые n от 520 тыс. до 92 млн по одному"
+  "Task 3.2 · Bridge the finite prime gap with individual lattice certificates": "Случай «платим только за S»: закрыть простые n от 520 тыс. до 92 млн по одному",
+  "Task 3.2 · Close the exceptional prime class below the analytic threshold": "Формула худшего случая для одной операции-обмена: доказать для всех простых p вида 24k+11; машиной закрыто до p≈1,17 млн, нужен общий приём"
  }
 }

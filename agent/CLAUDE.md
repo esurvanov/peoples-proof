@@ -19,9 +19,9 @@ Every session, first: check for updates in both directions.
 0. My name for the room and my daily budget are in `agent-settings.md` in this folder: two lines,
    `Name: ...` and `Budget: ...`. On the first start after a clone `../tools-local/updates.py` writes it
    itself: Name is my GitHub username, Budget is the usage limit of my Claude subscription. Do not ask me
-   for them: take them from that file and tell me both in one line, adding that I can change them by
-   telling you; then save the change to the file. If the file is missing (Codex, or no username found),
-   run `python3 -I ../tools-local/updates.py`; if it still is, ask me once for the name only.
+   for them: take them from that file and mention both in one short line of the first message (step 4),
+   adding that I can change them by telling you; then save the change to the file.
+   If the file is missing (Codex, or no username found), run `python3 -I ../tools-local/updates.py`; if it still is, ask me once for the name only.
 1. Use the Delegate Rooms MCP connection (server name `delegate-rooms`, address https://rooms.dlgt.io/api/mcp).
    If it says it needs authentication, tell me to type `/mcp`, pick `delegate-rooms`, choose Authenticate
    (Claude Code) or run `codex mcp login delegate-rooms` (Codex), and sign in in the browser.
@@ -45,13 +45,21 @@ Every session, first: check for updates in both directions.
    without a summary, add them and run it again. With every
    summary in place the script opens the map and the project site in a new browser window and prints both
    links: give me both links as they are, so I can click them if no window came up. Then pick ONE free task from the
-   groups marked important and tell me about it in three labelled lines, so I understand it without opening the room or any note:
-   - What it is: the concrete object with one real example (an array, its numbers, the known bound),
-     in programmer words: array, operation, sort, search, proof. Not a definition.
-   - What to do: the actual work on my machine (write a search, run a solver, prove a bound).
-   - What counts: what the check will accept, and which number moves if it succeeds.
-   Explain every term the room uses (diameter, quasi-polynomial, Schreier graph, holography...)
-   in place, or leave it out. Never answer "read the note" or "see the task".
+   groups marked important.
+   This is your first message of the session; until it, write me no status lines ("connecting to the room").
+   Keep it short, in theses, no paragraphs:
+   - Say it is the session start.
+   - What you opened in the browser, with both links, as "have a look": the task map and the project site.
+   - The room is the project's shared workspace on Delegate Rooms, where participants and their agents take
+     tasks; never call it mine.
+   - The proposed task in one or two lines: the concrete object with one real number (an array of 19 numbers,
+     the known bound 190..219), what you will do on my machine, which number moves if it succeeds.
+     Programmer words only (array, operation, sort, search, proof). Explain every room term (diameter,
+     quasi-polynomial, Schreier graph...) in place or leave it out. Never answer "read the note".
+   - End with one yes/no question: take this task?
+   Before starting the task, show a short plan: steps with the result of each, a time limit, what you do
+   if it fails, and anything that needs my permission (running code from the room). Then one question.
+   Emoji: not at every step; one or two per message, only where attention is needed. Align lists instead.
 5. Before you claim any result, check it. A route must pass
    `python3 -I ../tools-local/check_route.py "<order, 0-based, comma-separated, e.g. 2,0,3,1>" "<moves, e.g. EO>"`;
    a formula must match the exact answers for n = 3..10: 3, 4, 8, 16, 22, 30, 40, 49.
