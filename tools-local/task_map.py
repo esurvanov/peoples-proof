@@ -27,7 +27,7 @@ BOUNDS = [[15, 117, None], [16, 134, None], [17, 151, None], [18, 170, 194], [19
           [21, 234, 270], [22, 256, 297], [23, 282, 327], [24, 306, 355], [25, 332, 388]]
 
 
-SITE = 'https://esurvanov.github.io/peoples-proof/'
+SITE = 'https://www.urvanov.com/peoples-proof/'
 # Браузеры на Chromium: ключ --new-window открывает новое окно на текущем рабочем столе.
 CHROMIUM = {'com.google.chrome', 'com.google.chrome.beta', 'com.google.chrome.canary', 'org.chromium.chromium',
             'com.microsoft.edgemac', 'com.brave.browser', 'com.vivaldi.vivaldi', 'com.operasoftware.opera',
