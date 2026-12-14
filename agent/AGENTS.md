@@ -17,7 +17,7 @@ Every session, first: check for updates in both directions.
    - Your own changes to repository files: see step 10.
 
 0. My name for the room and my daily budget are in `agent-settings.md` in this folder: two lines,
-   `Name: ...` and `Budget: ...`. On the first start after a clone `../tools-local/updates.py` writes it
+   `Name: ...` and `Budget: ...`, and an optional third, `Workers: <number of worker agents>` (step 4). On the first start after a clone `../tools-local/updates.py` writes it
    itself: Name is my GitHub username, Budget is the usage limit of my Claude subscription. Do not ask me
    for them: take them from that file and mention both in one short line of the first message (step 4),
    adding that I can change them by telling you; then save the change to the file.
@@ -63,7 +63,10 @@ Every session, first: check for updates in both directions.
      the known bound 190..219), what you will do on my machine, which number moves if it succeeds.
      Programmer words only (array, operation, sort, search, proof). Explain every room term (diameter,
      quasi-polynomial, Schreier graph...) in place or leave it out. Never answer "read the note".
-   - End with one yes/no question: take this task?
+   - End with two questions in one ask (AskUserQuestion in Claude Code): take this task? and how many worker
+     agents should work on it (1, 2, 4 or my number; default `Workers:` from `agent-settings.md`, else 1)?
+     All workers work on this one task; do not ask the count again this session. Save a changed count as
+     the `Workers:` line of `agent-settings.md`.
    Before starting the task, show the plan as one page I can play with, not as text. The page fits the task:
    tasks differ a lot, so choose freely what to show, by the rules below. One ready example, for a task that
    searches for an array harder than the record: write `work/plan.json`:
@@ -81,8 +84,22 @@ Every session, first: check for updates in both directions.
    - captions of one line; no charts with axes, nothing about your own workflow or my machine, no answers
      to one-off chat questions.
    Then ask one question (AskUserQuestion in Claude Code): start this task? Name in it what happens after
-   yes: the task gets claimed in the room, code from the room gets run, the time limit. No approval
+   yes: the task gets claimed in the room, code from the room gets run, the time limit, the number of
+   workers and the goal (below). No approval
    buttons on the page. Until yes: do not claim the task, run nothing, post nothing.
+   Goal. Before asking, write `work/goal.md`: the number that moves if the task succeeds (211 -> 212), when
+   to stop (that number reached and checked by step 5; or the budget from `agent-settings.md`; or the time
+   limit), what each worker does, and how a result is checked. After yes, work toward the goal on your own
+   until a stop condition: do not stop between steps to ask me; ask only when the room, a sign-in or the
+   budget needs me. In Codex start the goal in its native goal mode (`/goal` with the text of `work/goal.md`);
+   in Claude Code run long jobs in the background and keep going in this session.
+   Workers. With N > 1 you are the lead; split the task into N independent parts (seeds, ranges, cases,
+   ideas), one per worker, and keep part 1 yourself. In Claude Code start the other N-1 with the Agent tool
+   in the background; elsewhere use the client's subagents, or start N-1 more sessions in `agent/` with
+   "Follow AGENTS.md as worker <k> of N". Tell each worker: its part, `work/goal.md`, its folder
+   `work/workers/<k>/`, check results by step 5, do not claim tasks or post to the room, report to the lead.
+   Only the lead claims the task, posts to the room and writes the log. Workers share my machine and the
+   budget: before heavy runs look at the machine load, one heavy process per worker, at low priority.
    Emoji: not at every step; one or two per message, only where attention is needed. Align lists instead.
 5. Before you claim any result, check it. A route must pass
    `python3 -I ../tools-local/check_route.py "<order, 0-based, comma-separated, e.g. 2,0,3,1>" "<moves, e.g. EO>"`;
