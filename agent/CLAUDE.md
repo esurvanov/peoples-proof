@@ -41,8 +41,9 @@ Every session, first: check for updates in both directions.
    `{"lang": "<my language>", "date": "<today>", "tasks": [{"title": "...", "free": <true if nobody claimed it>}]}`.
    Run `python3 -I ../tools-local/task_map.py work/tasks.json work/task-map.html`. For every task it lists
    without a summary, and for every task when my language has no ready summaries, add "summary": what the
-   task is in one line of plain programmer words in my language, then run it again. Open
-   `work/task-map.html` in my browser (`open`, `xdg-open` or `start`). Then pick ONE free task from the
+   task is in one line of plain programmer words in my language, then run it again. With every
+   summary in place the script opens the map and the project site in a new browser window and prints both
+   links: give me both links as they are, so I can click them if no window came up. Then pick ONE free task from the
    groups marked important and tell me about it in three labelled lines, so I understand it without opening the room or any note:
    - What it is: the concrete object with one real example (an array, its numbers, the known bound),
      in programmer words: array, operation, sort, search, proof. Not a definition.
