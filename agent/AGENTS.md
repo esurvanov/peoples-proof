@@ -39,9 +39,10 @@ Every session, first: check for updates in both directions.
 4. Read the room context and the task list, then show me the task map before any task is picked.
    Save the open tasks (list_room_tasks, status open) to `work/tasks.json`:
    `{"lang": "<my language>", "date": "<today>", "tasks": [{"title": "...", "free": <true if nobody claimed it>}]}`.
-   Run `python3 -I ../tools-local/task_map.py work/tasks.json work/task-map.html`. For every task it lists
-   without a summary, and for every task when my language has no ready summaries, add "summary": what the
-   task is in one line of plain programmer words in my language, then run it again. With every
+   Before the first run, add "summary" to every task whose title has no ready summary for my language in
+   `../tools-local/task_summaries.json`: what the task is in one line of plain programmer words in my language.
+   Run `python3 -I ../tools-local/task_map.py work/tasks.json work/task-map.html`; if it still lists tasks
+   without a summary, add them and run it again. With every
    summary in place the script opens the map and the project site in a new browser window and prints both
    links: give me both links as they are, so I can click them if no window came up. Then pick ONE free task from the
    groups marked important and tell me about it in three labelled lines, so I understand it without opening the room or any note:
